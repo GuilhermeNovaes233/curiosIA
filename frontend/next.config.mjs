@@ -1,16 +1,16 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** @type {import('next').NextConfig} */
 const config = {
-  // servidor Node enxuto só no build da imagem Docker (o Dockerfile define NEXT_STANDALONE=true).
-  // No Windows, o modo standalone falha sem permissão para criar symlinks.
+  // Lean Node server only when building the Docker image (the Dockerfile sets NEXT_STANDALONE=true).
+  // On Windows, standalone mode fails without permission to create symlinks.
   output: process.env.NEXT_STANDALONE === 'true' ? 'standalone' : undefined,
-  // monorepo: rastrear dependências a partir da raiz
-  outputFileTracingRoot: raiz,
-  transpilePackages: ['@curiosia/contratos'],
+  // monorepo: trace dependencies from the repository root
+  outputFileTracingRoot: root,
+  transpilePackages: ['@curiosia/contracts'],
   poweredByHeader: false,
   async headers() {
     return [

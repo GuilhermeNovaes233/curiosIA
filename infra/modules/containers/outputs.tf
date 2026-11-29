@@ -1,4 +1,4 @@
-output "alb_dns" {
+output "alb_dns_name" {
   value = aws_lb.this.dns_name
 }
 
@@ -6,31 +6,31 @@ output "alb_zone_id" {
   value = aws_lb.this.zone_id
 }
 
-output "cluster" {
+output "cluster_name" {
   value = aws_ecs_cluster.this.name
 }
 
-output "repositorios" {
+output "repository_urls" {
   value = { for k, r in aws_ecr_repository.app : k => r.repository_url }
 }
 
-output "repositorios_arn" {
+output "repository_arns" {
   value = [for r in aws_ecr_repository.app : r.arn]
 }
 
-output "servicos" {
+output "service_names" {
   value = { for k, s in aws_ecs_service.app : k => s.name }
 }
 
-output "familias_tarefa" {
+output "task_families" {
   value = {
     backend  = aws_ecs_task_definition.backend.family
     frontend = aws_ecs_task_definition.frontend.family
   }
 }
 
-output "papeis_tarefa_arn" {
-  value = [aws_iam_role.execucao.arn, aws_iam_role.backend.arn, aws_iam_role.frontend.arn]
+output "task_role_arns" {
+  value = [aws_iam_role.execution.arn, aws_iam_role.backend.arn, aws_iam_role.frontend.arn]
 }
 
 output "app_url" {

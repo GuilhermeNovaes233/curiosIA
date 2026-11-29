@@ -1,39 +1,39 @@
-variable "nome" {
+variable "name" {
   type = string
 }
 
-variable "repositorio_github" {
-  description = "dono/repositorio, ex.: guilherme/curiosia"
+variable "github_repository" {
+  description = "owner/repository, e.g. GuilhermeNovaes233/curiosIA"
   type        = string
 }
 
 variable "branch" {
-  description = "Branch autorizada a fazer deploy"
+  description = "Branch allowed to deploy"
   type        = string
   default     = "main"
 }
 
-variable "ambiente_github" {
-  description = "Nome do environment do GitHub Actions"
+variable "github_environment" {
+  description = "GitHub Actions environment name"
   type        = string
 }
 
-variable "cluster" {
+variable "cluster_name" {
   type = string
 }
 
-variable "repositorios_arn" {
+variable "repository_arns" {
   type = list(string)
 }
 
-variable "papeis_tarefa_arn" {
+variable "task_role_arns" {
   type = list(string)
 }
 
-variable "bucket_cursos_arn" {
+variable "courses_bucket_arn" {
   type = string
 }
 
-variable "distribuicao_cursos_arn" {
+variable "courses_distribution_arn" {
   type = string
 }

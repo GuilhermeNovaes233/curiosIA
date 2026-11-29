@@ -1,12 +1,12 @@
-# Papel assumido pelo GitHub Actions (OIDC, sem chaves de acesso guardadas).
-# Permite apenas: publicar imagens, registrar tarefas, atualizar os serviços,
-# publicar os cursos e invalidar o cache do CloudFront. Não altera infraestrutura.
+# Role assumed by GitHub Actions (OIDC, no stored access keys).
+# It can only: push images, register task definitions, update the services,
+# publish courses and invalidate the CloudFront cache. It cannot change infrastructure.
 
 data "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
 }
 
-data "aws_iam_policy_document" "confianca" {
+data "aws_iam_policy_document" "trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
     principals {
@@ -18,33 +18,33 @@ data "aws_iam_policy_document" "confianca" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-    # só a branch configurada (e o environment do GitHub, se usado) pode fazer deploy
+    # Only the configured branch (or GitHub environment) may deploy
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.repositorio_github}:ref:refs/heads/${var.branch}",
-        "repo:${var.repositorio_github}:environment:${var.ambiente_github}",
+        "repo:${var.github_repository}:ref:refs/heads/${var.branch}",
+        "repo:${var.github_repository}:environment:${var.github_environment}",
       ]
     }
   }
 }
 
 resource "aws_iam_role" "deploy" {
-  name                 = "${var.nome}-github-deploy"
-  assume_role_policy   = data.aws_iam_policy_document.confianca.json
+  name                 = "${var.name}-github-deploy"
+  assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
 }
 
 data "aws_iam_policy_document" "deploy" {
   statement {
-    sid       = "LoginEcr"
+    sid       = "EcrLogin"
     actions   = ["ecr:GetAuthorizationToken"]
     resources = ["*"]
   }
 
   statement {
-    sid = "PublicarImagens"
+    sid = "PushImages"
     actions = [
       "ecr:BatchCheckLayerAvailability",
       "ecr:BatchGetImage",
@@ -54,25 +54,25 @@ data "aws_iam_policy_document" "deploy" {
       "ecr:UploadLayerPart",
       "ecr:DescribeImages",
     ]
-    resources = var.repositorios_arn
+    resources = var.repository_arns
   }
 
   statement {
-    sid       = "DefinicoesDeTarefa"
+    sid       = "TaskDefinitions"
     actions   = ["ecs:DescribeTaskDefinition", "ecs:RegisterTaskDefinition"]
     resources = ["*"]
   }
 
   statement {
-    sid       = "AtualizarServicos"
+    sid       = "UpdateServices"
     actions   = ["ecs:UpdateService", "ecs:DescribeServices"]
-    resources = ["arn:aws:ecs:*:*:service/${var.cluster}/*"]
+    resources = ["arn:aws:ecs:*:*:service/${var.cluster_name}/*"]
   }
 
   statement {
-    sid       = "PassarPapeisDasTarefas"
+    sid       = "PassTaskRoles"
     actions   = ["iam:PassRole"]
-    resources = var.papeis_tarefa_arn
+    resources = var.task_role_arns
     condition {
       test     = "StringEquals"
       variable = "iam:PassedToService"
@@ -81,21 +81,21 @@ data "aws_iam_policy_document" "deploy" {
   }
 
   statement {
-    sid       = "PublicarCursos"
+    sid       = "PublishCoursesList"
     actions   = ["s3:ListBucket"]
-    resources = [var.bucket_cursos_arn]
+    resources = [var.courses_bucket_arn]
   }
 
   statement {
-    sid       = "PublicarCursosObjetos"
+    sid       = "PublishCoursesObjects"
     actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
-    resources = ["${var.bucket_cursos_arn}/*"]
+    resources = ["${var.courses_bucket_arn}/*"]
   }
 
   statement {
-    sid       = "InvalidarCache"
+    sid       = "InvalidateCache"
     actions   = ["cloudfront:CreateInvalidation"]
-    resources = [var.distribuicao_cursos_arn]
+    resources = [var.courses_distribution_arn]
   }
 }
 

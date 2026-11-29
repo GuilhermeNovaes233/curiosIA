@@ -1,9 +1,9 @@
-# Contexto de build: a raiz do repositório
+# Build context: the repository root
 #   docker build -f frontend/Dockerfile .
-# Imagem base configurável: --build-arg IMAGEM_NODE=public.ecr.aws/docker/library/node:22-alpine
-ARG IMAGEM_NODE=node:22-alpine
+# Configurable base image: --build-arg NODE_IMAGE=public.ecr.aws/docker/library/node:22-alpine
+ARG NODE_IMAGE=node:22-alpine
 
-FROM ${IMAGEM_NODE} AS base
+FROM ${NODE_IMAGE} AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -15,7 +15,7 @@ COPY frontend ./frontend
 RUN pnpm install --frozen-lockfile --filter @curiosia/frontend...
 RUN pnpm --filter @curiosia/frontend... build
 
-FROM ${IMAGEM_NODE}
+FROM ${NODE_IMAGE}
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/frontend/.next/standalone ./

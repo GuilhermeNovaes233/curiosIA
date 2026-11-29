@@ -1,4 +1,4 @@
-variable "nome" {
+variable "name" {
   type = string
 }
 
@@ -6,31 +6,31 @@ variable "vpc_id" {
   type = string
 }
 
-variable "subnets_publicas" {
+variable "public_subnet_ids" {
   type = list(string)
 }
 
-variable "sg_alb" {
+variable "alb_security_group_id" {
   type = string
 }
 
-variable "sg_tarefas" {
+variable "tasks_security_group_id" {
   type = string
 }
 
-variable "banco" {
-  description = "Saídas do módulo banco"
+variable "database" {
+  description = "Outputs of the database module"
   type = object({
-    endereco    = string
-    porta       = number
-    nome_banco  = string
-    usuario     = string
-    segredo_arn = string
+    address    = string
+    port       = number
+    db_name    = string
+    username   = string
+    secret_arn = string
   })
 }
 
-variable "login" {
-  description = "Saídas do módulo login"
+variable "auth" {
+  description = "Outputs of the auth module"
   type = object({
     user_pool_id  = string
     user_pool_arn = string
@@ -38,76 +38,76 @@ variable "login" {
   })
 }
 
-variable "cursos_url" {
+variable "courses_url" {
   type = string
 }
 
-variable "dominio" {
-  description = "Domínio público da plataforma (ex.: app.curiosia.com.br); null usa o endereço do ALB"
+variable "domain" {
+  description = "Public domain of the platform (e.g. app.curiosia.com.br); null uses the ALB address"
   type        = string
   default     = null
 }
 
-variable "certificado_arn" {
-  description = "Certificado ACM para HTTPS; null atende só em HTTP"
+variable "certificate_arn" {
+  description = "ACM certificate for HTTPS; null serves HTTP only"
   type        = string
   default     = null
 }
 
-variable "tag_inicial" {
-  description = "Tag da imagem usada na primeira definição de tarefa"
+variable "initial_image_tag" {
+  description = "Image tag used by the first task definition"
   type        = string
-  default     = "inicial"
+  default     = "initial"
 }
 
-variable "arquitetura" {
-  description = "X86_64 ou ARM64 (ARM é mais barato, mas exige imagens arm64)"
+variable "cpu_architecture" {
+  description = "X86_64 or ARM64 (ARM is cheaper but needs arm64 images)"
   type        = string
   default     = "X86_64"
 }
 
-variable "cpu_backend" {
+variable "backend_cpu" {
   type    = number
   default = 256
 }
 
-variable "memoria_backend" {
+variable "backend_memory" {
   type    = number
   default = 512
 }
 
-variable "quantidade_backend" {
+variable "backend_count" {
   type    = number
   default = 1
 }
 
-variable "cpu_frontend" {
+variable "frontend_cpu" {
   type    = number
   default = 256
 }
 
-variable "memoria_frontend" {
+variable "frontend_memory" {
   type    = number
   default = 512
 }
 
-variable "quantidade_frontend" {
+variable "frontend_count" {
   type    = number
   default = 1
 }
 
-variable "dias_logs" {
+variable "log_retention_days" {
   type    = number
   default = 30
 }
 
 variable "container_insights" {
-  description = "Métricas detalhadas do ECS (têm custo adicional)"
+  description = "Detailed ECS metrics (extra cost)"
   type        = bool
   default     = false
 }
 
-variable "protecao_exclusao" {
+variable "deletion_protection" {
   type    = bool
   default = true
 }

@@ -1,28 +1,28 @@
-# Backend (NestJS) e frontend (Next.js) em ECS Fargate atrás de um único ALB.
-#   /api/*  -> backend  (porta 3001)
-#   resto   -> frontend (porta 3000)
+# Backend (NestJS) and frontend (Next.js) on ECS Fargate behind a single ALB.
+#   /api/*  -> backend  (port 3001)
+#   rest    -> frontend (port 3000)
 #
-# Deploy das aplicações: o Terraform cria a primeira definição de tarefa; o
-# GitHub Actions registra novas revisões com a imagem nova e atualiza o serviço.
-# Por isso o serviço ignora mudanças em task_definition.
+# Application deploys: Terraform creates the first task definition; GitHub
+# Actions registers new revisions with the new image and updates the service.
+# That is why the service ignores changes to task_definition.
 
-data "aws_region" "atual" {}
-data "aws_caller_identity" "atual" {}
+data "aws_region" "current" {}
+data "aws_caller_identity" "current" {}
 
 locals {
-  https = var.certificado_arn != null
+  https = var.certificate_arn != null
   apps = {
-    backend  = { porta = 3001, saude = "/api/health", cpu = var.cpu_backend, memoria = var.memoria_backend, quantidade = var.quantidade_backend }
-    frontend = { porta = 3000, saude = "/", cpu = var.cpu_frontend, memoria = var.memoria_frontend, quantidade = var.quantidade_frontend }
+    backend  = { port = 3001, health_path = "/api/health", cpu = var.backend_cpu, memory = var.backend_memory, count = var.backend_count }
+    frontend = { port = 3000, health_path = "/", cpu = var.frontend_cpu, memory = var.frontend_memory, count = var.frontend_count }
   }
 }
 
-# ---------- imagens ----------
+# ---------- images ----------
 resource "aws_ecr_repository" "app" {
   for_each             = local.apps
-  name                 = "${var.nome}/${each.key}"
+  name                 = "${var.name}/${each.key}"
   image_tag_mutability = "IMMUTABLE"
-  force_delete         = !var.protecao_exclusao
+  force_delete         = !var.deletion_protection
 
   image_scanning_configuration {
     scan_on_push = true
@@ -35,7 +35,7 @@ resource "aws_ecr_lifecycle_policy" "app" {
   policy = jsonencode({
     rules = [{
       rulePriority = 1
-      description  = "Manter as 20 imagens mais recentes"
+      description  = "Keep the 20 most recent images"
       selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = 20 }
       action       = { type = "expire" }
     }]
@@ -45,13 +45,13 @@ resource "aws_ecr_lifecycle_policy" "app" {
 # ---------- logs ----------
 resource "aws_cloudwatch_log_group" "app" {
   for_each          = local.apps
-  name              = "/ecs/${var.nome}/${each.key}"
-  retention_in_days = var.dias_logs
+  name              = "/ecs/${var.name}/${each.key}"
+  retention_in_days = var.log_retention_days
 }
 
 # ---------- cluster ----------
 resource "aws_ecs_cluster" "this" {
-  name = var.nome
+  name = var.name
 
   setting {
     name  = "containerInsights"
@@ -59,8 +59,8 @@ resource "aws_ecs_cluster" "this" {
   }
 }
 
-# ---------- permissões ----------
-data "aws_iam_policy_document" "assume_ecs" {
+# ---------- IAM ----------
+data "aws_iam_policy_document" "ecs_assume" {
   statement {
     actions = ["sts:AssumeRole"]
     principals {
@@ -70,44 +70,44 @@ data "aws_iam_policy_document" "assume_ecs" {
     condition {
       test     = "StringEquals"
       variable = "aws:SourceAccount"
-      values   = [data.aws_caller_identity.atual.account_id]
+      values   = [data.aws_caller_identity.current.account_id]
     }
   }
 }
 
-# usado pelo ECS para baixar a imagem, escrever logs e ler segredos
-resource "aws_iam_role" "execucao" {
-  name               = "${var.nome}-ecs-execucao"
-  assume_role_policy = data.aws_iam_policy_document.assume_ecs.json
+# Used by ECS to pull images, write logs and read secrets
+resource "aws_iam_role" "execution" {
+  name               = "${var.name}-ecs-execution"
+  assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
-resource "aws_iam_role_policy_attachment" "execucao_padrao" {
-  role       = aws_iam_role.execucao.name
+resource "aws_iam_role_policy_attachment" "execution_default" {
+  role       = aws_iam_role.execution.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
-data "aws_iam_policy_document" "execucao_segredos" {
+data "aws_iam_policy_document" "execution_secrets" {
   statement {
     actions   = ["secretsmanager:GetSecretValue"]
-    resources = [var.banco.segredo_arn]
+    resources = [var.database.secret_arn]
   }
 }
 
-resource "aws_iam_role_policy" "execucao_segredos" {
-  name   = "segredos"
-  role   = aws_iam_role.execucao.id
-  policy = data.aws_iam_policy_document.execucao_segredos.json
+resource "aws_iam_role_policy" "execution_secrets" {
+  name   = "secrets"
+  role   = aws_iam_role.execution.id
+  policy = data.aws_iam_policy_document.execution_secrets.json
 }
 
-# identidade do código do backend em execução
+# Identity of the running backend code
 resource "aws_iam_role" "backend" {
-  name               = "${var.nome}-backend"
-  assume_role_policy = data.aws_iam_policy_document.assume_ecs.json
+  name               = "${var.name}-backend"
+  assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
 data "aws_iam_policy_document" "backend" {
   statement {
-    sid = "GerenciarContas"
+    sid = "ManageAccounts"
     actions = [
       "cognito-idp:AdminCreateUser",
       "cognito-idp:AdminSetUserPassword",
@@ -119,7 +119,7 @@ data "aws_iam_policy_document" "backend" {
       "cognito-idp:AdminGetUser",
       "cognito-idp:AdminListGroupsForUser",
     ]
-    resources = [var.login.user_pool_arn]
+    resources = [var.auth.user_pool_arn]
   }
 }
 
@@ -130,32 +130,32 @@ resource "aws_iam_role_policy" "backend" {
 }
 
 resource "aws_iam_role" "frontend" {
-  name               = "${var.nome}-frontend"
-  assume_role_policy = data.aws_iam_policy_document.assume_ecs.json
+  name               = "${var.name}-frontend"
+  assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
 # ---------- load balancer ----------
 resource "aws_lb" "this" {
-  name                       = var.nome
+  name                       = var.name
   load_balancer_type         = "application"
-  subnets                    = var.subnets_publicas
-  security_groups            = [var.sg_alb]
+  subnets                    = var.public_subnet_ids
+  security_groups            = [var.alb_security_group_id]
   drop_invalid_header_fields = true
   idle_timeout               = 60
-  enable_deletion_protection = var.protecao_exclusao
+  enable_deletion_protection = var.deletion_protection
 }
 
 resource "aws_lb_target_group" "app" {
   for_each             = local.apps
-  name                 = "${var.nome}-${substr(each.key, 0, 5)}"
-  port                 = each.value.porta
+  name                 = "${var.name}-${substr(each.key, 0, 5)}"
+  port                 = each.value.port
   protocol             = "HTTP"
   target_type          = "ip"
   vpc_id               = var.vpc_id
   deregistration_delay = 30
 
   health_check {
-    path                = each.value.saude
+    path                = each.value.health_path
     matcher             = "200-399"
     interval            = 30
     timeout             = 5
@@ -164,7 +164,7 @@ resource "aws_lb_target_group" "app" {
   }
 }
 
-# sem certificado: atende em HTTP (útil no começo do desenvolvimento)
+# No certificate: serve over HTTP (handy early in development)
 resource "aws_lb_listener" "http" {
   count             = local.https ? 0 : 1
   load_balancer_arn = aws_lb.this.arn
@@ -177,8 +177,8 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-# com certificado: HTTP só redireciona para HTTPS
-resource "aws_lb_listener" "http_redireciona" {
+# With a certificate: HTTP only redirects to HTTPS
+resource "aws_lb_listener" "http_redirect" {
   count             = local.https ? 1 : 0
   load_balancer_arn = aws_lb.this.arn
   port              = 80
@@ -200,7 +200,7 @@ resource "aws_lb_listener" "https" {
   port              = 443
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
-  certificate_arn   = var.certificado_arn
+  certificate_arn   = var.certificate_arn
 
   default_action {
     type             = "forward"
@@ -224,61 +224,61 @@ resource "aws_lb_listener_rule" "api" {
   }
 }
 
-# ---------- definições de tarefa ----------
+# ---------- task definitions ----------
 locals {
-  regiao  = data.aws_region.atual.region
-  app_url = var.dominio != null ? "https://${var.dominio}" : "http://${aws_lb.this.dns_name}"
+  region  = data.aws_region.current.region
+  app_url = var.domain != null ? "https://${var.domain}" : "http://${aws_lb.this.dns_name}"
 
-  ambiente_backend = {
+  backend_environment = {
     NODE_ENV             = "production"
     PORT                 = "3001"
-    AWS_REGION           = local.regiao
-    DB_HOST              = var.banco.endereco
-    DB_PORT              = tostring(var.banco.porta)
-    DB_NAME              = var.banco.nome_banco
-    DB_USER              = var.banco.usuario
+    AWS_REGION           = local.region
+    DB_HOST              = var.database.address
+    DB_PORT              = tostring(var.database.port)
+    DB_NAME              = var.database.db_name
+    DB_USER              = var.database.username
     DB_SSL               = "true"
-    COGNITO_USER_POOL_ID = var.login.user_pool_id
-    COGNITO_CLIENT_ID    = var.login.client_id
-    CURSOS_URL           = var.cursos_url
+    COGNITO_USER_POOL_ID = var.auth.user_pool_id
+    COGNITO_CLIENT_ID    = var.auth.client_id
+    COURSES_URL          = var.courses_url
     APP_URL              = local.app_url
   }
 
-  ambiente_frontend = {
+  frontend_environment = {
     NODE_ENV             = "production"
     PORT                 = "3000"
     HOSTNAME             = "0.0.0.0"
-    AWS_REGION           = local.regiao
-    COGNITO_USER_POOL_ID = var.login.user_pool_id
-    COGNITO_CLIENT_ID    = var.login.client_id
-    CURSOS_URL           = var.cursos_url
+    AWS_REGION           = local.region
+    COGNITO_USER_POOL_ID = var.auth.user_pool_id
+    COGNITO_CLIENT_ID    = var.auth.client_id
+    COURSES_URL          = var.courses_url
     APP_URL              = local.app_url
   }
 }
 
 resource "aws_ecs_task_definition" "backend" {
-  family                   = "${var.nome}-backend"
+  family                   = "${var.name}-backend"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   cpu                      = local.apps.backend.cpu
-  memory                   = local.apps.backend.memoria
-  execution_role_arn       = aws_iam_role.execucao.arn
+  memory                   = local.apps.backend.memory
+  execution_role_arn       = aws_iam_role.execution.arn
   task_role_arn            = aws_iam_role.backend.arn
 
   runtime_platform {
     operating_system_family = "LINUX"
-    cpu_architecture        = var.arquitetura
+    cpu_architecture        = var.cpu_architecture
   }
 
   container_definitions = jsonencode([{
     name         = "backend"
-    image        = "${aws_ecr_repository.app["backend"].repository_url}:${var.tag_inicial}"
+    image        = "${aws_ecr_repository.app["backend"].repository_url}:${var.initial_image_tag}"
     essential    = true
     portMappings = [{ containerPort = 3001, protocol = "tcp" }]
-    environment  = [for k, v in local.ambiente_backend : { name = k, value = v }]
+    environment  = [for k, v in local.backend_environment : { name = k, value = v }]
     secrets = [{
       name      = "DB_PASSWORD"
-      valueFrom = "${var.banco.segredo_arn}:password::"
+      valueFrom = "${var.database.secret_arn}:password::"
     }]
     readonlyRootFilesystem = true
     mountPoints            = [{ sourceVolume = "tmp", containerPath = "/tmp" }]
@@ -286,7 +286,7 @@ resource "aws_ecs_task_definition" "backend" {
       logDriver = "awslogs"
       options = {
         awslogs-group         = aws_cloudwatch_log_group.app["backend"].name
-        awslogs-region        = local.regiao
+        awslogs-region        = local.region
         awslogs-stream-prefix = "backend"
       }
     }
@@ -298,30 +298,30 @@ resource "aws_ecs_task_definition" "backend" {
 }
 
 resource "aws_ecs_task_definition" "frontend" {
-  family                   = "${var.nome}-frontend"
+  family                   = "${var.name}-frontend"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   cpu                      = local.apps.frontend.cpu
-  memory                   = local.apps.frontend.memoria
-  execution_role_arn       = aws_iam_role.execucao.arn
+  memory                   = local.apps.frontend.memory
+  execution_role_arn       = aws_iam_role.execution.arn
   task_role_arn            = aws_iam_role.frontend.arn
 
   runtime_platform {
     operating_system_family = "LINUX"
-    cpu_architecture        = var.arquitetura
+    cpu_architecture        = var.cpu_architecture
   }
 
   container_definitions = jsonencode([{
     name         = "frontend"
-    image        = "${aws_ecr_repository.app["frontend"].repository_url}:${var.tag_inicial}"
+    image        = "${aws_ecr_repository.app["frontend"].repository_url}:${var.initial_image_tag}"
     essential    = true
     portMappings = [{ containerPort = 3000, protocol = "tcp" }]
-    environment  = [for k, v in local.ambiente_frontend : { name = k, value = v }]
+    environment  = [for k, v in local.frontend_environment : { name = k, value = v }]
     logConfiguration = {
       logDriver = "awslogs"
       options = {
         awslogs-group         = aws_cloudwatch_log_group.app["frontend"].name
-        awslogs-region        = local.regiao
+        awslogs-region        = local.region
         awslogs-stream-prefix = "frontend"
       }
     }
@@ -329,34 +329,34 @@ resource "aws_ecs_task_definition" "frontend" {
 }
 
 locals {
-  definicoes = {
+  task_definitions = {
     backend  = aws_ecs_task_definition.backend.arn
     frontend = aws_ecs_task_definition.frontend.arn
   }
 }
 
-# ---------- serviços ----------
+# ---------- services ----------
 resource "aws_ecs_service" "app" {
   for_each                          = local.apps
   name                              = each.key
   cluster                           = aws_ecs_cluster.this.id
-  task_definition                   = local.definicoes[each.key]
-  desired_count                     = each.value.quantidade
+  task_definition                   = local.task_definitions[each.key]
+  desired_count                     = each.value.count
   launch_type                       = "FARGATE"
   health_check_grace_period_seconds = 60
   enable_execute_command            = false
   propagate_tags                    = "SERVICE"
 
   network_configuration {
-    subnets          = var.subnets_publicas
-    security_groups  = [var.sg_tarefas]
+    subnets          = var.public_subnet_ids
+    security_groups  = [var.tasks_security_group_id]
     assign_public_ip = true
   }
 
   load_balancer {
     target_group_arn = aws_lb_target_group.app[each.key].arn
     container_name   = each.key
-    container_port   = each.value.porta
+    container_port   = each.value.port
   }
 
   deployment_circuit_breaker {

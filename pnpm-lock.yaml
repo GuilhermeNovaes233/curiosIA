@@ -17,9 +17,9 @@ importers:
 
   backend:
     dependencies:
-      '@curiosia/contratos':
+      '@curiosia/contracts':
         specifier: workspace:*
-        version: link:../packages/contratos
+        version: link:../packages/contracts
       '@nestjs/common':
         specifier: ^11.1.0
         version: 11.2.12(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -51,9 +51,9 @@ importers:
 
   frontend:
     dependencies:
-      '@curiosia/contratos':
+      '@curiosia/contracts':
         specifier: workspace:*
-        version: link:../packages/contratos
+        version: link:../packages/contracts
       next:
         specifier: ^15.3.0
         version: 15.5.29(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -77,7 +77,7 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
-  packages/contratos:
+  packages/contracts:
     devDependencies:
       typescript:
         specifier: ^5.8.0

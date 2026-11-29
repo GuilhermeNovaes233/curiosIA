@@ -11,7 +11,7 @@
     "pretest": "tsc -p tsconfig.json --outDir dist-test"
   },
   "dependencies": {
-    "@curiosia/contratos": "workspace:*",
+    "@curiosia/contracts": "workspace:*",
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",

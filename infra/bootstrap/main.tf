@@ -1,10 +1,10 @@
-# Recursos da conta, criados uma única vez, antes dos ambientes:
-# - bucket S3 que guarda o estado do Terraform dos ambientes
-# - provedor OIDC do GitHub (um por conta AWS)
-# - orçamento com alerta de custo por e-mail
+# Account-level resources, created once, before any environment:
+# - S3 bucket that stores the environments' Terraform state
+# - GitHub OIDC provider (one per AWS account)
+# - Monthly budget with an email cost alert
 #
-# Este stack usa estado local (terraform.tfstate nesta pasta). Guarde esse arquivo
-# em local seguro ou apague-o depois: os recursos aqui mudam raramente.
+# This stack uses local state (terraform.tfstate in this folder). Keep that file
+# somewhere safe or delete it afterwards: these resources rarely change.
 
 terraform {
   required_version = ">= 1.10"
@@ -20,47 +20,47 @@ provider "aws" {
   region = "sa-east-1"
   default_tags {
     tags = {
-      Projeto       = "CuriosIA"
-      GerenciadoPor = "terraform"
-      Stack         = "bootstrap"
+      Project   = "CuriosIA"
+      ManagedBy = "terraform"
+      Stack     = "bootstrap"
     }
   }
 }
 
-variable "nome_bucket_estado" {
-  description = "Nome globalmente único do bucket de estado, ex.: curiosia-terraform-estado-123456789012"
+variable "state_bucket_name" {
+  description = "Globally unique name for the state bucket, e.g. curiosia-terraform-state-123456789012"
   type        = string
 }
 
-variable "email_alerta_custos" {
-  description = "E-mail que recebe os alertas do orçamento"
+variable "cost_alert_email" {
+  description = "Email address that receives budget alerts"
   type        = string
 }
 
-variable "orcamento_mensal_usd" {
-  description = "Limite mensal de gastos da conta, em dólares"
+variable "monthly_budget_usd" {
+  description = "Monthly spending limit for the account, in US dollars"
   type        = number
   default     = 150
 }
 
-# ---------- estado do Terraform ----------
-resource "aws_s3_bucket" "estado" {
-  bucket = var.nome_bucket_estado
+# ---------- Terraform state ----------
+resource "aws_s3_bucket" "state" {
+  bucket = var.state_bucket_name
 
   lifecycle {
     prevent_destroy = true
   }
 }
 
-resource "aws_s3_bucket_versioning" "estado" {
-  bucket = aws_s3_bucket.estado.id
+resource "aws_s3_bucket_versioning" "state" {
+  bucket = aws_s3_bucket.state.id
   versioning_configuration {
     status = "Enabled"
   }
 }
 
-resource "aws_s3_bucket_server_side_encryption_configuration" "estado" {
-  bucket = aws_s3_bucket.estado.id
+resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+  bucket = aws_s3_bucket.state.id
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm = "AES256"
@@ -68,18 +68,18 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "estado" {
   }
 }
 
-resource "aws_s3_bucket_public_access_block" "estado" {
-  bucket                  = aws_s3_bucket.estado.id
+resource "aws_s3_bucket_public_access_block" "state" {
+  bucket                  = aws_s3_bucket.state.id
   block_public_acls       = true
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
 
-resource "aws_s3_bucket_lifecycle_configuration" "estado" {
-  bucket = aws_s3_bucket.estado.id
+resource "aws_s3_bucket_lifecycle_configuration" "state" {
+  bucket = aws_s3_bucket.state.id
   rule {
-    id     = "versoes-antigas"
+    id     = "old-versions"
     status = "Enabled"
     filter {}
     noncurrent_version_expiration {
@@ -91,17 +91,17 @@ resource "aws_s3_bucket_lifecycle_configuration" "estado" {
   }
 }
 
-# ---------- GitHub Actions sem chaves de acesso (OIDC) ----------
+# ---------- GitHub Actions without access keys (OIDC) ----------
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
   client_id_list = ["sts.amazonaws.com"]
 }
 
-# ---------- alerta de custos ----------
-resource "aws_budgets_budget" "mensal" {
-  name         = "curiosia-mensal"
+# ---------- cost alert ----------
+resource "aws_budgets_budget" "monthly" {
+  name         = "curiosia-monthly"
   budget_type  = "COST"
-  limit_amount = tostring(var.orcamento_mensal_usd)
+  limit_amount = tostring(var.monthly_budget_usd)
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
@@ -110,7 +110,7 @@ resource "aws_budgets_budget" "mensal" {
     threshold                  = 80
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.email_alerta_custos]
+    subscriber_email_addresses = [var.cost_alert_email]
   }
 
   notification {
@@ -118,12 +118,12 @@ resource "aws_budgets_budget" "mensal" {
     threshold                  = 100
     threshold_type             = "PERCENTAGE"
     notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.email_alerta_custos]
+    subscriber_email_addresses = [var.cost_alert_email]
   }
 }
 
-output "bucket_estado" {
-  value = aws_s3_bucket.estado.bucket
+output "state_bucket" {
+  value = aws_s3_bucket.state.bucket
 }
 
 output "github_oidc_arn" {

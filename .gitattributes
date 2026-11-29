@@ -1,4 +1,4 @@
-# Finais de linha LF no repositório (evita problemas com Dockerfiles e scripts no Windows)
+# LF line endings in the repository (avoids issues with Dockerfiles and scripts on Windows)
 * text=auto eol=lf
 *.png binary
 *.jpg binary
