@@ -19,28 +19,64 @@ curiosia/
 
 ## Desenvolvimento local
 
-Requisitos: Node 22 e pnpm 9 (`corepack enable`).
+Requisitos: Node 22, pnpm 9 (`npm install -g pnpm@9`) e Docker Desktop (para o Postgres local).
 
 ```bash
 pnpm install
-pnpm build        # contracts, backend e frontend
-pnpm test         # testes do backend
-pnpm dev          # backend em :3001 e frontend em :3000
+docker compose up -d                       # Postgres 17 em localhost:5432
+cp backend/.env.example backend/.env       # no Windows: copy backend\.env.example backend\.env
+pnpm build                                 # contracts, backend e frontend
+pnpm test                                  # testes (os do banco usam o Postgres local)
 ```
 
-Copie `backend/.env.example` para `backend/.env` e preencha com os valores do ambiente dev
-(saídas do Terraform). Sem as variáveis do Cognito, o backend sobe, mas as rotas protegidas
-respondem 503 de propósito: o login falha fechado.
+Em dois terminais:
+
+```bash
+pnpm --filter @curiosia/backend start      # http://localhost:3001 (aplica as migrações ao subir)
+pnpm --filter @curiosia/frontend dev       # http://localhost:3000
+```
+
+Sem as variáveis do Cognito, o backend sobe, mas as rotas protegidas respondem 503 de propósito:
+o login falha fechado. Sem `DB_HOST`, a API sobe sem banco e as rotas que usam dados respondem 503.
 
 Rotas do backend:
 
 | Rota | Acesso | Para quê |
 |---|---|---|
-| `GET /api/health` | público | health check do load balancer |
+| `GET /api/health` | público | health check do load balancer (não consulta o banco) |
+| `GET /api/health/db` | público | o banco está respondendo? |
 | `GET /api/me` | qualquer usuário logado | dados de quem está logado |
 | `GET /api/me/dashboard` | `guardian`, `teacher` ou `admin` | exemplo de rota restrita por perfil |
 
 Perfis (grupos do Cognito): `guardian` (responsável), `teacher` (professor), `student` (aluno) e `admin`.
+
+## Banco de dados
+
+PostgreSQL 17: RDS na AWS (`infra/modules/database`) e Docker no seu computador
+(`docker-compose.yml`). O acesso é pelo [Drizzle ORM](https://orm.drizzle.team/).
+
+- **Modelo:** `backend/src/database/schema.ts`, com usuários (espelho do Cognito), alunos, escolas,
+  turmas, vínculos responsável–aluno, consentimentos (LGPD), progresso nas aulas e descobertas.
+- **Migrações:** arquivos SQL em `backend/drizzle/`, versionados no Git. A API aplica as pendentes
+  ao subir, com uma trava no Postgres para duas tarefas nunca migrarem ao mesmo tempo.
+
+Para mudar o banco:
+
+```bash
+# 1. edite backend/src/database/schema.ts
+pnpm --filter @curiosia/backend db:generate   # 2. gera backend/drizzle/NNNN_*.sql
+# 3. revise o SQL gerado e faça commit junto com o schema
+```
+
+O CI falha se o schema mudar sem a migração correspondente. Para aplicar as migrações sem subir a
+API: `pnpm --filter @curiosia/backend db:migrate`.
+
+Os testes do banco apagam e recriam o banco de `TEST_DATABASE_URL` (o nome precisa conter "test";
+o `docker compose` já cria o `curiosia_test`). Sem essa variável, eles são pulados localmente;
+no CI, rodam contra um Postgres 17 de serviço.
+
+Na AWS, a conexão usa TLS verificado com o certificado do RDS (embutido na imagem) e a senha vem
+do Secrets Manager.
 
 ## Frontend
 

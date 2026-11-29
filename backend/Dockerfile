@@ -22,6 +22,11 @@ WORKDIR /app
 COPY --from=build --chown=node:node /out/node_modules ./node_modules
 COPY --from=build --chown=node:node /out/package.json ./package.json
 COPY --from=build --chown=node:node /repo/backend/dist ./dist
+# SQL migrations, applied by the API when it starts (see src/database/migrate.ts)
+COPY --from=build --chown=node:node /repo/backend/drizzle ./drizzle
+# Amazon RDS certificate bundle, so the TLS connection to the database is verified
+ADD --chown=node:node https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /app/certs/rds-global-bundle.pem
+ENV DB_SSL_CA=/app/certs/rds-global-bundle.pem
 USER node
 EXPOSE 3001
 CMD ["node", "dist/main.js"]

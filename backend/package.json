@@ -8,7 +8,9 @@
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput & node --env-file-if-exists=.env --watch dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test --test-reporter=spec dist-test/**/*.test.js",
-    "pretest": "tsc -p tsconfig.json --outDir dist-test"
+    "pretest": "tsc -p tsconfig.json --outDir dist-test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env dist/database/migrate.js"
   },
   "dependencies": {
     "@curiosia/contracts": "workspace:*",
@@ -16,15 +18,20 @@
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
     "aws-jwt-verify": "^5.1.0",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.15.0",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^5.8.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "drizzle"
   ]
 }
