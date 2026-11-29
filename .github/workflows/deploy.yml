@@ -1,0 +1,81 @@
+name: Deploy
+
+on:
+  # dev: automático a cada push na main que mexa no app
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - frontend/**
+      - packages/**
+      - pnpm-lock.yaml
+  # prod (ou dev sob demanda): manual
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: Ambiente
+        type: choice
+        options: [dev, prod]
+        default: dev
+      backend:
+        description: Publicar o backend
+        type: boolean
+        default: true
+      frontend:
+        description: Publicar o frontend
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-${{ inputs.ambiente || 'dev' }}
+  cancel-in-progress: false
+
+jobs:
+  mudancas:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.filtro.outputs.backend }}
+      frontend: ${{ steps.filtro.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filtro
+        with:
+          filters: |
+            backend:
+              - backend/**
+              - packages/**
+              - pnpm-lock.yaml
+            frontend:
+              - frontend/**
+              - packages/**
+              - pnpm-lock.yaml
+
+  backend:
+    needs: [mudancas]
+    if: |
+      always() && (
+        (github.event_name == 'push' && needs.mudancas.outputs.backend == 'true') ||
+        (github.event_name == 'workflow_dispatch' && inputs.backend)
+      )
+    uses: ./.github/workflows/deploy-app.yml
+    with:
+      app: backend
+      ambiente: ${{ inputs.ambiente || 'dev' }}
+
+  frontend:
+    needs: [mudancas]
+    if: |
+      always() && (
+        (github.event_name == 'push' && needs.mudancas.outputs.frontend == 'true') ||
+        (github.event_name == 'workflow_dispatch' && inputs.frontend)
+      )
+    uses: ./.github/workflows/deploy-app.yml
+    with:
+      app: frontend
+      ambiente: ${{ inputs.ambiente || 'dev' }}

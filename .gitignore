@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+.turbo/
+*.log
+.env
+.env.*
+!.env.exemplo
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.lock.hcl.bak

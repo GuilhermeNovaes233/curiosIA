@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+infra
+.git
+.github
+**/*.log
+**/.env

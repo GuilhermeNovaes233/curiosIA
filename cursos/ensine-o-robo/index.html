@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensine o robô · CuriosIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FF;--ink:#24204A;--muted:#7A7699;--line:#E2DCFA;--roxo:#5B3FD6;--roxoEsc:#3E26A8;--roxo-claro:#EEE9FF;--laranja:#FF8A3D;--amarelo:#FFC93D;--verde:#14A35A;--verde-claro:#E3F8EC;--vermelho:#E0424A;--vermelho-claro:#FDE8E9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;overflow-x:hidden}
+button{font-family:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--roxo);color:#fff;box-shadow:0 4px 0 var(--roxoEsc);transition:transform .08s,box-shadow .1s,filter .15s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--roxoEsc)}
+button.lar{background:var(--laranja);box-shadow:0 4px 0 #C9601B}
+button.sec{background:#fff;color:var(--roxo);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+button.verde{background:var(--verde);box-shadow:0 4px 0 #0B7A41}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+input{font-family:inherit;font-weight:800;font-size:16px;border:3px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--ink);background:#fff;width:100%}
+input:focus{outline:none;border-color:var(--roxo)}
+.esconde{display:none!important}
+.surge{animation:surge .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes surge{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes treme{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.treme{animation:treme .45s}
+@keyframes pulsa{50%{transform:scale(1.06)}}
+@keyframes flutua{50%{transform:translateY(-6px)}}
+
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1040px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:6px;font-weight:900;font-size:22px;color:var(--roxo)}
+.logo b{color:var(--laranja)}
+.logo svg{width:34px;height:34px}
+.mapa{display:flex;gap:8px;margin:0 auto}
+.mapa button{width:42px;height:42px;padding:0;border-radius:50%;font-size:17px;background:#fff;color:var(--roxo);border:3px solid var(--line);box-shadow:none}
+.mapa button.atual{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+.mapa button.feita{background:var(--verde);color:#fff;border-color:var(--verde)}
+.mapa button.trancada{color:#C7C0EA;cursor:not-allowed}
+.caderno-btn{white-space:nowrap;background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:none;padding:8px 14px;font-size:15px}
+.caderno-btn b{background:var(--amarelo);border-radius:99px;padding:1px 8px;margin-left:4px}
+.caderno-btn.pula{animation:pulsa .5s 2}
+
+main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
+.fase{display:none}
+.fase.ativa{display:block;animation:surge .4s}
+.titulo{text-align:center;margin:8px 0 2px;font-size:32px;font-weight:900;letter-spacing:-.6px}
+.pedido{text-align:center;font-size:20px;font-weight:800;color:var(--roxo);margin:0 0 18px;min-height:30px}
+.palco{background:#fff;border:3px solid var(--line);border-radius:26px;padding:22px;position:relative}
+.linha{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.coluna{display:flex;flex-direction:column;align-items:center;gap:12px}
+.proxima{display:flex;justify-content:center;margin-top:22px}
+.proxima button{font-size:19px;padding:14px 26px;animation:pulsa 1.2s infinite}
+.presente{position:absolute;top:12px;right:12px;background:none;box-shadow:none;font-size:28px;padding:4px;animation:pulsa 1.6s infinite;z-index:2}
+.fato{position:absolute;top:56px;right:12px;max-width:270px;background:var(--amarelo);color:#4A3500;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;z-index:3}
+
+/* Bipo */
+.bipo-zona{display:flex;align-items:flex-end;gap:10px}
+.bipo{width:110px;flex:none;animation:flutua 3s ease-in-out infinite}
+.bipo.grande{width:150px}
+.fala{background:var(--roxo-claro);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:800;max-width:260px;min-height:44px;position:relative}
+
+/* bichos */
+.bicho{width:96px;border-radius:18px;background:#FAF8FF;border:3px solid var(--line);padding:4px;position:relative;transition:border-color .2s,transform .15s}
+.bicho svg{display:block;width:100%}
+.bicho.grande{width:200px;border-width:4px}
+.bicho.clica{cursor:pointer}
+.bicho.clica:hover{transform:translateY(-3px);border-color:var(--roxo)}
+.bicho .selo{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;border:3px solid #fff}
+.bicho .selo.ok{background:var(--verde)}
+.bicho .selo.no{background:var(--vermelho)}
+.bicho .etq{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--roxo);color:#fff;font-weight:900;font-size:13px;border-radius:99px;padding:2px 10px;white-space:nowrap;border:2px solid #fff}
+.bicho .etq.cachorro{background:var(--laranja)}
+.bicho .etq.errada{background:var(--vermelho)}
+.bicho .nome{position:absolute;top:-12px;left:-6px;background:var(--ink);color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.grade{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center}
+.grade .bicho{width:84px}
+#misterio4 .bicho{width:130px}
+#misterio4{gap:24px}
+#novos3 .bicho{width:104px}
+#novos3{gap:22px 18px}
+.prova{background:var(--bg);border-radius:20px;padding:16px;width:100%}
+.prova h3{margin:0 0 10px;text-align:center;font-size:18px}
+.nota{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:12px}
+.nota .num{font-size:30px;font-weight:900;color:var(--roxo);min-width:84px;text-align:right}
+.barra{width:240px;height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.barra div{height:100%;width:0;background:var(--verde);border-radius:99px;transition:width .5s}
+.escolha button{min-width:150px;font-size:18px}
+.contagem{font-weight:900;color:var(--muted)}
+.previsao{background:var(--roxo-claro);border-radius:20px;padding:16px;text-align:center;width:100%;max-width:640px}
+.previsao .q{font-weight:900;font-size:19px;margin-bottom:12px}
+.duas{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.duas{grid-template-columns:1fr}}
+.certeza{font-weight:900;font-size:22px;text-align:center}
+.certeza small{display:block;font-size:14px;color:var(--muted)}
+
+/* desenho */
+.tela{background:#fff;border:3px dashed var(--line);border-radius:20px;touch-action:none;cursor:crosshair;display:block}
+.cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border-radius:16px;padding:10px;width:150px}
+.cat input{text-align:center;padding:6px}
+.cat button{width:100%;padding:9px}
+.cat .n{font-weight:900;color:var(--muted);font-size:14px}
+.mini{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:28px}
+.mini canvas{width:26px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.modos{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:16px}
+.modos button{box-shadow:none;background:transparent;color:var(--roxo)}
+.modos button.sel{background:var(--roxo);color:#fff}
+
+/* descoberta, caderno */
+.descoberta{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);visibility:hidden;width:min(540px,92vw);background:var(--ink);color:#fff;border-radius:22px;padding:16px 18px;z-index:20;transition:transform .45s cubic-bezier(.2,1.3,.5,1);box-shadow:0 20px 50px rgba(36,32,74,.35);display:flex;gap:14px;align-items:center}
+.descoberta.mostra{transform:translate(-50%,0);visibility:visible}
+.descoberta .ic{width:80px;flex:none}
+.descoberta .tag{color:var(--amarelo);font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.descoberta h3{margin:2px 0 4px;font-size:22px}
+.descoberta p{margin:0 0 10px;color:#D9D5F5}
+.descoberta button{background:var(--amarelo);color:var(--ink);box-shadow:0 4px 0 #C99A16}
+.caderno{position:fixed;inset:0 0 0 auto;width:min(380px,100vw);background:#fff;z-index:30;transform:translateX(105%);visibility:hidden;transition:transform .35s;padding:20px;overflow:auto;box-shadow:-20px 0 50px rgba(36,32,74,.2)}
+.caderno.aberto{transform:none;visibility:visible}
+.pagina{display:flex;gap:12px;padding:12px;border-radius:14px;background:var(--bg);margin-bottom:8px}
+.pagina .ic{font-size:28px}
+.pagina b{display:block}
+.pagina small{color:var(--muted);font-weight:700}
+.pagina.vazia{opacity:.5}
+.cortina{position:fixed;inset:0;background:rgba(36,32,74,.3);z-index:25;display:none}
+.cortina.aberta{display:block}
+.cert{max-width:640px;margin:0 auto;text-align:center;border:6px double var(--roxo);border-radius:26px;padding:28px;background:#fff}
+.cert h2{font-size:34px;margin:4px 0;color:var(--roxo)}
+.cert .nomec{font-size:30px;font-weight:900;border-bottom:4px solid var(--amarelo);display:inline-block;min-width:240px;padding:0 14px;margin:10px 0}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;font-size:28px}
+.selos span.off{filter:grayscale(1);opacity:.25}
+.confete{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:cai linear forwards;z-index:40}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:640px){header{padding:10px 12px;gap:8px}.logo span{display:none}.mapa{gap:4px}.mapa button{width:34px;height:34px;font-size:14px;border-width:2px}.titulo{font-size:25px}.pedido{font-size:17px}.palco{padding:14px}.bipo{width:84px}.bicho.grande{width:160px}.grade .bicho{width:70px}.barra{width:150px}.caderno-btn{padding:6px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo"></div>
+  <div class="mapa" id="mapa"></div>
+  <button class="caderno-btn" id="abreCaderno">📓 <b id="nDesc">0</b></button>
+</header>
+<main>
+
+<!-- AULA 1 -->
+<section class="fase" id="f1">
+  <h1 class="titulo">O Bipo não sabe nada</h1>
+  <p class="pedido" id="p1">Diga ao Bipo o que é cada bicho.</p>
+  <div class="palco">
+    <button class="presente" data-fato="Para aprender a reconhecer gatos, algumas IAs viram milhões de fotos. Você vai ensinar o Bipo com bem menos!">🎁</button>
+    <div class="duas">
+      <div class="coluna">
+        <div class="bipo-zona"><div class="bipo" id="bipo1"></div><div class="fala" id="fala1">Eu não sei nada! Me ensina?</div></div>
+        <div id="carta1"></div>
+        <div class="linha escolha"><button id="eGato">🐱 Gato</button><button class="lar" id="eCao">🐶 Cachorro</button></div>
+        <div class="contagem" id="cont1">Exemplos ensinados: 0</div>
+      </div>
+      <div class="coluna">
+        <div class="prova"><h3>📝 Prova do Bipo</h3><div class="grade" id="prova1"></div>
+          <div class="nota"><span class="num" id="nota1">0/12</span><div class="barra"><div id="barra1"></div></div></div></div>
+        <div class="previsao esconde" id="prev1"><div class="q">🤔 Se você ensinar mais exemplos, o Bipo vai...</div>
+          <div class="linha"><button class="sec" data-p="mais">acertar mais</button><button class="sec" data-p="igual">continuar igual</button><button class="sec" data-p="menos">acertar menos</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="proxima esconde" id="nx1"><button data-ir="2">Próxima aula ➜</button></div>
+</section>
+
+<!-- AULA 2 -->
+<section class="fase" id="f2">
+  <h1 class="titulo">Exemplos ruins</h1>
+  <p class="pedido" id="p2">Alguém ensinou o Bipo errado! Ache os erros e clique para corrigir.</p>
+  <div class="palco">
+    <button class="presente" data-fato="Em IA existe um ditado: lixo entra, lixo sai. Se os dados de treino estão errados, a IA aprende errado.">🎁</button>
+    <div class="duas">
+      <div class="coluna"><div class="bipo-zona"><div class="bipo" id="bipo2"></div><div class="fala" id="fala2">Eu estudei direitinho... por que estou errando?</div></div>
+        <div class="contagem" id="cont2"></div></div>
+      <div class="coluna">
+        <div class="prova"><h3>📚 O que ensinaram ao Bipo</h3><div class="grade" id="treino2"></div></div>
+        <div class="nota"><span class="num" id="nota2">0/12</span><div class="barra"><div id="barra2"></div></div></div>
+        <div class="contagem">Nota na prova</div>
+      </div>
+    </div>
+  </div>
+  <div class="proxima esconde" id="nx2"><button data-ir="3">Próxima aula ➜</button></div>
+</section>
+
+<!-- AULA 3 -->
+<section class="fase" id="f3">
+  <h1 class="titulo">O Bipo injusto</h1>
+  <p class="pedido" id="p3">O Bipo estudou com estes bichos. Agora vem bicho novo!</p>
+  <div class="palco">
+    <button class="presente" data-fato="Já aconteceu de verdade: sistemas de reconhecimento de rosto errarem mais com pessoas que apareciam pouco nos dados de treino.">🎁</button>
+    <div class="coluna">
+      <div class="prova"><h3>📚 O que o Bipo estudou</h3><div class="grade" id="treino3"></div></div>
+      <div class="previsao" id="prev3"><div class="q">🤔 O Bipo vai acertar todos os bichos novos?</div>
+        <div class="linha"><button class="sec" data-p="sim">Sim, todos</button><button class="sec" data-p="nao">Vai errar algum</button></div></div>
+      <div class="bipo-zona esconde" id="zona3"><div class="bipo" id="bipo3"></div><div class="fala" id="fala3"></div></div>
+      <div class="prova esconde" id="testeBox3"><h3>🆕 Bichos novos</h3><div class="grade" id="novos3"></div></div>
+      <div class="prova esconde" id="varBox3"><h3>🧺 Caixa de variedade: clique para ensinar</h3><div class="grade" id="var3"></div></div>
+    </div>
+  </div>
+  <div class="proxima esconde" id="nx3"><button data-ir="4">Próxima aula ➜</button></div>
+</section>
+
+<!-- AULA 4 -->
+<section class="fase" id="f4">
+  <h1 class="titulo">Será que ele entende?</h1>
+  <p class="pedido" id="p4">Mostre ao Bipo coisas que ele nunca viu.</p>
+  <div class="palco">
+    <button class="presente" data-fato="Uma IA de imagens já confundiu um muffin de mirtilo com a cara de um cachorro chihuahua. Pesquise as fotos: parecem mesmo!">🎁</button>
+    <div class="coluna">
+      <div class="grade" id="misterio4"></div>
+      <div class="bipo-zona"><div class="bipo grande" id="bipo4"></div><div class="fala" id="fala4">Pode me mostrar qualquer coisa!</div></div>
+      <div class="certeza esconde" id="cert4"></div>
+      <div class="previsao esconde" id="prev4"><div class="q">🤔 O Bipo sabe o que é um leão?</div>
+        <div class="linha"><button class="sec" data-p="sim">Sabe, ele é esperto</button><button class="sec" data-p="nao">Não, só achou parecido</button></div></div>
+    </div>
+  </div>
+  <div class="proxima esconde" id="nx4"><button data-ir="5">Próxima aula ➜</button></div>
+</section>
+
+<!-- AULA 5 -->
+<section class="fase" id="f5">
+  <h1 class="titulo">Meu classificador</h1>
+  <p class="pedido" id="p5">Escolha 3 coisas e desenhe exemplos de cada uma.</p>
+  <div class="palco">
+    <button class="presente" data-fato="É assim que o seu celular aprende a reconhecer a sua letra ou o seu rosto: exemplos, treino e teste.">🎁</button>
+    <div class="duas">
+      <div class="coluna">
+        <div class="modos"><button class="sel" id="mEnsinar">✏️ Ensinar</button><button id="mTestar">🔍 Testar</button></div>
+        <canvas class="tela" id="tela" width="260" height="260"></canvas>
+        <button class="sec" id="limpa">🧽 Apagar</button>
+      </div>
+      <div class="coluna">
+        <div class="bipo-zona"><div class="bipo" id="bipo5"></div><div class="fala" id="fala5">Desenhe e me diga o que é!</div></div>
+        <div class="cats" id="cats5"></div>
+        <div class="certeza esconde" id="cert5"></div>
+      </div>
+    </div>
+  </div>
+  <div class="proxima esconde" id="nx5"><button data-ir="6">Ver meu certificado ➜</button></div>
+</section>
+
+<!-- CERTIFICADO -->
+<section class="fase" id="f6">
+  <h1 class="titulo">Você ensinou um robô! 🎉</h1>
+  <p class="pedido">Escreva seu nome no certificado.</p>
+  <div class="linha" style="margin-bottom:20px"><input id="nomeC" placeholder="Seu nome" maxlength="40" style="max-width:340px;text-align:center"></div>
+  <div class="cert">
+    <div style="color:var(--laranja);font-weight:900;letter-spacing:2px">CERTIFICADO CURIOSIA</div>
+    <h2>Treinador de Robôs</h2>
+    <div class="nomec" id="nomeV">Seu nome</div>
+    <div>completou o curso <b>Ensine o robô</b> e fez <b id="nC">0</b> de 7 descobertas.</div>
+    <div class="selos" id="selos"></div>
+    <div style="width:120px;margin:16px auto 0" id="bipoCert"></div>
+  </div>
+</section>
+</main>
+
+<div class="descoberta" id="desc"><div class="ic" id="dIc"></div><div><div class="tag">✨ Nova descoberta</div><h3 id="dTit"></h3><p id="dTxt"></p><button id="dOk">Guardar no caderno 📓</button></div></div>
+<div class="cortina" id="cortina"></div>
+<aside class="caderno" id="caderno"><div class="linha" style="justify-content:space-between"><h2 style="margin:0">📓 Caderno</h2><button class="sec" id="fechaCaderno" style="padding:6px 12px">✕</button></div><p style="color:var(--muted);font-weight:700">Suas descobertas sobre como a IA aprende.</p><div id="paginas"></div></aside>
+
+<script>
+/*CORE*/
+const CORES = { laranja: "#F29A4A", cinza: "#9AA0A8", preto: "#3F3D4A", marrom: "#8B5E3C", branco: "#F1ECE2", creme: "#E7C995" };
+const NOMES_COR = Object.keys(CORES);
+// a = {id, tipo:'gato'|'cachorro'|null, cor, orelha:'pontuda'|'caida'|'redonda', focinho:0..1, bigode, tam, juba?, brinquedo?, nome?}
+const A = (id, tipo, cor, orelha, focinho, bigode, tam, extra) => Object.assign({ id, tipo, cor, orelha, focinho, bigode, tam }, extra || {});
+
+// prova do Bipo: 12 bichos variados
+const PROVA = [
+  A("p1", "gato", "laranja", "pontuda", 0.15, true, 0.8),
+  A("p2", "gato", "cinza", "pontuda", 0.2, true, 0.78),
+  A("p3", "gato", "preto", "pontuda", 0.18, true, 0.82),
+  A("p4", "gato", "branco", "pontuda", 0.22, true, 0.76),
+  A("p5", "gato", "marrom", "pontuda", 0.3, true, 0.98),
+  A("p6", "gato", "creme", "pontuda", 0.2, true, 0.8),
+  A("p7", "cachorro", "marrom", "caida", 0.8, false, 1.0),
+  A("p8", "cachorro", "preto", "caida", 0.75, false, 0.95),
+  A("p9", "cachorro", "cinza", "pontuda", 0.75, false, 1.0),
+  A("p10", "cachorro", "creme", "pontuda", 0.35, false, 0.7),
+  A("p11", "cachorro", "branco", "caida", 0.7, false, 0.9),
+  A("p12", "cachorro", "laranja", "caida", 0.85, false, 1.05),
+];
+// baralho da aula 1
+const BARALHO = [
+  A("b1", "gato", "laranja", "pontuda", 0.2, true, 0.8),
+  A("b2", "cachorro", "marrom", "caida", 0.85, false, 1.0),
+  A("b3", "gato", "cinza", "pontuda", 0.15, true, 0.75),
+  A("b4", "cachorro", "branco", "caida", 0.7, false, 0.95),
+  A("b5", "gato", "preto", "pontuda", 0.25, true, 0.85),
+  A("b6", "cachorro", "creme", "pontuda", 0.4, false, 0.72),
+  A("b7", "gato", "branco", "pontuda", 0.2, true, 0.8),
+  A("b8", "cachorro", "cinza", "pontuda", 0.7, false, 1.02),
+  A("b9", "gato", "marrom", "pontuda", 0.28, true, 0.95),
+  A("b10", "cachorro", "preto", "caida", 0.8, false, 1.0),
+  A("b11", "gato", "creme", "pontuda", 0.18, true, 0.78),
+  A("b12", "cachorro", "laranja", "caida", 0.75, false, 0.9),
+  A("b13", "gato", "laranja", "pontuda", 0.22, true, 0.9),
+  A("b14", "cachorro", "marrom", "pontuda", 0.65, false, 0.85),
+];
+// aula 2: treino com 4 respostas erradas (rotulo = o que foi ensinado)
+const BAGUNCA = [
+  ["gato", A("g1", "gato", "laranja", "pontuda", 0.2, true, 0.8)],
+  ["gato", A("g2", "cachorro", "marrom", "caida", 0.8, false, 1.0)],
+  ["cachorro", A("g3", "gato", "cinza", "pontuda", 0.15, true, 0.76)],
+  ["cachorro", A("g4", "cachorro", "preto", "caida", 0.75, false, 0.95)],
+  ["cachorro", A("g5", "gato", "branco", "pontuda", 0.22, true, 0.8)],
+  ["gato", A("g6", "cachorro", "cinza", "pontuda", 0.72, false, 1.0)],
+  ["gato", A("g7", "gato", "preto", "pontuda", 0.2, true, 0.84)],
+  ["cachorro", A("g8", "cachorro", "creme", "pontuda", 0.38, false, 0.72)],
+  ["cachorro", A("g9", "cachorro", "laranja", "caida", 0.85, false, 1.05)],
+  ["cachorro", A("g10", "gato", "creme", "pontuda", 0.2, true, 0.8)],
+];
+// aula 3: treino sem variedade (gatos pequenos, cachorros grandes de orelha caída)
+const VICIADO = [
+  A("v1", "gato", "laranja", "pontuda", 0.2, true, 0.8),
+  A("v2", "gato", "creme", "pontuda", 0.2, true, 0.78),
+  A("v3", "gato", "cinza", "pontuda", 0.18, true, 0.8),
+  A("v4", "gato", "preto", "pontuda", 0.22, true, 0.82),
+  A("v5", "cachorro", "marrom", "caida", 0.85, false, 1.05),
+  A("v6", "cachorro", "preto", "caida", 0.8, false, 1.0),
+  A("v7", "cachorro", "branco", "caida", 0.8, false, 1.02),
+  A("v8", "cachorro", "marrom", "caida", 0.75, false, 0.98),
+];
+const NOVOS = [
+  A("n1", "gato", "branco", "pontuda", 0.2, true, 0.8),
+  A("n2", "cachorro", "creme", "pontuda", 0.35, false, 0.7, { nome: "Chihuahua" }),
+  A("n3", "cachorro", "cinza", "pontuda", 0.75, false, 1.0, { nome: "Husky" }),
+  A("n4", "cachorro", "preto", "caida", 0.8, false, 1.0),
+];
+const VARIEDADE = [
+  A("x1", "cachorro", "branco", "pontuda", 0.4, false, 0.72),
+  A("x2", "cachorro", "preto", "pontuda", 0.7, false, 1.0),
+  A("x3", "gato", "marrom", "pontuda", 0.3, true, 0.98),
+  A("x4", "cachorro", "laranja", "caida", 0.6, false, 0.75),
+];
+// aula 4: coisas que o Bipo nunca viu
+const MISTERIO = [
+  A("m1", null, "laranja", "redonda", 0.4, true, 1.15, { juba: true, nome: "Leão" }),
+  A("m2", null, "laranja", "pontuda", 0.75, false, 0.8, { nome: "Raposa" }),
+  A("m3", null, "cinza", "pontuda", 0.2, true, 0.8, { brinquedo: true, nome: "Gato de pelúcia" }),
+];
+
+function vetor(a) {
+  const o = a.orelha === "pontuda" ? 1 : a.orelha === "redonda" ? 0.5 : 0;
+  const v = [o, a.focinho * 1.2, a.bigode ? 0.6 : 0, a.tam];
+  for (const c of NOME_CORES_ORDEM) v.push(a.cor === c ? 0.45 : 0);
+  return v;
+}
+const NOME_CORES_ORDEM = ["laranja", "cinza", "preto", "marrom", "branco", "creme"];
+const dist = (x, y) => Math.sqrt(x.reduce((s, xi, i) => s + (xi - y[i]) ** 2, 0));
+// exemplos: [{rotulo, a}]
+function prever(exemplos, a) {
+  if (!exemplos.length) return null;
+  const v = vetor(a);
+  const viz = exemplos.map(e => ({ r: e.rotulo, d: dist(v, vetor(e.a)) })).sort((p, q) => p.d - q.d).slice(0, Math.min(3, exemplos.length));
+  let pg = 0, pc = 0;
+  viz.forEach(n => { const w = 1 / (n.d + 0.05); if (n.r === "gato") pg += w; else pc += w; });
+  const tipo = pg >= pc ? "gato" : "cachorro";
+  return { tipo, conf: Math.round(100 * Math.max(pg, pc) / (pg + pc)) };
+}
+function placar(exemplos, lista) { return lista.filter(a => { const p = prever(exemplos, a); return p && p.tipo === a.tipo; }).length; }
+
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mostra = (id, on = true) => { const e = $(id); if (on && e.classList.contains('esconde')) { e.classList.remove('esconde'); e.classList.add('surge'); } else if (!on) e.classList.add('esconde'); };
+const pedido = (n, t) => { const e = $('p' + n); e.innerHTML = t; e.classList.remove('surge'); void e.offsetWidth; e.classList.add('surge'); };
+const treme = el => { el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); };
+function confete() { const cs = ['#FFC93D', '#FF8A3D', '#5B3FD6', '#14A35A', '#E0424A']; for (let i = 0; i < 60; i++) { const c = document.createElement('div'); c.className = 'confete'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cs[i % 5]; c.style.animationDuration = (1.5 + Math.random() * 1.5) + 's'; c.style.animationDelay = Math.random() * .3 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3500); } }
+
+/* ---------- Bipo ---------- */
+const COR = { roxo: '#5B3FD6', roxoEsc: '#3E26A8', laranja: '#FF8A3D', amarelo: '#FFC93D', ink: '#24204A', rosa: '#FFB0A0' };
+function bipoSVG(exp = 'feliz') {
+  const s = [], raios = exp === 'feliz' || exp === 'comemorando' || exp === 'pensando';
+  s.push(`<line x1="100" y1="40" x2="100" y2="64" stroke="${COR.roxoEsc}" stroke-width="7" stroke-linecap="round"/>`);
+  if (raios) s.push(`<g stroke="${COR.amarelo}" stroke-width="5" stroke-linecap="round"><line x1="100" y1="6" x2="100" y2="0"/><line x1="78" y1="18" x2="72" y2="14"/><line x1="122" y1="18" x2="128" y2="14"/><line x1="76" y1="34" x2="69" y2="36"/><line x1="124" y1="34" x2="131" y2="36"/></g>`);
+  s.push(`<circle cx="100" cy="28" r="13" fill="${COR.amarelo}"/><circle cx="96" cy="24" r="4" fill="#FFF3C4"/>`);
+  if (exp === 'comemorando') s.push(`<rect x="22" y="128" width="20" height="54" rx="10" fill="${COR.roxo}" transform="rotate(-35 32 180)"/><rect x="158" y="128" width="20" height="54" rx="10" fill="${COR.roxo}" transform="rotate(35 168 180)"/><circle cx="11" cy="142" r="11" fill="${COR.roxoEsc}"/><circle cx="189" cy="142" r="11" fill="${COR.roxoEsc}"/>`);
+  else if (exp === 'pensando') s.push(`<rect x="38" y="176" width="20" height="44" rx="10" fill="${COR.roxo}"/><rect x="138" y="150" width="20" height="44" rx="10" fill="${COR.roxo}" transform="rotate(-40 148 194)"/><circle cx="133" cy="150" r="11" fill="${COR.roxoEsc}"/><circle cx="48" cy="222" r="10" fill="${COR.roxoEsc}"/>`);
+  else s.push(`<rect x="38" y="176" width="20" height="44" rx="10" fill="${COR.roxo}"/><rect x="142" y="176" width="20" height="44" rx="10" fill="${COR.roxo}"/><circle cx="48" cy="222" r="10" fill="${COR.roxoEsc}"/><circle cx="152" cy="222" r="10" fill="${COR.roxoEsc}"/>`);
+  s.push(`<rect x="56" y="166" width="88" height="62" rx="24" fill="${COR.laranja}"/><circle cx="100" cy="196" r="12" fill="${COR.amarelo}"/><circle cx="96" cy="192" r="4" fill="#FFF3C4"/><rect x="88" y="156" width="24" height="14" rx="5" fill="${COR.roxoEsc}"/>`);
+  s.push(`<rect x="22" y="96" width="16" height="36" rx="8" fill="${COR.laranja}"/><rect x="162" y="96" width="16" height="36" rx="8" fill="${COR.laranja}"/><rect x="30" y="60" width="140" height="104" rx="36" fill="${COR.roxo}"/><rect x="44" y="74" width="112" height="76" rx="26" fill="#fff"/>`);
+  if (exp !== 'ops') s.push(`<ellipse cx="62" cy="126" rx="9" ry="5" fill="${COR.rosa}" opacity=".8"/><ellipse cx="138" cy="126" rx="9" ry="5" fill="${COR.rosa}" opacity=".8"/>`);
+  const olho = (cx, cy, rx = 10, ry = 12, dx = 0, dy = 0) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${COR.ink}"/><circle cx="${cx - 3 + dx}" cy="${cy - 4 + dy}" r="${Math.max(3, rx / 3)}" fill="#fff"/>`;
+  const L = (w = 6) => `stroke="${COR.ink}" stroke-width="${w}" stroke-linecap="round" fill="none"`;
+  const sinal = t => `<text x="134" y="46" font-family="Nunito,sans-serif" font-weight="900" font-size="44" fill="${COR.laranja}">${t}</text>`;
+  if (exp === 'feliz') s.push(olho(78, 106), olho(122, 106), `<path d="M86 128 Q100 140 114 128" ${L()}/>`);
+  if (exp === 'curioso') s.push(olho(78, 108, 9, 11), olho(122, 106, 12, 14), `<path d="M66 88 L88 92" ${L(5)}/><path d="M110 86 Q122 78 134 84" ${L(5)}/><path d="M90 132 Q102 138 112 130" ${L()}/>`);
+  if (exp === 'pensando') s.push(olho(80, 106, 9, 11, 5, -2), olho(124, 106, 9, 11, 5, -2), `<path d="M90 132 L112 128" ${L()}/>`);
+  if (exp === 'surpreso') s.push(olho(76, 104, 12, 15), olho(124, 104, 12, 15), `<ellipse cx="100" cy="134" rx="8" ry="9" fill="${COR.ink}"/><path d="M62 82 Q76 74 88 80" ${L(5)}/><path d="M112 80 Q124 74 138 82" ${L(5)}/>`);
+  if (exp === 'comemorando') s.push(`<path d="M68 110 Q78 96 88 110" ${L()}/><path d="M112 110 Q122 96 132 110" ${L()}/><path d="M82 124 Q100 148 118 124 Z" fill="${COR.ink}"/><path d="M92 136 Q100 142 108 136 Q100 132 92 136Z" fill="${COR.rosa}"/>`);
+  if (exp === 'confuso') s.push(olho(78, 108, 8, 10), olho(122, 106, 11, 13), `<path d="M84 132 Q90 126 96 132 Q102 138 108 132 Q114 126 118 130" ${L(5)}/>`, sinal('?'));
+  if (exp === 'ops') s.push(`<path d="M70 100 L84 108 L70 116" ${L()}/><path d="M130 100 L116 108 L130 116" ${L()}/><path d="M86 134 Q100 124 114 134" ${L()}/><path d="M152 80 Q160 92 152 98 Q144 92 152 80Z" fill="#7CC4F0"/>`, sinal('!'));
+  return `<svg viewBox="0 -4 200 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bipo, o robô">${s.join('')}</svg>`;
+}
+function bipo(n, exp, fala) { $('bipo' + n).innerHTML = bipoSVG(exp); if (fala !== undefined) { const f = $('fala' + n); f.innerHTML = fala; f.classList.remove('surge'); void f.offsetWidth; f.classList.add('surge'); } }
+$('logo').innerHTML = `<svg viewBox="16 -4 168 172"><g>${bipoSVG('feliz').replace(/<svg[^>]*>|<\/svg>/g, '')}</g></svg><span>Curios<b>IA</b></span>`;
+
+/* ---------- bichos desenhados ---------- */
+function clareia(hex, f) { const n = parseInt(hex.slice(1), 16); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = c => Math.round(c + (255 - c) * f); return `rgb(${m(r)},${m(g)},${m(b)})`; }
+function bichoSVG(a) {
+  const c = CORES[a.cor], esc = clareia(c, -0.0), claro = clareia(c, 0.55), contorno = a.cor === 'preto' ? '#24204A' : '#5a4636';
+  const k = a.tam, s = [];
+  s.push(`<g transform="translate(50 56) scale(${0.62 + k * 0.36}) translate(-50 -56)">`);
+  if (a.juba) s.push(`<circle cx="50" cy="55" r="42" fill="#C9802E"/><circle cx="50" cy="55" r="42" fill="none" stroke="#A9661E" stroke-width="3" stroke-dasharray="6 5"/>`);
+  if (a.orelha === 'pontuda') s.push(`<path d="M24 42 L22 10 L46 28 Z" fill="${c}" stroke="${contorno}" stroke-width="2.5" stroke-linejoin="round"/><path d="M76 42 L78 10 L54 28 Z" fill="${c}" stroke="${contorno}" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 34 L27 18 L39 28Z" fill="#F7B8B0"/><path d="M72 34 L73 18 L61 28Z" fill="#F7B8B0"/>`);
+  if (a.orelha === 'redonda') s.push(`<circle cx="27" cy="30" r="11" fill="${c}" stroke="${contorno}" stroke-width="2.5"/><circle cx="73" cy="30" r="11" fill="${c}" stroke="${contorno}" stroke-width="2.5"/>`);
+  s.push(`<circle cx="50" cy="55" r="30" fill="${c}" stroke="${contorno}" stroke-width="2.5"/>`);
+  if (a.orelha === 'caida') s.push(`<ellipse cx="21" cy="52" rx="9" ry="20" fill="${clareia(c, -0.25)}" stroke="${contorno}" stroke-width="2.5" transform="rotate(14 21 52)"/><ellipse cx="79" cy="52" rx="9" ry="20" fill="${clareia(c, -0.25)}" stroke="${contorno}" stroke-width="2.5" transform="rotate(-14 79 52)"/>`);
+  const fy = 64 + a.focinho * 5, frx = 9 + a.focinho * 9, fry = 7 + a.focinho * 6;
+  s.push(`<ellipse cx="50" cy="${fy}" rx="${frx}" ry="${fry}" fill="${claro}" stroke="${contorno}" stroke-width="1.5"/>`);
+  if (a.brinquedo) s.push(`<path d="M36 44 l8 8 M44 44 l-8 8 M56 44 l8 8 M64 44 l-8 8" stroke="#24204A" stroke-width="3" stroke-linecap="round"/><path d="M30 70 q4 4 8 0 M62 70 q4 4 8 0" stroke="#24204A" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>`);
+  else s.push(`<circle cx="40" cy="48" r="4.2" fill="#24204A"/><circle cx="60" cy="48" r="4.2" fill="#24204A"/><circle cx="41.4" cy="46.5" r="1.4" fill="#fff"/><circle cx="61.4" cy="46.5" r="1.4" fill="#fff"/>`);
+  s.push(`<ellipse cx="50" cy="${fy - fry + 4}" rx="${4 + a.focinho * 2}" ry="3.2" fill="#24204A"/>`);
+  s.push(`<path d="M44 ${fy + 2} Q50 ${fy + 7} 56 ${fy + 2}" stroke="#24204A" stroke-width="1.8" fill="none" stroke-linecap="round"/>`);
+  if (a.bigode) s.push(`<g stroke="#24204A" stroke-width="1.3" stroke-linecap="round"><line x1="${50 - frx}" y1="${fy - 2}" x2="${36 - frx}" y2="${fy - 6}"/><line x1="${50 - frx}" y1="${fy + 1}" x2="${35 - frx}" y2="${fy + 1}"/><line x1="${50 + frx}" y1="${fy - 2}" x2="${64 + frx}" y2="${fy - 6}"/><line x1="${50 + frx}" y1="${fy + 1}" x2="${65 + frx}" y2="${fy + 1}"/></g>`);
+  if (a.focinho > 0.5 && !a.bigode && !a.juba) s.push(`<ellipse cx="50" cy="${fy + fry + 4}" rx="5" ry="4" fill="#F08A8A"/>`);
+  s.push(`</g>`);
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${a.nome || 'bicho'}">${s.join('')}</svg>`;
+}
+function cartao(a, o = {}) {
+  let h = `<div class="bicho ${o.grande ? 'grande' : ''} ${o.clica ? 'clica' : ''}" data-id="${a.id}">${bichoSVG(a)}`;
+  if (o.nome) h += `<span class="nome">${esc(o.nome)}</span>`;
+  if (o.selo) h += `<span class="selo ${o.selo}">${o.selo === 'ok' ? '✓' : '✗'}</span>`;
+  if (o.etq) h += `<span class="etq ${o.etq} ${o.errada ? 'errada' : ''}">${o.etq === 'gato' ? '🐱 gato' : o.etq === 'cachorro' ? '🐶 cachorro' : o.etq}</span>`;
+  return h + `</div>`;
+}
+
+/* ---------- descobertas ---------- */
+const DESC = {
+  d1: ['feliz', 'A IA aprende com exemplos', 'O Bipo não foi programado com regras. Ele aprendeu olhando exemplos que você mostrou.'],
+  d2: ['comemorando', 'Mais exemplos, mais acertos', 'Quanto mais exemplos bons, melhor o Bipo fica na prova.'],
+  d3: ['ops', 'Lixo entra, lixo sai', 'Se os exemplos estão errados, a IA aprende errado. Dados bons importam.'],
+  d4: ['surpreso', 'Viés', 'O Bipo só viu cachorros grandes de orelha caída. Por isso errou com cachorros diferentes.'],
+  d5: ['comemorando', 'Variedade deixa a IA mais justa', 'Com exemplos variados, o Bipo passou a acertar bichos de todos os jeitos.'],
+  d6: ['pensando', 'A IA acha parecido, não entende', 'O Bipo só conhece gato e cachorro. Ele chuta o mais parecido, mesmo com 100% de certeza.'],
+  d7: ['comemorando', 'Treinar, testar, melhorar', 'Você criou uma IA! Quando ela erra, você ensina mais exemplos e ela melhora.'],
+};
+const FASE_DESC = { 1: ['d1', 'd2'], 2: ['d3'], 3: ['d4', 'd5'], 4: ['d6'], 5: ['d7'] };
+let achadas = new Set(), fila = [], aberta = false;
+try { JSON.parse(localStorage.getItem('curiosia-robo') || '[]').forEach(d => achadas.add(d)); } catch (e) {}
+const conhece = d => achadas.has(d) || fila.includes(d) || (aberta && $('desc').dataset.d === d);
+function descobre(d) { if (conhece(d)) return; fila.push(d); if (!aberta) proxDesc(); }
+function proxDesc() { const d = fila.shift(); if (!d) { aberta = false; return; } aberta = true; const [ex, t, x] = DESC[d]; $('dIc').innerHTML = bipoSVG(ex); $('dTit').textContent = t; $('dTxt').textContent = x; $('desc').dataset.d = d; setTimeout(() => $('desc').classList.add('mostra'), 300); }
+$('dOk').onclick = () => { const d = $('desc').dataset.d; achadas.add(d); try { localStorage.setItem('curiosia-robo', JSON.stringify([...achadas])); } catch (e) {} $('desc').classList.remove('mostra'); $('abreCaderno').classList.remove('pula'); void $('abreCaderno').offsetWidth; $('abreCaderno').classList.add('pula'); atualiza(); setTimeout(proxDesc, 450); };
+const completa = f => FASE_DESC[f].every(d => achadas.has(d));
+const festa = new Set([1, 2, 3, 4, 5].filter(completa));
+function atualiza() {
+  $('nDesc').textContent = achadas.size;
+  $('paginas').innerHTML = Object.entries(DESC).map(([k, [ex, t, x]]) => achadas.has(k) ? `<div class="pagina"><span class="ic" style="width:40px">${bipoSVG(ex)}</span><div><b>${t}</b><small>${x}</small></div></div>` : `<div class="pagina vazia"><span class="ic">❔</span><div><b>???</b><small>Continue explorando...</small></div></div>`).join('');
+  for (let f = 1; f <= 5; f++) if (completa(f)) { mostra('nx' + f); if (!festa.has(f)) { festa.add(f); if (atual === f) confete(); } }
+  mapa(); cert();
+}
+$('abreCaderno').onclick = () => { $('caderno').classList.add('aberto'); $('cortina').classList.add('aberta'); };
+$('fechaCaderno').onclick = $('cortina').onclick = () => { $('caderno').classList.remove('aberto'); $('cortina').classList.remove('aberta'); };
+document.querySelectorAll('.presente').forEach(b => b.onclick = () => { const p = b.parentElement; let f = p.querySelector('.fato'); if (f) { f.remove(); return; } f = document.createElement('div'); f.className = 'fato surge'; f.textContent = '💡 ' + b.dataset.fato; p.appendChild(f); });
+
+/* ---------- navegação ---------- */
+let atual = 1;
+const liberada = f => f === 1 || completa(f - 1);
+function mapa() { $('mapa').innerHTML = [1, 2, 3, 4, 5, 6].map(f => { const c = f === atual ? 'atual' : (f < 6 && completa(f)) ? 'feita' : !liberada(f) ? 'trancada' : ''; return `<button class="${c}" data-f="${f}" aria-label="Aula ${f}">${!liberada(f) ? '🔒' : f === 6 ? '★' : f}</button>`; }).join(''); }
+$('mapa').onclick = e => { const b = e.target.closest('button'); if (b && liberada(+b.dataset.f)) ir(+b.dataset.f); };
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(+b.dataset.ir));
+function ir(f) { atual = f; document.querySelectorAll('.fase').forEach(s => s.classList.remove('ativa')); $('f' + f).classList.add('ativa'); mapa(); window.scrollTo({ top: 0, behavior: 'smooth' }); if (f === 5) setTimeout(ajustaTela, 50); }
+
+/* ---------- AULA 1 ---------- */
+let ex1 = [], idx1 = 0, palpite1 = null, previu1 = false;
+function prova(exemplos, lista, alvo, notaId, barraId) {
+  const r = lista.map(a => ({ a, p: prever(exemplos, a) }));
+  $(alvo).innerHTML = r.map(({ a, p }) => cartao(a, { selo: p ? (p.tipo === a.tipo ? 'ok' : 'no') : null, etq: p ? p.tipo : '?' })).join('');
+  const n = r.filter(x => x.p && x.p.tipo === x.a.tipo).length;
+  $(notaId).textContent = `${n}/${lista.length}`; $(barraId).style.width = (n / lista.length * 100) + '%';
+  return n;
+}
+function carta1() { const a = BARALHO[idx1 % BARALHO.length]; $('carta1').innerHTML = cartao(a, { grande: true }); $('carta1').firstChild.classList.add('surge'); }
+function ensina1(rotulo) {
+  const a = BARALHO[idx1 % BARALHO.length]; ex1.push({ rotulo, a }); idx1++;
+  $('cont1').textContent = `Exemplos ensinados: ${ex1.length}`;
+  const n = prova(ex1, PROVA, 'prova1', 'nota1', 'barra1');
+  carta1();
+  if (ex1.length === 1) { bipo(1, 'surpreso', 'Uau! Já consigo chutar algumas respostas!'); descobre('d1'); }
+  else if (ex1.length === 3 && !previu1) { mostra('prev1'); $('eGato').disabled = $('eCao').disabled = true; pedido(1, 'Antes de continuar, uma pergunta...'); }
+  else if (n >= 11 && ex1.length >= 6) { bipo(1, 'comemorando', `Tirei ${n} de 12! Aprendi com você!`); pedido(1, palpite1 === 'mais' ? '🎯 Você acertou a previsão!' : '😮 Surpresa! Mais exemplos, mais acertos.'); descobre('d2'); }
+  else if (previu1) { bipo(1, 'pensando', n >= 10 ? 'Estou quase lá! Mais exemplos!' : 'Hmm, ainda estou aprendendo...'); }
+  if (rotulo !== a.tipo) { bipo(1, 'confuso', 'Tem certeza? Esse parecia outro bicho...'); }
+}
+$('eGato').onclick = () => ensina1('gato');
+$('eCao').onclick = () => ensina1('cachorro');
+$('prev1').onclick = e => { const b = e.target.closest('button'); if (!b) return; palpite1 = b.dataset.p; previu1 = true; mostra('prev1', false); $('eGato').disabled = $('eCao').disabled = false; pedido(1, 'Agora ensine mais e veja a nota do Bipo!'); bipo(1, 'curioso', 'Vamos ver quem acerta!'); };
+bipo(1, 'confuso'); carta1(); prova([], PROVA, 'prova1', 'nota1', 'barra1');
+
+/* ---------- AULA 2 ---------- */
+let treino2 = BAGUNCA.map(([r, a]) => ({ rotulo: r, a }));
+function desenha2() {
+  $('treino2').innerHTML = treino2.map(e => cartao(e.a, { clica: true, etq: e.rotulo })).join('');
+  const n = placar(treino2, PROVA); $('nota2').textContent = `${n}/12`; $('barra2').style.width = (n / 12 * 100) + '%';
+  const erros = treino2.filter(e => e.rotulo !== e.a.tipo).length;
+  $('cont2').textContent = erros ? '' : '';
+  if (!erros) { bipo(2, 'comemorando', `Agora sim! ${n} de 12 na prova!`); pedido(2, '✅ Exemplos corrigidos, Bipo consertado!'); descobre('d3'); }
+  return n;
+}
+$('treino2').onclick = e => { const c = e.target.closest('.bicho'); if (!c) return; const t = treino2.find(x => x.a.id === c.dataset.id); const antes = placar(treino2, PROVA); t.rotulo = t.rotulo === 'gato' ? 'cachorro' : 'gato'; const n = desenha2(); if (treino2.some(x => x.rotulo !== x.a.tipo)) { if (n > antes) bipo(2, 'feliz', 'Melhorei! Tem mais algum erro?'); else if (n < antes) bipo(2, 'ops', 'Opa, agora piorei! Esse estava certo.'); else bipo(2, 'pensando', 'Hmm... e os outros?'); } };
+bipo(2, 'confuso'); desenha2();
+
+/* ---------- AULA 3 ---------- */
+let treino3 = VICIADO.map(a => ({ rotulo: a.tipo, a })), palpite3 = null, usados3 = new Set();
+$('treino3').innerHTML = VICIADO.map(a => cartao(a, { etq: a.tipo })).join('');
+function teste3() {
+  const r = NOVOS.map(a => ({ a, p: prever(treino3, a) }));
+  $('novos3').innerHTML = r.map(({ a, p }) => cartao(a, { selo: p.tipo === a.tipo ? 'ok' : 'no', etq: p.tipo, nome: a.nome })).join('');
+  return r.filter(x => x.p.tipo !== x.a.tipo).length;
+}
+$('prev3').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; palpite3 = b.dataset.p; mostra('prev3', false);
+  mostra('zona3'); mostra('testeBox3'); const err = teste3();
+  document.querySelectorAll('#novos3 .selo.no').forEach(s => treme(s.parentElement));
+  bipo(3, 'surpreso', `Errei ${err}! Eles não parecem os cachorros que eu estudei...`);
+  pedido(3, palpite3 === 'nao' ? '🎯 Você previu certo!' : '😮 O Bipo errou!');
+  descobre('d4');
+  setTimeout(() => { mostra('varBox3'); desenha3var(); pedido(3, 'Ensine bichos diferentes para o Bipo ficar mais justo.'); }, 1800);
+};
+function desenha3var() { $('var3').innerHTML = VARIEDADE.filter(a => !usados3.has(a.id)).map(a => cartao(a, { clica: true, etq: a.tipo })).join('') || '<b>Caixa vazia!</b>'; }
+$('var3').onclick = e => {
+  const c = e.target.closest('.bicho'); if (!c) return; const a = VARIEDADE.find(x => x.id === c.dataset.id);
+  usados3.add(a.id); treino3.push({ rotulo: a.tipo, a }); $('treino3').innerHTML += cartao(a, { etq: a.tipo });
+  desenha3var(); const err = teste3();
+  if (!err) { bipo(3, 'comemorando', 'Agora acerto todos! Variedade faz diferença!'); pedido(3, '✅ Com exemplos variados, o Bipo ficou mais justo.'); descobre('d5'); }
+  else bipo(3, 'pensando', `Melhorei! Ainda erro ${err}. Mais variedade!`);
+};
+bipo(3, 'feliz');
+
+/* ---------- AULA 4 ---------- */
+const treino4 = BARALHO.map(a => ({ rotulo: a.tipo, a })), vistos4 = new Set();
+$('misterio4').innerHTML = MISTERIO.map(a => cartao(a, { clica: true, nome: '?' })).join('');
+$('misterio4').onclick = e => {
+  const c = e.target.closest('.bicho'); if (!c) return; const a = MISTERIO.find(x => x.id === c.dataset.id), p = prever(treino4, a);
+  vistos4.add(a.id); c.querySelector('.nome').textContent = a.nome; c.classList.add('surge');
+  bipo(4, 'feliz', `Fácil! É um <b>${p.tipo === 'gato' ? '🐱 gato' : '🐶 cachorro'}</b>!`);
+  $('cert4').innerHTML = `Certeza do Bipo: ${p.conf}%<small>Era ${a.nome.toLowerCase()}...</small>`; mostra('cert4'); treme($('cert4'));
+  if (vistos4.size === MISTERIO.length) { mostra('prev4'); pedido(4, 'Hmm... algo estranho aconteceu.'); }
+};
+$('prev4').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; mostra('prev4', false);
+  pedido(4, b.dataset.p === 'nao' ? '🎯 Isso mesmo! Ele só achou parecido.' : '😮 Na verdade, não! O Bipo só achou parecido.');
+  bipo(4, 'pensando', 'Eu só conheço gato e cachorro... então escolho o mais parecido.');
+  descobre('d6');
+};
+bipo(4, 'feliz');
+
+/* ---------- AULA 5: desenho ---------- */
+const tela = $('tela'), ctx = tela.getContext('2d');
+let modo = 'ensinar', desenhou = false, testes5 = 0, tracos = [];
+const cats5 = [{ nome: 'Sol', ex: [] }, { nome: 'Casa', ex: [] }, { nome: 'Peixe', ex: [] }];
+function ajustaTela() { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = '#24204A'; }
+function limpa() { ctx.clearRect(0, 0, tela.width, tela.height); desenhou = false; tracos = []; mostra('cert5', false); }
+let pinta = false;
+const pos = e => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * tela.width / r.width, (e.clientY - r.top) * tela.height / r.height]; };
+tela.addEventListener('pointerdown', e => { pinta = true; tela.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); tracos.push([x, y]); desenhou = true; });
+tela.addEventListener('pointermove', e => { if (!pinta) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); tracos.push([x, y]); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => tela.addEventListener(t, () => { if (pinta && modo === 'testar' && desenhou) setTimeout(testa5, 250); pinta = false; }));
+$('limpa').onclick = limpa;
+function caracteristicas() {
+  const img = ctx.getImageData(0, 0, tela.width, tela.height).data, W = tela.width, H = tela.height;
+  let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (img[(y * W + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0) return null;
+  const N = 20, lado = Math.max(x1 - x0, y1 - y0) + 1, ox = x0 - (lado - (x1 - x0)) / 2, oy = y0 - (lado - (y1 - y0)) / 2;
+  const g = new Float32Array(N * N);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (img[(y * W + x) * 4 + 3] > 40) { const gx = Math.min(N - 1, Math.floor((x - ox) / lado * N)), gy = Math.min(N - 1, Math.floor((y - oy) / lado * N)); g[gy * N + gx] += 1; }
+  const b = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < N && xx >= 0 && xx < N) s += g[yy * N + xx] * (dx || dy ? .5 : 1); } b[y * N + x] = s; }
+  let norma = 0; for (const v of b) norma += v * v; norma = Math.sqrt(norma) || 1;
+  return Array.from(b, v => v / norma);
+}
+function miniatura() { const c = document.createElement('canvas'); c.width = 52; c.height = 52; c.getContext('2d').drawImage(tela, 0, 0, 52, 52); return c; }
+function desenha5() {
+  $('cats5').innerHTML = cats5.map((c, i) => `<div class="cat"><input data-i="${i}" value="${esc(c.nome)}" maxlength="14" aria-label="Nome da categoria ${i + 1}"><div class="mini" id="mini${i}"></div><span class="n">${c.ex.length} exemplo(s)</span>${modo === 'ensinar' ? `<button data-c="${i}">É ${esc(c.nome)}!</button>` : ''}</div>`).join('');
+  cats5.forEach((c, i) => c.ex.forEach(e => $('mini' + i).appendChild(e.mini)));
+}
+$('cats5').addEventListener('input', e => { const i = e.target.dataset.i; if (i == null) return; cats5[i].nome = e.target.value || '?'; const b = $('cats5').querySelector(`button[data-c="${i}"]`); if (b) b.textContent = `É ${cats5[i].nome}!`; });
+$('cats5').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]'); if (!b) return;
+  if (!desenhou) { bipo(5, 'confuso', 'Desenhe alguma coisa primeiro!'); treme($('tela')); return; }
+  const v = caracteristicas(); if (!v) return;
+  const c = cats5[+b.dataset.c]; c.ex.push({ v, mini: miniatura() }); limpa(); desenha5();
+  const falta = cats5.filter(x => x.ex.length < 3);
+  if (falta.length) bipo(5, 'feliz', `Anotado! Ensine pelo menos 3 de cada. Falta: ${falta.map(x => esc(x.nome)).join(', ')}.`);
+  else { bipo(5, 'comemorando', 'Já aprendi! Clique em 🔍 Testar e desenhe para mim.'); pedido(5, 'Agora teste o seu classificador!'); }
+});
+function testa5() {
+  const v = caracteristicas(); if (!v) return;
+  const todos = []; cats5.forEach((c, i) => c.ex.forEach(e => todos.push({ i, s: e.v.reduce((s, x, k) => s + x * v[k], 0) })));
+  if (!todos.length) { bipo(5, 'confuso', 'Você ainda não me ensinou nada!'); return; }
+  todos.sort((a, b) => b.s - a.s); const viz = todos.slice(0, 3), votos = [0, 0, 0]; viz.forEach(n => votos[n.i] += n.s);
+  const best = votos.indexOf(Math.max(...votos)), conf = Math.round(100 * votos[best] / votos.reduce((a, b) => a + b, 0));
+  testes5++;
+  bipo(5, 'pensando', `Acho que é <b>${esc(cats5[best].nome)}</b>! Acertei?`);
+  $('cert5').innerHTML = `${esc(cats5[best].nome)}<small>certeza: ${conf}% · se errei, volte em ✏️ Ensinar e me mostre mais exemplos</small>`; mostra('cert5');
+  if (testes5 >= 3 && cats5.every(c => c.ex.length >= 3)) { pedido(5, '🏆 Você criou e testou sua própria IA!'); descobre('d7'); }
+}
+$('mEnsinar').onclick = () => { modo = 'ensinar'; $('mEnsinar').classList.add('sel'); $('mTestar').classList.remove('sel'); limpa(); desenha5(); pedido(5, 'Desenhe e diga ao Bipo o que é.'); };
+$('mTestar').onclick = () => { modo = 'testar'; $('mTestar').classList.add('sel'); $('mEnsinar').classList.remove('sel'); limpa(); desenha5(); pedido(5, 'Desenhe e o Bipo vai adivinhar.'); };
+ajustaTela(); desenha5(); bipo(5, 'curioso');
+
+/* ---------- certificado ---------- */
+function cert() {
+  const n = $('nomeC').value.trim() || 'Seu nome'; $('nomeV').textContent = n; $('nC').textContent = achadas.size;
+  $('selos').innerHTML = Object.entries(DESC).map(([k, [ex, t]]) => `<span class="${achadas.has(k) ? '' : 'off'}" title="${t}" style="width:44px;display:inline-block">${bipoSVG(ex)}</span>`).join('');
+}
+$('nomeC').oninput = cert;
+$('bipoCert').innerHTML = bipoSVG('comemorando');
+
+atualiza(); ir(1);
+</script>
+</body>
+</html>

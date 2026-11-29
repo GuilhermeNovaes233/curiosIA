@@ -1,0 +1,5 @@
+repositorio_github = "seu-usuario/curiosia"
+
+# Opcional: com domínio e zona do Route 53, o ambiente ganha HTTPS
+# dominio         = "dev.curiosia.com.br"
+# zona_route53_id = "Z0123456789ABCDEFGHIJ"

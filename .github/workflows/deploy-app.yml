@@ -1,0 +1,78 @@
+# Workflow reutilizável: constrói a imagem de um app, publica no ECR e
+# atualiza o serviço no ECS. Chamado pelo deploy.yml.
+name: Deploy de um app
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: backend ou frontend
+        type: string
+        required: true
+      ambiente:
+        description: dev ou prod
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: ${{ inputs.app }} → ${{ inputs.ambiente }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.ambiente }}
+    env:
+      AWS_REGION: sa-east-1
+      PREFIXO: curiosia-${{ inputs.ambiente }}
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credenciais AWS (OIDC, sem chaves guardadas)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login no ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build e push da imagem
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ inputs.app }}/Dockerfile
+          push: true
+          tags: ${{ steps.ecr.outputs.registry }}/${{ env.PREFIXO }}/${{ inputs.app }}:${{ env.TAG }}
+          cache-from: type=gha,scope=${{ inputs.app }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
+
+      # Parte da revisão mais recente da família, que inclui mudanças feitas pelo Terraform
+      # (variáveis de ambiente, CPU, memória), e troca só a imagem.
+      - name: Nova definição de tarefa
+        id: tarefa
+        run: |
+          IMAGEM="${{ steps.ecr.outputs.registry }}/${PREFIXO}/${{ inputs.app }}:${TAG}"
+          aws ecs describe-task-definition --task-definition "${PREFIXO}-${{ inputs.app }}" \
+            --query taskDefinition > atual.json
+          jq --arg img "$IMAGEM" --arg versao "$TAG" '
+            .containerDefinitions[0].image = $img
+            | .containerDefinitions[0].environment = ((.containerDefinitions[0].environment // [])
+                | map(select(.name != "APP_VERSION")) + [{name: "APP_VERSION", value: $versao}])
+            | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities,
+                  .registeredAt, .registeredBy)' atual.json > nova.json
+          ARN=$(aws ecs register-task-definition --cli-input-json file://nova.json \
+            --query taskDefinition.taskDefinitionArn --output text)
+          echo "arn=$ARN" >> "$GITHUB_OUTPUT"
+
+      - name: Atualizar o serviço e esperar estabilizar
+        run: |
+          aws ecs update-service --cluster "$PREFIXO" --service "${{ inputs.app }}" \
+            --task-definition "${{ steps.tarefa.outputs.arn }}" > /dev/null
+          aws ecs wait services-stable --cluster "$PREFIXO" --services "${{ inputs.app }}"
+          echo "✅ ${{ inputs.app }} em ${{ inputs.ambiente }} com a imagem $TAG" >> "$GITHUB_STEP_SUMMARY"

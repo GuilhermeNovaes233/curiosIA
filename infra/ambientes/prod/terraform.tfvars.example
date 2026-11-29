@@ -1,0 +1,5 @@
+repositorio_github = "seu-usuario/curiosia"
+
+# Produção deve ter domínio e HTTPS
+dominio         = "app.curiosia.com.br"
+zona_route53_id = "Z0123456789ABCDEFGHIJ"

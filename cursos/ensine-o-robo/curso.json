@@ -1,0 +1,14 @@
+{
+  "id": "ensine-o-robo",
+  "versao": "1.0.0",
+  "titulo": "Ensine o robô",
+  "faixaEtaria": [8, 12],
+  "bncc": [],
+  "aulas": [
+    { "id": "bipo-nao-sabe", "titulo": "O Bipo não sabe nada", "minutos": 20, "descobertas": ["aprende-com-exemplos", "mais-exemplos"] },
+    { "id": "exemplos-ruins", "titulo": "Exemplos ruins", "minutos": 15, "descobertas": ["lixo-entra-lixo-sai"] },
+    { "id": "bipo-injusto", "titulo": "O Bipo injusto", "minutos": 20, "descobertas": ["vies", "variedade"] },
+    { "id": "sera-que-entende", "titulo": "Será que ele entende?", "minutos": 15, "descobertas": ["parecido-nao-entende"] },
+    { "id": "meu-classificador", "titulo": "Meu classificador", "minutos": 25, "descobertas": ["treinar-testar-melhorar"] }
+  ]
+}
