@@ -46,13 +46,15 @@ resource "aws_cognito_user_group" "role" {
   user_pool_id = aws_cognito_user_pool.this.id
 }
 
-# Client used by the frontend (no secret, SRP flow)
+# Client used by the frontend (no secret). The Next.js server signs users in with
+# USER_PASSWORD_AUTH over TLS and keeps the tokens in httpOnly cookies; SRP stays
+# enabled for native clients.
 resource "aws_cognito_user_pool_client" "web" {
   name         = "${var.name}-web"
   user_pool_id = aws_cognito_user_pool.this.id
 
   generate_secret               = false
-  explicit_auth_flows           = ["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"]
+  explicit_auth_flows           = ["ALLOW_USER_PASSWORD_AUTH", "ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"]
   prevent_user_existence_errors = "ENABLED"
   enable_token_revocation       = true
 

@@ -12,6 +12,8 @@ ENV NEXT_TELEMETRY_DISABLED=1 NEXT_STANDALONE=true
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages ./packages
 COPY frontend ./frontend
+# The catalog reads each course manifest (courses/<id>/course.json) at build time.
+COPY courses ./courses
 RUN pnpm install --frozen-lockfile --filter @curiosia/frontend...
 RUN pnpm --filter @curiosia/frontend... build
 
