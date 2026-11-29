@@ -2,11 +2,16 @@ import { notFound, redirect } from 'next/navigation';
 import { LessonPlayer } from '@/components/LessonPlayer';
 import { requireRole } from '@/lib/session';
 import { getStudentMe } from '@/lib/data';
-import { DISCOVERIES, getCourse } from '@/lib/catalog';
-import { coursesUrl } from '@/lib/config';
+import { COURSES, DISCOVERIES, getCourse } from '@/lib/catalog';
+import { coursesUrl, isStaticDemo } from '@/lib/config';
 import { courseProgress, nextLesson } from '@/lib/progress';
 
 export const metadata = { title: 'Aula' };
+
+// Only the static demo prerenders pages; in the real app this page is always rendered per request.
+export const generateStaticParams = isStaticDemo
+  ? async () => COURSES.flatMap((c) => (c.manifest?.lessons ?? []).map((l) => ({ courseId: c.id, lessonId: l.id })))
+  : undefined;
 
 export default async function PlayPage({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
   const { courseId, lessonId } = await params;
@@ -23,7 +28,8 @@ export default async function PlayPage({ params }: { params: Promise<{ courseId:
   const completed = progress.completedLessons.includes(lesson.id);
   const upNext = nextLesson(course, progress);
   // Lessons open in order: a completed one (to replay) or the next one.
-  if (!completed && upNext?.id !== lesson.id) redirect(`/student/courses/${course.id}`);
+  // (The static demo opens any lesson: there is no server to check progress.)
+  if (!isStaticDemo && !completed && upNext?.id !== lesson.id) redirect(`/student/courses/${course.id}`);
 
   const following = lessons[index + 1];
   return (

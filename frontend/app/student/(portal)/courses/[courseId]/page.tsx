@@ -4,8 +4,14 @@ import { IconCheck, IconLock } from '@/components/Icons';
 import { ProgressBar } from '@/components/Avatar';
 import { requireRole } from '@/lib/session';
 import { getStudentMe } from '@/lib/data';
-import { getCourse } from '@/lib/catalog';
+import { COURSES, getCourse } from '@/lib/catalog';
+import { isStaticDemo } from '@/lib/config';
 import { courseProgress, nextLesson, percent } from '@/lib/progress';
+
+// Only the static demo prerenders pages; in the real app this page is always rendered per request.
+export const generateStaticParams = isStaticDemo
+  ? async () => COURSES.filter((c) => c.manifest).map((c) => ({ courseId: c.id }))
+  : undefined;
 
 export default async function CourseMap({ params }: { params: Promise<{ courseId: string }> }) {
   const course = getCourse((await params).courseId);

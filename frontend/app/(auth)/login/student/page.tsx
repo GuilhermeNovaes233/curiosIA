@@ -4,14 +4,14 @@ import { redirect } from 'next/navigation';
 import { AuthLayout } from '@/components/AuthLayout';
 import { SignInForm } from '@/components/SignInForm';
 import { DemoSignIn } from '@/components/DemoSignIn';
-import { isDemoMode } from '@/lib/config';
+import { isDemoMode, isStaticDemo } from '@/lib/config';
 import { getSession } from '@/lib/session';
 import { homeFor, safeNext } from '@/lib/roles';
 
 export const metadata: Metadata = { title: 'Área do aluno' };
 
 export default async function StudentLoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
+  const { next } = isStaticDemo ? {} : await searchParams;
   const session = await getSession();
   const home = session && homeFor(session.roles);
   if (home) redirect(safeNext(next) ?? home);

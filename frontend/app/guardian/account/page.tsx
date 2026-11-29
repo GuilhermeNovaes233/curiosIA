@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHead } from '@/components/PortalShell';
 import { requireRole } from '@/lib/session';
 import { listChildren } from '@/lib/data';
@@ -26,7 +27,7 @@ export default async function AccountPage() {
               <dd style={{ margin: 0, fontWeight: 900 }}>{session.email ?? session.username}</dd>
             </div>
           </dl>
-          <a href="/forgot-password">Trocar minha senha</a>
+          <Link href="/forgot-password">Trocar minha senha</Link>
         </section>
         <section className="panel stack">
           <h2>Plano</h2>

@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { Logo } from './Logo';
 import { NavLink } from './NavLink';
 import { IconMenu } from './Icons';
 import { signOutAction } from '@/lib/actions/auth';
 import { ROLE_HOME, ROLE_LABEL } from '@/lib/roles';
+import { isStaticDemo } from '@/lib/config';
 import type { Session } from '@/lib/session';
 import type { Role } from '@curiosia/contracts';
 
@@ -26,7 +28,9 @@ export function PortalShell({ session, role, nav, children }: { session: Session
       ))}
     </>
   );
-  const signOut = (
+  const signOut = isStaticDemo ? (
+    <Link href="/">Sair da demonstração</Link>
+  ) : (
     <form action={signOutAction}>
       <button className="btn-link" type="submit">
         Sair
@@ -45,9 +49,9 @@ export function PortalShell({ session, role, nav, children }: { session: Session
             {session.demo ? ' · demonstração' : ''}
           </span>
           {otherPortals.map((r) => (
-            <a key={r} href={ROLE_HOME[r]}>
+            <Link key={r} href={ROLE_HOME[r]}>
               Ir para {ROLE_LABEL[r]}
-            </a>
+            </Link>
           ))}
           {signOut}
         </div>
