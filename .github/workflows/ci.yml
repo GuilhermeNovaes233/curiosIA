@@ -16,6 +16,19 @@ jobs:
   apps:
     name: Backend, frontend and contracts
     runs-on: ubuntu-latest
+    services:
+      # Same major version as RDS; the backend tests run against it
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: curiosia_admin
+          POSTGRES_PASSWORD: curiosia-ci
+          POSTGRES_DB: curiosia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U curiosia_admin -d curiosia_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -24,8 +37,19 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Migrations match the schema
+        run: |
+          pnpm --filter @curiosia/contracts build
+          pnpm --filter @curiosia/backend db:generate
+          if [ -n "$(git status --porcelain -- backend/drizzle)" ]; then
+            echo "::error::backend/src/database/schema.ts changed without a migration. Run: pnpm --filter @curiosia/backend db:generate"
+            git status --porcelain -- backend/drizzle
+            exit 1
+          fi
       - run: pnpm typecheck
       - run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgres://curiosia_admin:curiosia-ci@localhost:5432/curiosia_test
       - run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: 1
