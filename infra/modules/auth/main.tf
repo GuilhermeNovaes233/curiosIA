@@ -30,7 +30,7 @@ resource "aws_cognito_user_pool" "this" {
         (seu nome de usuário é {username})<br><br>
         No primeiro acesso, você vai criar a sua senha definitiva. A senha provisória vale por 7 dias.
       EOT
-      sms_message = "CuriosIA: usuário {username}, senha provisória {####}"
+      sms_message   = "CuriosIA: usuário {username}, senha provisória {####}"
     }
   }
 
