@@ -1,16 +1,16 @@
-# Workflow reutilizável: constrói a imagem de um app, publica no ECR e
-# atualiza o serviço no ECS. Chamado pelo deploy.yml.
-name: Deploy de um app
+# Reusable workflow: builds one app's image, pushes it to ECR and
+# updates the ECS service. Called by deploy.yml.
+name: Deploy one app
 
 on:
   workflow_call:
     inputs:
       app:
-        description: backend ou frontend
+        description: backend or frontend
         type: string
         required: true
-      ambiente:
-        description: dev ou prod
+      environment:
+        description: dev or prod
         type: string
         required: true
 
@@ -20,21 +20,21 @@ permissions:
 
 jobs:
   deploy:
-    name: ${{ inputs.app }} → ${{ inputs.ambiente }}
+    name: ${{ inputs.app }} → ${{ inputs.environment }}
     runs-on: ubuntu-latest
-    environment: ${{ inputs.ambiente }}
+    environment: ${{ inputs.environment }}
     env:
       AWS_REGION: sa-east-1
-      PREFIXO: curiosia-${{ inputs.ambiente }}
+      PREFIX: curiosia-${{ inputs.environment }}
       TAG: ${{ github.sha }}
     steps:
-      - name: AWS configurada?
+      - name: Is AWS configured?
         id: cfg
         env:
-          PAPEL: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
         run: |
-          if [ -z "$PAPEL" ]; then
-            echo "::notice title=Deploy pulado::Crie a variável AWS_DEPLOY_ROLE_ARN no environment ${{ inputs.ambiente }} (veja infra/README.md)."
+          if [ -z "$ROLE" ]; then
+            echo "::notice title=Deploy skipped::Create the AWS_DEPLOY_ROLE_ARN variable in the ${{ inputs.environment }} environment (see infra/README.md)."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
@@ -43,14 +43,14 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.cfg.outputs.ok == 'true'
 
-      - name: Credenciais AWS (OIDC, sem chaves guardadas)
+      - name: AWS credentials (OIDC, no stored keys)
         if: steps.cfg.outputs.ok == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Login no ECR
+      - name: ECR login
         if: steps.cfg.outputs.ok == 'true'
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
@@ -58,40 +58,40 @@ jobs:
       - uses: docker/setup-buildx-action@v3
         if: steps.cfg.outputs.ok == 'true'
 
-      - name: Build e push da imagem
+      - name: Build and push the image
         if: steps.cfg.outputs.ok == 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ${{ inputs.app }}/Dockerfile
           push: true
-          tags: ${{ steps.ecr.outputs.registry }}/${{ env.PREFIXO }}/${{ inputs.app }}:${{ env.TAG }}
+          tags: ${{ steps.ecr.outputs.registry }}/${{ env.PREFIX }}/${{ inputs.app }}:${{ env.TAG }}
           cache-from: type=gha,scope=${{ inputs.app }}
           cache-to: type=gha,mode=max,scope=${{ inputs.app }}
 
-      # Parte da revisão mais recente da família, que inclui mudanças feitas pelo Terraform
-      # (variáveis de ambiente, CPU, memória), e troca só a imagem.
-      - name: Nova definição de tarefa
+      # Starts from the family's latest revision, which includes changes made by
+      # Terraform (environment variables, CPU, memory), and swaps only the image.
+      - name: New task definition
         if: steps.cfg.outputs.ok == 'true'
-        id: tarefa
+        id: task
         run: |
-          IMAGEM="${{ steps.ecr.outputs.registry }}/${PREFIXO}/${{ inputs.app }}:${TAG}"
-          aws ecs describe-task-definition --task-definition "${PREFIXO}-${{ inputs.app }}" \
-            --query taskDefinition > atual.json
-          jq --arg img "$IMAGEM" --arg versao "$TAG" '
+          IMAGE="${{ steps.ecr.outputs.registry }}/${PREFIX}/${{ inputs.app }}:${TAG}"
+          aws ecs describe-task-definition --task-definition "${PREFIX}-${{ inputs.app }}" \
+            --query taskDefinition > current.json
+          jq --arg img "$IMAGE" --arg version "$TAG" '
             .containerDefinitions[0].image = $img
             | .containerDefinitions[0].environment = ((.containerDefinitions[0].environment // [])
-                | map(select(.name != "APP_VERSION")) + [{name: "APP_VERSION", value: $versao}])
+                | map(select(.name != "APP_VERSION")) + [{name: "APP_VERSION", value: $version}])
             | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities,
-                  .registeredAt, .registeredBy)' atual.json > nova.json
-          ARN=$(aws ecs register-task-definition --cli-input-json file://nova.json \
+                  .registeredAt, .registeredBy)' current.json > new.json
+          ARN=$(aws ecs register-task-definition --cli-input-json file://new.json \
             --query taskDefinition.taskDefinitionArn --output text)
           echo "arn=$ARN" >> "$GITHUB_OUTPUT"
 
-      - name: Atualizar o serviço e esperar estabilizar
+      - name: Update the service and wait until stable
         if: steps.cfg.outputs.ok == 'true'
         run: |
-          aws ecs update-service --cluster "$PREFIXO" --service "${{ inputs.app }}" \
-            --task-definition "${{ steps.tarefa.outputs.arn }}" > /dev/null
-          aws ecs wait services-stable --cluster "$PREFIXO" --services "${{ inputs.app }}"
-          echo "✅ ${{ inputs.app }} em ${{ inputs.ambiente }} com a imagem $TAG" >> "$GITHUB_STEP_SUMMARY"
+          aws ecs update-service --cluster "$PREFIX" --service "${{ inputs.app }}" \
+            --task-definition "${{ steps.task.outputs.arn }}" > /dev/null
+          aws ecs wait services-stable --cluster "$PREFIX" --services "${{ inputs.app }}"
+          echo "✅ ${{ inputs.app }} on ${{ inputs.environment }} running image $TAG" >> "$GITHUB_STEP_SUMMARY"

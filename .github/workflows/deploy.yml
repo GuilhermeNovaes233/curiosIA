@@ -1,7 +1,7 @@
 name: Deploy
 
 on:
-  # dev: automático a cada push na main que mexa no app
+  # dev: automatic on every push to main that touches an app
   push:
     branches: [main]
     paths:
@@ -9,20 +9,20 @@ on:
       - frontend/**
       - packages/**
       - pnpm-lock.yaml
-  # prod (ou dev sob demanda): manual
+  # prod (or dev on demand): manual
   workflow_dispatch:
     inputs:
-      ambiente:
-        description: Ambiente
+      environment:
+        description: Environment
         type: choice
         options: [dev, prod]
         default: dev
       backend:
-        description: Publicar o backend
+        description: Deploy the backend
         type: boolean
         default: true
       frontend:
-        description: Publicar o frontend
+        description: Deploy the frontend
         type: boolean
         default: true
 
@@ -31,20 +31,20 @@ permissions:
   id-token: write
 
 concurrency:
-  group: deploy-${{ inputs.ambiente || 'dev' }}
+  group: deploy-${{ inputs.environment || 'dev' }}
   cancel-in-progress: false
 
 jobs:
-  mudancas:
+  changes:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
-      backend: ${{ steps.filtro.outputs.backend }}
-      frontend: ${{ steps.filtro.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+      frontend: ${{ steps.filter.outputs.frontend }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
-        id: filtro
+        id: filter
         with:
           filters: |
             backend:
@@ -57,25 +57,25 @@ jobs:
               - pnpm-lock.yaml
 
   backend:
-    needs: [mudancas]
+    needs: [changes]
     if: |
       always() && (
-        (github.event_name == 'push' && needs.mudancas.outputs.backend == 'true') ||
+        (github.event_name == 'push' && needs.changes.outputs.backend == 'true') ||
         (github.event_name == 'workflow_dispatch' && inputs.backend)
       )
     uses: ./.github/workflows/deploy-app.yml
     with:
       app: backend
-      ambiente: ${{ inputs.ambiente || 'dev' }}
+      environment: ${{ inputs.environment || 'dev' }}
 
   frontend:
-    needs: [mudancas]
+    needs: [changes]
     if: |
       always() && (
-        (github.event_name == 'push' && needs.mudancas.outputs.frontend == 'true') ||
+        (github.event_name == 'push' && needs.changes.outputs.frontend == 'true') ||
         (github.event_name == 'workflow_dispatch' && inputs.frontend)
       )
     uses: ./.github/workflows/deploy-app.yml
     with:
       app: frontend
-      ambiente: ${{ inputs.ambiente || 'dev' }}
+      environment: ${{ inputs.environment || 'dev' }}

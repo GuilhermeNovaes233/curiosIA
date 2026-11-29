@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
-import { SaudeController } from './saude/saude.controller';
-import { EuController } from './auth/eu.controller';
-import { VerificadorCognito } from './auth/verificador-cognito';
-import { LoginGuard } from './auth/login.guard';
+import { HealthController } from './health/health.controller';
+import { MeController } from './auth/me.controller';
+import { CognitoVerifier } from './auth/cognito-verifier';
+import { AuthGuard } from './auth/auth.guard';
 
 @Module({
-  controllers: [SaudeController, EuController],
-  providers: [VerificadorCognito, LoginGuard],
+  controllers: [HealthController, MeController],
+  providers: [CognitoVerifier, AuthGuard],
 })
 export class AppModule {}

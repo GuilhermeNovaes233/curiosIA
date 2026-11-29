@@ -1,9 +1,9 @@
-# Contexto de build: a raiz do repositório
+# Build context: the repository root
 #   docker build -f backend/Dockerfile .
-# Imagem base configurável: --build-arg IMAGEM_NODE=public.ecr.aws/docker/library/node:22-alpine
-ARG IMAGEM_NODE=node:22-alpine
+# Configurable base image: --build-arg NODE_IMAGE=public.ecr.aws/docker/library/node:22-alpine
+ARG NODE_IMAGE=node:22-alpine
 
-FROM ${IMAGEM_NODE} AS base
+FROM ${NODE_IMAGE} AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -13,14 +13,14 @@ COPY packages ./packages
 COPY backend ./backend
 RUN pnpm install --frozen-lockfile --filter @curiosia/backend...
 RUN pnpm --filter @curiosia/backend... build
-# só dependências de produção, com os pacotes do workspace embutidos
-RUN pnpm deploy --filter @curiosia/backend --prod /saida
+# production dependencies only, with workspace packages bundled in
+RUN pnpm deploy --filter @curiosia/backend --prod /out
 
-FROM ${IMAGEM_NODE}
+FROM ${NODE_IMAGE}
 ENV NODE_ENV=production PORT=3001
 WORKDIR /app
-COPY --from=build --chown=node:node /saida/node_modules ./node_modules
-COPY --from=build --chown=node:node /saida/package.json ./package.json
+COPY --from=build --chown=node:node /out/node_modules ./node_modules
+COPY --from=build --chown=node:node /out/package.json ./package.json
 COPY --from=build --chown=node:node /repo/backend/dist ./dist
 USER node
 EXPOSE 3001

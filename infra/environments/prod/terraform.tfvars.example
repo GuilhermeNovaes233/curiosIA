@@ -1,0 +1,5 @@
+github_repository = "GuilhermeNovaes233/curiosIA"
+
+# Production must have a domain and HTTPS
+domain          = "app.curiosia.com.br"
+route53_zone_id = "Z0123456789ABCDEFGHIJ"

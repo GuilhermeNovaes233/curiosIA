@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  aplicacoes:
-    name: Backend, frontend e contratos
+  apps:
+    name: Backend, frontend and contracts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -30,8 +30,8 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
-  imagens:
-    name: Build das imagens Docker
+  images:
+    name: Docker image build
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -48,7 +48,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
 
   terraform:
-    name: Terraform (fmt e validate)
+    name: Terraform (fmt and validate)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -58,13 +58,13 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "~1.13"
-      - name: Formatação
+      - name: Format
         run: terraform fmt -check -recursive -diff
-      - name: Validar bootstrap e ambientes
+      - name: Validate bootstrap and environments
         run: |
-          for pasta in bootstrap ambientes/dev ambientes/prod; do
-            echo "::group::$pasta"
-            terraform -chdir="$pasta" init -backend=false -input=false
-            terraform -chdir="$pasta" validate
+          for dir in bootstrap environments/dev environments/prod; do
+            echo "::group::$dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
             echo "::endgroup::"
           done

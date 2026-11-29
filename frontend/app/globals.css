@@ -1,0 +1,14 @@
+:root {
+  --purple: #5b3fd6;
+  --orange: #ff8a3d;
+  --yellow: #ffc93d;
+  --ink: #24204a;
+  --lilac: #f4f1ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--lilac);
+  color: var(--ink);
+}
