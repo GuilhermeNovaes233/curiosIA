@@ -1,7 +1,9 @@
 # Contexto de build: a raiz do repositório
 #   docker build -f frontend/Dockerfile .
-# Imagem base da galeria pública da AWS (evita o limite de downloads do Docker Hub)
-FROM public.ecr.aws/docker/library/node:22-alpine AS base
+# Imagem base configurável: --build-arg IMAGEM_NODE=public.ecr.aws/docker/library/node:22-alpine
+ARG IMAGEM_NODE=node:22-alpine
+
+FROM ${IMAGEM_NODE} AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -13,7 +15,7 @@ COPY frontend ./frontend
 RUN pnpm install --frozen-lockfile --filter @curiosia/frontend...
 RUN pnpm --filter @curiosia/frontend... build
 
-FROM public.ecr.aws/docker/library/node:22-alpine
+FROM ${IMAGEM_NODE}
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/frontend/.next/standalone ./
