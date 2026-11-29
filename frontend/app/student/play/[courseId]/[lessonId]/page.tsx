@@ -1,0 +1,42 @@
+import { notFound, redirect } from 'next/navigation';
+import { LessonPlayer } from '@/components/LessonPlayer';
+import { requireRole } from '@/lib/session';
+import { getStudentMe } from '@/lib/data';
+import { DISCOVERIES, getCourse } from '@/lib/catalog';
+import { coursesUrl } from '@/lib/config';
+import { courseProgress, nextLesson } from '@/lib/progress';
+
+export const metadata = { title: 'Aula' };
+
+export default async function PlayPage({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
+  const { courseId, lessonId } = await params;
+  const course = getCourse(courseId);
+  const lessons = course?.manifest?.lessons ?? [];
+  const index = lessons.findIndex((l) => l.id === lessonId);
+  if (!course || index < 0) notFound();
+
+  const session = await requireRole('student', '/login/student');
+  const me = await getStudentMe(session);
+  if (!me) notFound();
+  const progress = courseProgress(me, course.id);
+  const lesson = lessons[index];
+  const completed = progress.completedLessons.includes(lesson.id);
+  const upNext = nextLesson(course, progress);
+  // Lessons open in order: a completed one (to replay) or the next one.
+  if (!completed && upNext?.id !== lesson.id) redirect(`/student/courses/${course.id}`);
+
+  const following = lessons[index + 1];
+  return (
+    <LessonPlayer
+      courseId={course.id}
+      lessonId={lesson.id}
+      lessonTitle={lesson.title}
+      src={`${coursesUrl}/${course.id}/index.html#lesson=${encodeURIComponent(lesson.id)}`}
+      found={progress.discoveries}
+      discoveryTitles={Object.fromEntries(lesson.discoveries.map((d) => [d, DISCOVERIES[d]?.title ?? d]))}
+      completed={completed}
+      mapHref={`/student/courses/${course.id}`}
+      nextHref={following ? `/student/play/${course.id}/${following.id}` : null}
+    />
+  );
+}

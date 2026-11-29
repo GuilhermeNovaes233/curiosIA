@@ -15,3 +15,4 @@ dist/
 !*.tfvars.example
 crash.log
 .terraform.lock.hcl.bak
+*.tsbuildinfo

@@ -10,7 +10,7 @@ const config = {
   output: process.env.NEXT_STANDALONE === 'true' ? 'standalone' : undefined,
   // monorepo: trace dependencies from the repository root
   outputFileTracingRoot: root,
-  transpilePackages: ['@curiosia/contracts'],
+  // @curiosia/contracts is prebuilt CommonJS (packages/contracts/dist): no transpiling needed.
   poweredByHeader: false,
   async headers() {
     return [
@@ -19,9 +19,12 @@ const config = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Frame-Options', value: 'DENY' },
         ],
       },
+      // No site can embed the platform in a frame...
+      { source: '/((?!dev-courses/).*)', headers: [{ key: 'X-Frame-Options', value: 'DENY' }] },
+      // ...except the dev-only course server, which the lesson player embeds from the same origin.
+      { source: '/dev-courses/:path*', headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
     ];
   },
 };

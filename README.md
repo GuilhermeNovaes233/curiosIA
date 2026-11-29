@@ -42,6 +42,44 @@ Rotas do backend:
 
 Perfis (grupos do Cognito): `guardian` (responsável), `teacher` (professor), `student` (aluno) e `admin`.
 
+## Frontend
+
+Telas (rotas em inglês, textos em português):
+
+| Área | Rotas | Quem acessa |
+|---|---|---|
+| Site | `/`, `/courses`, `/courses/[courseId]`, `/schools`, `/pricing`, `/privacy` | todos |
+| Login | `/login` (adultos), `/login/student` (alunos), `/forgot-password` | todos |
+| Aluno | `/student`, `/student/courses/[courseId]`, `/student/discoveries`, `/student/play/[courseId]/[lessonId]` | `student` |
+| Responsável | `/guardian`, `/guardian/children/new`, `/guardian/children/[childId]`, `/guardian/account` | `guardian` |
+| Professor | `/teacher`, `/teacher/classrooms/new`, `/teacher/classrooms/[classroomId]` | `teacher` |
+| Admin | `/admin`, `/admin/schools`, `/admin/users`, `/admin/courses` | `admin` |
+
+**Login.** O servidor do Next entra no Cognito (`USER_PASSWORD_AUTH`) e guarda os tokens em
+cookies httpOnly; o navegador nunca vê os tokens. O `middleware.ts` renova a sessão e manda quem
+não entrou para o login certo. Cada layout e cada página verificam a assinatura do token e o perfil.
+Primeiro acesso com senha provisória pede a criação de uma senha nova.
+
+**Modo demonstração.** Rodando `pnpm dev` sem `COGNITO_USER_POOL_ID`/`COGNITO_CLIENT_ID`, a tela
+de login mostra botões para entrar como responsável, professor, aluno ou admin, com dados de
+exemplo (`frontend/lib/demo.ts`). Num build de produção o modo não existe: sem Cognito, tudo fica
+fechado.
+
+**Aulas.** O player abre `COURSES_URL/<curso>/index.html` num iframe e só aceita mensagens dessa
+origem (contratos `LessonMessage`/`HostMessage`). Em dev, `/dev-courses` serve a pasta `courses/`.
+
+Variáveis do frontend: `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `AWS_REGION`, `COURSES_URL`,
+`APP_URL` e, opcional, `API_URL` (padrão: `APP_URL`, onde o ALB manda `/api/*` para o backend).
+
+**API que as telas usam** (tipos em `packages/contracts`; o backend ainda precisa implementar):
+
+| Rota | Tela |
+|---|---|
+| `GET /api/student/me`, `POST /api/student/progress` | portal do aluno e player |
+| `GET/POST /api/guardian/children`, `GET /api/guardian/children/:id` | portal do responsável |
+| `GET/POST /api/teacher/classrooms`, `GET /api/teacher/classrooms/:id`, `POST /api/teacher/classrooms/:id/students` | portal do professor |
+| `GET /api/admin/overview`, `GET/POST /api/admin/schools`, `GET/POST /api/admin/users` | admin |
+
 ## Imagens Docker
 
 O contexto de build é a raiz do repositório:
