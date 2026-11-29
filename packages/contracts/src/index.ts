@@ -106,6 +106,8 @@ export interface NewClassroom {
   name: string;
   grade: string;
   courseId: string;
+  /** Needed only when the teacher belongs to more than one school. */
+  schoolId?: string;
 }
 
 /** POST /api/teacher/classrooms/:id/students (temporary password returned once) */
@@ -118,6 +120,19 @@ export interface CreatedStudentLogin {
   student: Student;
   username: string;
   temporaryPassword: string;
+}
+
+/** POST /api/teacher/classrooms/:id/students/:studentId/password: a new temporary password, shown once. */
+export interface StudentPasswordReset {
+  username: string;
+  temporaryPassword: string;
+}
+
+/** Error body of the API: `code` is stable, `message` is for logs. */
+export interface ApiErrorBody {
+  statusCode: number;
+  code: string;
+  message: string;
 }
 
 export type SchoolStatus = 'pilot' | 'active' | 'paused';

@@ -7,12 +7,13 @@
     "start": "node --env-file-if-exists=.env dist/main.js",
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput & node --env-file-if-exists=.env --watch dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test --test-reporter=spec dist-test/**/*.test.js",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"dist-test/**/*.test.js\"",
     "pretest": "tsc -p tsconfig.json --outDir dist-test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env dist/database/migrate.js"
   },
   "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1180.0",
     "@curiosia/contracts": "workspace:*",
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
@@ -21,9 +22,11 @@
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@nestjs/testing": "^11.1.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.15.0",
     "@types/pg": "^8.23.1",
