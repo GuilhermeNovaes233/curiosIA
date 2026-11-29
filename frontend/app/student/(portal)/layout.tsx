@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { NavLink } from '@/components/NavLink';
 import { Avatar } from '@/components/Avatar';
 import { signOutAction } from '@/lib/actions/auth';
 import { requireRole } from '@/lib/session';
 import { getStudentMe } from '@/lib/data';
+import { isStaticDemo } from '@/lib/config';
 
 export default async function StudentPortalLayout({ children }: { children: React.ReactNode }) {
   const session = await requireRole('student', '/login/student');
@@ -24,11 +26,17 @@ export default async function StudentPortalLayout({ children }: { children: Reac
           <span className="kid-name" style={{ fontWeight: 900 }}>
             {firstName}
           </span>
-          <form action={signOutAction}>
-            <button type="submit" className="btn btn-light btn-small">
+          {isStaticDemo ? (
+            <Link href="/" className="btn btn-light btn-small">
               Sair
-            </button>
-          </form>
+            </Link>
+          ) : (
+            <form action={signOutAction}>
+              <button type="submit" className="btn btn-light btn-small">
+                Sair
+              </button>
+            </form>
+          )}
         </div>
       </header>
       <main className="kid-main" id="content">

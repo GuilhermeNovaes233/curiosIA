@@ -1,0 +1,59 @@
+name: Demo on GitHub Pages
+
+# Publishes the static demo (site + portals with demo data, no login) to GitHub Pages.
+# Pull requests only build it; pushes to main build and publish.
+# Repository setting needed once: Settings → Pages → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths: [frontend/**, packages/**, courses/**, pnpm-lock.yaml, .github/workflows/pages.yml]
+  pull_request:
+    paths: [frontend/**, packages/**, courses/**, pnpm-lock.yaml, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @curiosia/contracts build
+      - name: Build
+        run: pnpm --filter @curiosia/frontend build:static-demo
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          # Project pages are served under /<repository>. With a custom domain,
+          # set the repository variable PAGES_BASE_PATH to "/".
+          PAGES_BASE_PATH: ${{ vars.PAGES_BASE_PATH || format('/{0}', github.event.repository.name) }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+  deploy:
+    name: Publish
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

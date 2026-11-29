@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { CognitoJwtVerifier } from 'aws-jwt-verify';
 import { ROLES, type Role } from '@curiosia/contracts';
-import { cognito, isCognitoConfigured, isDemoMode } from './config';
+import { cognito, isCognitoConfigured, isDemoMode, isStaticDemo } from './config';
 import { COOKIE } from './cookies';
 import { homeFor } from './roles';
 import { DEMO_USERS } from './demo';
@@ -33,6 +33,8 @@ function toRoles(groups: unknown): Role[] {
 
 /** Current user, verified on every request (signature, issuer, client, expiry). */
 export const getSession = cache(async (): Promise<Session | null> => {
+  // The static demo has no cookies and no visitor session (see requireRole).
+  if (isStaticDemo) return null;
   const jar = await cookies();
 
   if (isDemoMode) {
@@ -65,6 +67,8 @@ export const getSession = cache(async (): Promise<Session | null> => {
 
 /** Guards a portal layout: no session goes to the sign-in page, a wrong role goes to the user's own portal. */
 export async function requireRole(role: Role, loginPath: string): Promise<Session> {
+  // Static demo: each portal is rendered at build time as its demo user.
+  if (isStaticDemo) return { ...DEMO_USERS[role], demo: true };
   const session = await getSession();
   if (!session) redirect(loginPath);
   if (!session.roles.includes(role)) redirect(homeFor(session.roles) ?? '/login?error=no-role');

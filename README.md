@@ -80,6 +80,22 @@ Variáveis do frontend: `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `AWS_REGION
 | `GET/POST /api/teacher/classrooms`, `GET /api/teacher/classrooms/:id`, `POST /api/teacher/classrooms/:id/students` | portal do professor |
 | `GET /api/admin/overview`, `GET/POST /api/admin/schools`, `GET/POST /api/admin/users` | admin |
 
+## Demonstração no GitHub Pages
+
+O workflow `Demo on GitHub Pages` publica uma versão estática a cada push na `main`: o site, a aula
+e os quatro portais com os dados de exemplo. Não há login nem servidor; os formulários avisam que
+nada é salvo. O endereço é `https://<usuário>.github.io/<repositório>/`.
+
+Para gerar localmente:
+
+```bash
+pnpm --filter @curiosia/contracts build
+pnpm --filter @curiosia/frontend build:static-demo   # resultado em frontend/out
+```
+
+Ativação (uma vez): *Settings → Pages → Source: GitHub Actions*. Em repositório privado, o Pages
+exige plano pago do GitHub; o site publicado fica público mesmo assim.
+
 ## Imagens Docker
 
 O contexto de build é a raiz do repositório:

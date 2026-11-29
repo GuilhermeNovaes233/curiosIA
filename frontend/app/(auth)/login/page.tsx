@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { AuthLayout } from '@/components/AuthLayout';
 import { SignInForm } from '@/components/SignInForm';
 import { DemoSignIn } from '@/components/DemoSignIn';
-import { isDemoMode } from '@/lib/config';
+import { isDemoMode, isStaticDemo } from '@/lib/config';
 import { getSession } from '@/lib/session';
 import { homeFor, safeNext } from '@/lib/roles';
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Entrar' };
 type Search = Promise<{ next?: string; reset?: string; error?: string }>;
 
 export default async function LoginPage({ searchParams }: { searchParams: Search }) {
-  const { next, reset, error } = await searchParams;
+  const { next, reset, error } = isStaticDemo ? {} : await searchParams;
   const session = await getSession();
   const home = session && homeFor(session.roles);
   if (home) redirect(safeNext(next) ?? home);

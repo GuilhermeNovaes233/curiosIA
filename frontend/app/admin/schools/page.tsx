@@ -1,13 +1,14 @@
 import { PageHead } from '@/components/PortalShell';
 import { requireRole } from '@/lib/session';
 import { listSchools } from '@/lib/data';
+import { isStaticDemo } from '@/lib/config';
 import { SCHOOL_STATUS } from '../labels';
 import { NewSchoolForm } from './NewSchoolForm';
 
 export const metadata = { title: 'Escolas' };
 
 export default async function SchoolsAdmin({ searchParams }: { searchParams: Promise<{ created?: string }> }) {
-  const { created } = await searchParams;
+  const { created } = isStaticDemo ? {} : await searchParams;
   const session = await requireRole('admin', '/login');
   const schools = await listSchools(session);
   return (

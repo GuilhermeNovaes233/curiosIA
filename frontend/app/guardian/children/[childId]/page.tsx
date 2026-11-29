@@ -6,15 +6,21 @@ import { IconStar } from '@/components/Icons';
 import { requireRole } from '@/lib/session';
 import { getChild } from '@/lib/data';
 import { DISCOVERIES } from '@/lib/catalog';
-import { appHost } from '@/lib/config';
+import { appHost, isStaticDemo } from '@/lib/config';
+import { DEMO_USERS, demo } from '@/lib/demo';
 import { age, courseProgress, lastActivity, nextLesson, percent, relativeDay, studentCourses } from '@/lib/progress';
 
 export const metadata = { title: 'Progresso' };
 
+// Only the static demo prerenders pages; in the real app this page is always rendered per request.
+export const generateStaticParams = isStaticDemo
+  ? async () => demo.children(DEMO_USERS.guardian.id).map((c) => ({ childId: c.id }))
+  : undefined;
+
 type Props = { params: Promise<{ childId: string }>; searchParams: Promise<{ created?: string }> };
 
 export default async function ChildPage({ params, searchParams }: Props) {
-  const [{ childId }, { created }] = await Promise.all([params, searchParams]);
+  const [{ childId }, { created }] = await Promise.all([params, isStaticDemo ? ({} as { created?: string }) : searchParams]);
   const session = await requireRole('guardian', '/login');
   const child = await getChild(session, childId);
   if (!child) notFound();

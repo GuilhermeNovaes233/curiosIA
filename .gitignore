@@ -16,3 +16,4 @@ dist/
 crash.log
 .terraform.lock.hcl.bak
 *.tsbuildinfo
+frontend/out/

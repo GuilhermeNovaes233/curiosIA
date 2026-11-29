@@ -6,10 +6,16 @@ import { AddStudentForm } from './AddStudentForm';
 import { requireRole } from '@/lib/session';
 import { getClassroom } from '@/lib/data';
 import { getCourse } from '@/lib/catalog';
-import { appHost } from '@/lib/config';
+import { appHost, isStaticDemo } from '@/lib/config';
+import { DEMO_USERS, demo } from '@/lib/demo';
 import { courseProgress, lastActivity, nextLesson, relativeDay } from '@/lib/progress';
 
 export const metadata = { title: 'Turma' };
+
+// Only the static demo prerenders pages; in the real app this page is always rendered per request.
+export const generateStaticParams = isStaticDemo
+  ? async () => demo.classrooms(DEMO_USERS.teacher.id).map((c) => ({ classroomId: c.id }))
+  : undefined;
 
 const WEEK = 7 * 86_400_000;
 

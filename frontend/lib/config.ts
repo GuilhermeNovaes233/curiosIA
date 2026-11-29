@@ -14,11 +14,18 @@ export const cognito = {
 export const isCognitoConfigured = Boolean(userPoolId && clientId);
 
 /**
+ * Static demo: the site exported as plain files for GitHub Pages (STATIC_DEMO=true,
+ * see scripts/build-static-demo.mjs). No server, no login: every portal renders
+ * the demo data and forms answer that nothing is saved.
+ */
+export const isStaticDemo = process.env.STATIC_DEMO === 'true';
+
+/**
  * Demo mode: only in `next dev` and only while Cognito is not configured.
  * A production build (`next start`, Docker) never enables it, so a missing
  * Cognito configuration in production locks every portal instead of opening it.
  */
-export const isDemoMode = !isCognitoConfigured && process.env.NODE_ENV !== 'production';
+export const isDemoMode = isStaticDemo || (!isCognitoConfigured && process.env.NODE_ENV !== 'production');
 
 /** Where the backend lives. In AWS the ALB routes /api/* on the app's own domain. */
 export const apiUrl = (process.env.API_URL || process.env.APP_URL || 'http://localhost:3001').replace(/\/$/, '');
