@@ -28,21 +28,38 @@ jobs:
       PREFIXO: curiosia-${{ inputs.ambiente }}
       TAG: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: AWS configurada?
+        id: cfg
+        env:
+          PAPEL: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [ -z "$PAPEL" ]; then
+            echo "::notice title=Deploy pulado::Crie a variável AWS_DEPLOY_ROLE_ARN no environment ${{ inputs.ambiente }} (veja infra/README.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.cfg.outputs.ok == 'true'
 
       - name: Credenciais AWS (OIDC, sem chaves guardadas)
+        if: steps.cfg.outputs.ok == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Login no ECR
+        if: steps.cfg.outputs.ok == 'true'
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
       - uses: docker/setup-buildx-action@v3
+        if: steps.cfg.outputs.ok == 'true'
 
       - name: Build e push da imagem
+        if: steps.cfg.outputs.ok == 'true'
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -55,6 +72,7 @@ jobs:
       # Parte da revisão mais recente da família, que inclui mudanças feitas pelo Terraform
       # (variáveis de ambiente, CPU, memória), e troca só a imagem.
       - name: Nova definição de tarefa
+        if: steps.cfg.outputs.ok == 'true'
         id: tarefa
         run: |
           IMAGEM="${{ steps.ecr.outputs.registry }}/${PREFIXO}/${{ inputs.app }}:${TAG}"
@@ -71,6 +89,7 @@ jobs:
           echo "arn=$ARN" >> "$GITHUB_OUTPUT"
 
       - name: Atualizar o serviço e esperar estabilizar
+        if: steps.cfg.outputs.ok == 'true'
         run: |
           aws ecs update-service --cluster "$PREFIXO" --service "${{ inputs.app }}" \
             --task-definition "${{ steps.tarefa.outputs.arn }}" > /dev/null

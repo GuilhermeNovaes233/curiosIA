@@ -46,8 +46,8 @@ docker build -f backend/Dockerfile -t curiosia-backend .
 docker build -f frontend/Dockerfile -t curiosia-frontend .
 ```
 
-As imagens base vêm da galeria pública da AWS (`public.ecr.aws`), que não tem o limite de
-downloads do Docker Hub.
+A imagem base é `node:22-alpine` do Docker Hub. Para usar outra origem, como a galeria pública
+da AWS: `--build-arg IMAGEM_NODE=public.ecr.aws/docker/library/node:22-alpine`.
 
 ## Infraestrutura
 

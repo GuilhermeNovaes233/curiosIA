@@ -11,7 +11,7 @@ data "aws_caller_identity" "atual" {}
 
 locals {
   https = var.certificado_arn != null
-  apps  = {
+  apps = {
     backend  = { porta = 3001, saude = "/api/health", cpu = var.cpu_backend, memoria = var.memoria_backend, quantidade = var.quantidade_backend }
     frontend = { porta = 3000, saude = "/", cpu = var.cpu_frontend, memoria = var.memoria_frontend, quantidade = var.quantidade_frontend }
   }
@@ -32,7 +32,7 @@ resource "aws_ecr_repository" "app" {
 resource "aws_ecr_lifecycle_policy" "app" {
   for_each   = aws_ecr_repository.app
   repository = each.value.name
-  policy     = jsonencode({
+  policy = jsonencode({
     rules = [{
       rulePriority = 1
       description  = "Manter as 20 imagens mais recentes"
@@ -107,7 +107,7 @@ resource "aws_iam_role" "backend" {
 
 data "aws_iam_policy_document" "backend" {
   statement {
-    sid     = "GerenciarContas"
+    sid = "GerenciarContas"
     actions = [
       "cognito-idp:AdminCreateUser",
       "cognito-idp:AdminSetUserPassword",
@@ -276,15 +276,15 @@ resource "aws_ecs_task_definition" "backend" {
     essential    = true
     portMappings = [{ containerPort = 3001, protocol = "tcp" }]
     environment  = [for k, v in local.ambiente_backend : { name = k, value = v }]
-    secrets      = [{
+    secrets = [{
       name      = "DB_PASSWORD"
       valueFrom = "${var.banco.segredo_arn}:password::"
     }]
     readonlyRootFilesystem = true
     mountPoints            = [{ sourceVolume = "tmp", containerPath = "/tmp" }]
-    logConfiguration       = {
+    logConfiguration = {
       logDriver = "awslogs"
-      options   = {
+      options = {
         awslogs-group         = aws_cloudwatch_log_group.app["backend"].name
         awslogs-region        = local.regiao
         awslogs-stream-prefix = "backend"
@@ -312,14 +312,14 @@ resource "aws_ecs_task_definition" "frontend" {
   }
 
   container_definitions = jsonencode([{
-    name             = "frontend"
-    image            = "${aws_ecr_repository.app["frontend"].repository_url}:${var.tag_inicial}"
-    essential        = true
-    portMappings     = [{ containerPort = 3000, protocol = "tcp" }]
-    environment      = [for k, v in local.ambiente_frontend : { name = k, value = v }]
+    name         = "frontend"
+    image        = "${aws_ecr_repository.app["frontend"].repository_url}:${var.tag_inicial}"
+    essential    = true
+    portMappings = [{ containerPort = 3000, protocol = "tcp" }]
+    environment  = [for k, v in local.ambiente_frontend : { name = k, value = v }]
     logConfiguration = {
       logDriver = "awslogs"
-      options   = {
+      options = {
         awslogs-group         = aws_cloudwatch_log_group.app["frontend"].name
         awslogs-region        = local.regiao
         awslogs-stream-prefix = "frontend"

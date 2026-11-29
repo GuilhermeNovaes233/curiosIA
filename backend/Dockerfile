@@ -1,7 +1,9 @@
 # Contexto de build: a raiz do repositório
 #   docker build -f backend/Dockerfile .
-# Imagem base da galeria pública da AWS (evita o limite de downloads do Docker Hub)
-FROM public.ecr.aws/docker/library/node:22-alpine AS base
+# Imagem base configurável: --build-arg IMAGEM_NODE=public.ecr.aws/docker/library/node:22-alpine
+ARG IMAGEM_NODE=node:22-alpine
+
+FROM ${IMAGEM_NODE} AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -14,7 +16,7 @@ RUN pnpm --filter @curiosia/backend... build
 # só dependências de produção, com os pacotes do workspace embutidos
 RUN pnpm deploy --filter @curiosia/backend --prod /saida
 
-FROM public.ecr.aws/docker/library/node:22-alpine
+FROM ${IMAGEM_NODE}
 ENV NODE_ENV=production PORT=3001
 WORKDIR /app
 COPY --from=build --chown=node:node /saida/node_modules ./node_modules

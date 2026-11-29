@@ -22,7 +22,7 @@ data "aws_iam_policy_document" "confianca" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [
+      values = [
         "repo:${var.repositorio_github}:ref:refs/heads/${var.branch}",
         "repo:${var.repositorio_github}:environment:${var.ambiente_github}",
       ]
@@ -44,7 +44,7 @@ data "aws_iam_policy_document" "deploy" {
   }
 
   statement {
-    sid     = "PublicarImagens"
+    sid = "PublicarImagens"
     actions = [
       "ecr:BatchCheckLayerAvailability",
       "ecr:BatchGetImage",

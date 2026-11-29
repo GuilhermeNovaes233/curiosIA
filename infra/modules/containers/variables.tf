@@ -20,7 +20,7 @@ variable "sg_tarefas" {
 
 variable "banco" {
   description = "Saídas do módulo banco"
-  type        = object({
+  type = object({
     endereco    = string
     porta       = number
     nome_banco  = string
@@ -31,7 +31,7 @@ variable "banco" {
 
 variable "login" {
   description = "Saídas do módulo login"
-  type        = object({
+  type = object({
     user_pool_id  = string
     user_pool_arn = string
     client_id     = string
