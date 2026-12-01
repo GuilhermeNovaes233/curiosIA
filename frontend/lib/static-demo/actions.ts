@@ -27,6 +27,9 @@ export async function createClassroomAction() {
 export async function addStudentAction() {
   return { error: NOTHING_SAVED };
 }
+export async function resetStudentPasswordAction() {
+  return { error: NOTHING_SAVED };
+}
 export async function createSchoolAction() {
   return { error: NOTHING_SAVED };
 }

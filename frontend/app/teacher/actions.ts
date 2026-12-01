@@ -1,8 +1,8 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import type { CreatedStudentLogin } from '@curiosia/contracts';
-import { addClassroomStudent, createClassroom } from '@/lib/data';
+import type { CreatedStudentLogin, StudentPasswordReset } from '@curiosia/contracts';
+import { addClassroomStudent, createClassroom, resetStudentPassword } from '@/lib/data';
 import { getCourse } from '@/lib/catalog';
 import { requireRole } from '@/lib/session';
 import { GRADES } from './grades';
@@ -47,5 +47,21 @@ export async function addStudentAction(_prev: StudentFormState, form: FormData):
     return { created: await addClassroomStudent(session, classroomId, { name, birthYear }) };
   } catch {
     return { error: 'Não foi possível cadastrar o aluno agora. Tente de novo em instantes.' };
+  }
+}
+
+export interface ResetPasswordState {
+  error?: string;
+  reset?: StudentPasswordReset;
+}
+
+export async function resetStudentPasswordAction(_prev: ResetPasswordState, form: FormData): Promise<ResetPasswordState> {
+  const session = await requireRole('teacher', '/login');
+  const classroomId = String(form.get('classroomId') ?? '');
+  const studentId = String(form.get('studentId') ?? '');
+  try {
+    return { reset: await resetStudentPassword(session, classroomId, studentId) };
+  } catch {
+    return { error: 'Não foi possível gerar a nova senha agora. Tente de novo em instantes.' };
   }
 }
