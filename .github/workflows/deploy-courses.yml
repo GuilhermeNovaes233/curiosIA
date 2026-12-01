@@ -1,0 +1,72 @@
+# Reusable workflow: publishes course packages to the courses bucket, one folder
+# per version (s3://<bucket>/<id>/<version>/). A published version is never
+# overwritten: to ship a change, bump "version" in courses/<id>/course.json.
+# Called by deploy.yml.
+name: Publish courses
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: dev or prod
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: courses → ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Is AWS configured?
+        id: cfg
+        env:
+          ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          BUCKET: ${{ vars.COURSES_BUCKET }}
+        run: |
+          if [ -z "$ROLE" ] || [ -z "$BUCKET" ]; then
+            echo "::notice title=Courses not published::Create the AWS_DEPLOY_ROLE_ARN and COURSES_BUCKET variables in the ${{ inputs.environment }} environment (see infra/README.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.cfg.outputs.ok == 'true'
+
+      - name: AWS credentials (OIDC, no stored keys)
+        if: steps.cfg.outputs.ok == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: sa-east-1
+
+      - name: Publish new versions
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          BUCKET: ${{ vars.COURSES_BUCKET }}
+        run: |
+          set -euo pipefail
+          for manifest in courses/*/course.json; do
+            dir=$(dirname "$manifest")
+            id=$(jq -r .id "$manifest")
+            version=$(jq -r .version "$manifest")
+            if [ "$id" != "$(basename "$dir")" ]; then
+              echo "::error file=$manifest::id \"$id\" must match the folder name"
+              exit 1
+            fi
+            if aws s3api head-object --bucket "$BUCKET" --key "$id/$version/index.html" > /dev/null 2>&1; then
+              echo "$id $version is already published: skipped."
+              continue
+            fi
+            # versioned paths never change, so browsers and CloudFront may cache them for good
+            aws s3 sync "$dir/" "s3://$BUCKET/$id/$version/" \
+              --exclude "README.md" \
+              --cache-control "public, max-age=31536000, immutable" \
+              --no-progress
+            echo "::notice title=Course published::$id $version"
+          done

@@ -158,11 +158,14 @@ Veja [infra/README.md](infra/README.md): ordem de criação, primeiro deploy e d
 
 ## Deploy
 
-- **dev:** automático a cada push na `main` que altere `backend/`, `frontend/` ou `packages/`.
-  Só o app que mudou é publicado.
+- **dev:** automático a cada push na `main` que altere `backend/`, `frontend/`, `packages/` ou
+  `courses/`. Só o que mudou é publicado; cursos novos sobem antes do frontend que aponta para eles.
 - **prod:** manual, em *Actions → Deploy → Run workflow → environment prod*. Configure o
   environment `prod` no GitHub com aprovação obrigatória.
+- **Cursos:** cada versão vai para `s3://<bucket>/<id>/<version>/` e nunca é sobrescrita (veja
+  [courses/README.md](courses/README.md)).
 
-Cada environment do GitHub (`dev`, `prod`) precisa da variável `AWS_DEPLOY_ROLE_ARN`
-(saída `deploy_role_arn` do Terraform). Enquanto ela não existir, o deploy termina com um
-aviso em vez de falhar. Não há chaves de acesso da AWS guardadas no GitHub.
+Cada environment do GitHub (`dev`, `prod`) precisa das variáveis `AWS_DEPLOY_ROLE_ARN` (saída
+`deploy_role_arn` do Terraform) e `COURSES_BUCKET` (saída `courses_bucket`). Enquanto elas não
+existirem, o deploy termina com um aviso em vez de falhar. Não há chaves de acesso da AWS
+guardadas no GitHub.

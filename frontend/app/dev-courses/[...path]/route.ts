@@ -3,7 +3,8 @@ import path from 'node:path';
 
 // Development only: serves the repository's courses/ folder so the lesson player
 // works without S3/CloudFront. In production COURSES_URL points to CloudFront and
-// this route answers 404.
+// this route answers 404. Published packages live under <id>/<version>/; here the
+// version segment is ignored, since the repository holds only the current one.
 
 const ROOT = path.resolve(process.cwd(), '..', 'courses');
 const TYPES: Record<string, string> = {
@@ -20,7 +21,9 @@ const TYPES: Record<string, string> = {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   if (process.env.NODE_ENV === 'production') return new Response('Not found', { status: 404 });
-  const file = path.resolve(ROOT, ...(await params).path);
+  const segments = (await params).path;
+  if (/^\d+\.\d+\.\d+$/.test(segments[1] ?? '')) segments.splice(1, 1);
+  const file = path.resolve(ROOT, ...segments);
   if (!file.startsWith(ROOT + path.sep)) return new Response('Not found', { status: 404 });
   try {
     const body = await readFile(file);

@@ -1,5 +1,5 @@
 import { PageHead } from '@/components/PortalShell';
-import { COURSES, discoveryCount } from '@/lib/catalog';
+import { COURSES, discoveryCount, lessonPackageUrl } from '@/lib/catalog';
 import { coursesUrl } from '@/lib/config';
 
 export const metadata = { title: 'Cursos' };
@@ -40,7 +40,7 @@ export default function CoursesAdmin() {
                   <td>{c.status === 'available' ? <span className="tag tag-ok">Publicado</span> : <span className="tag tag-soon">Em produção</span>}</td>
                   <td>
                     {c.manifest && coursesUrl && (
-                      <a href={`${coursesUrl}/${c.id}/index.html`} target="_blank" rel="noreferrer">
+                      <a href={lessonPackageUrl(coursesUrl, c)!} target="_blank" rel="noreferrer">
                         Abrir pacote
                       </a>
                     )}

@@ -62,7 +62,8 @@ Commite o arquivo `.terraform.lock.hcl` gerado em cada pasta: ele fixa a versão
 ### 3. GitHub
 
 1. Crie os environments `dev` e `prod` no repositório (*Settings → Environments*).
-2. Em cada um, crie a variável `AWS_DEPLOY_ROLE_ARN` com a saída `deploy_role_arn`.
+2. Em cada um, crie as variáveis `AWS_DEPLOY_ROLE_ARN` (saída `deploy_role_arn`) e
+   `COURSES_BUCKET` (saída `courses_bucket`).
 3. No `prod`, ative *Required reviewers*.
 
 ### 4. Primeiro deploy

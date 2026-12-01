@@ -8,6 +8,7 @@ on:
       - backend/**
       - frontend/**
       - packages/**
+      - courses/**
       - pnpm-lock.yaml
   # prod (or dev on demand): manual
   workflow_dispatch:
@@ -23,6 +24,10 @@ on:
         default: true
       frontend:
         description: Deploy the frontend
+        type: boolean
+        default: true
+      courses:
+        description: Publish new course versions
         type: boolean
         default: true
 
@@ -41,6 +46,7 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
+      courses: ${{ steps.filter.outputs.courses }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
@@ -57,6 +63,8 @@ jobs:
               - packages/**
               - courses/*/course.json
               - pnpm-lock.yaml
+            courses:
+              - courses/**
 
   backend:
     needs: [changes]
@@ -71,13 +79,25 @@ jobs:
       environment: ${{ inputs.environment || 'dev' }}
 
   frontend:
-    needs: [changes]
+    needs: [changes, courses]
     if: |
-      always() && (
+      always() && needs.courses.result != 'failure' && (
         (github.event_name == 'push' && needs.changes.outputs.frontend == 'true') ||
         (github.event_name == 'workflow_dispatch' && inputs.frontend)
       )
     uses: ./.github/workflows/deploy-app.yml
     with:
       app: frontend
+      environment: ${{ inputs.environment || 'dev' }}
+
+  # New course versions go up before the frontend that points to them.
+  courses:
+    needs: [changes]
+    if: |
+      always() && (
+        (github.event_name == 'push' && needs.changes.outputs.courses == 'true') ||
+        (github.event_name == 'workflow_dispatch' && inputs.courses)
+      )
+    uses: ./.github/workflows/deploy-courses.yml
+    with:
       environment: ${{ inputs.environment || 'dev' }}

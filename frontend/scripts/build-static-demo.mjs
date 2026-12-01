@@ -11,7 +11,7 @@
 // middleware.ts and the dev course server need a server, so they are moved
 // aside during the build and always put back.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,10 +50,14 @@ try {
 }
 
 if (status === 0) {
-  cpSync(path.join(frontend, '..', 'courses'), path.join(out, 'lessons'), {
-    recursive: true,
-    filter: (src) => !src.endsWith('README.md'),
-  });
+  // same layout as the courses bucket: lessons/<id>/<version>/
+  const courses = path.join(frontend, '..', 'courses');
+  for (const id of readdirSync(courses)) {
+    const manifest = path.join(courses, id, 'course.json');
+    if (!existsSync(manifest)) continue;
+    const { version } = JSON.parse(readFileSync(manifest, 'utf8'));
+    cpSync(path.join(courses, id), path.join(out, 'lessons', id, version), { recursive: true });
+  }
   // Serve folders that start with "_" (Next's _next/) as they are.
   writeFileSync(path.join(out, '.nojekyll'), '');
   console.log(`\nStatic demo ready in ${path.relative(process.cwd(), out) || 'out'} (base path: ${basePath || '/'})`);

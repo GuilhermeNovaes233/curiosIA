@@ -20,6 +20,8 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 input{font-family:inherit;font-weight:800;font-size:16px;border:3px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--ink);background:#fff;width:100%}
 input:focus{outline:none;border-color:var(--roxo)}
 .esconde{display:none!important}
+/* no portal: a plataforma tem o próprio mapa e o botão de próxima aula */
+body.no-portal #mapa, body.no-portal .proxima{display:none!important}
 .surge{animation:surge .35s cubic-bezier(.2,1.4,.5,1)}
 @keyframes surge{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @keyframes treme{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -430,6 +432,25 @@ function cartao(a, o = {}) {
   return h + `</div>`;
 }
 
+/* ---------- plataforma (portal CuriosIA) ----------
+   Aberta dentro do portal (iframe com #lesson=<id>), a aula mostra só aquela lição e conversa
+   com a plataforma por postMessage (contratos LessonMessage/HostMessage em packages/contracts).
+   O progresso fica na plataforma, não no localStorage: computadores de escola são compartilhados.
+   Aberta sozinha (sem portal), continua como antes, com o mapa e o localStorage. */
+const CURSO = 'teach-the-robot', VERSAO = '1.1.0';
+const AULAS = ['bipo-knows-nothing', 'bad-examples', 'unfair-bipo', 'does-it-understand', 'my-classifier'];
+const IDS = { d1: 'learns-from-examples', d2: 'more-examples', d3: 'garbage-in-garbage-out', d4: 'bias', d5: 'diversity', d6: 'similar-not-understanding', d7: 'train-test-improve' };
+const aulaPedida = new URLSearchParams(location.hash.slice(1)).get('lesson');
+const NO_PORTAL = window.parent !== window && AULAS.includes(aulaPedida);
+const FASE_PORTAL = AULAS.indexOf(aulaPedida) + 1;
+// origem do portal: conhecida quando chega o 'start'; até lá, as mensagens esperam na fila
+const plataforma = { origem: null, fila: [] };
+function avisa(msg) {
+  if (!NO_PORTAL) return;
+  if (!plataforma.origem) { plataforma.fila.push(msg); return; }
+  window.parent.postMessage(msg, plataforma.origem);
+}
+
 /* ---------- descobertas ---------- */
 const DESC = {
   d1: ['feliz', 'A IA aprende com exemplos', 'O Bipo não foi programado com regras. Ele aprendeu olhando exemplos que você mostrou.'],
@@ -442,17 +463,28 @@ const DESC = {
 };
 const FASE_DESC = { 1: ['d1', 'd2'], 2: ['d3'], 3: ['d4', 'd5'], 4: ['d6'], 5: ['d7'] };
 let achadas = new Set(), fila = [], aberta = false;
-try { JSON.parse(localStorage.getItem('curiosia-robo') || '[]').forEach(d => achadas.add(d)); } catch (e) {}
+if (!NO_PORTAL) try { JSON.parse(localStorage.getItem('curiosia-robo') || '[]').forEach(d => achadas.add(d)); } catch (e) {}
 const conhece = d => achadas.has(d) || fila.includes(d) || (aberta && $('desc').dataset.d === d);
 function descobre(d) { if (conhece(d)) return; fila.push(d); if (!aberta) proxDesc(); }
 function proxDesc() { const d = fila.shift(); if (!d) { aberta = false; return; } aberta = true; const [ex, t, x] = DESC[d]; $('dIc').innerHTML = bipoSVG(ex); $('dTit').textContent = t; $('dTxt').textContent = x; $('desc').dataset.d = d; setTimeout(() => $('desc').classList.add('mostra'), 300); }
-$('dOk').onclick = () => { const d = $('desc').dataset.d; achadas.add(d); try { localStorage.setItem('curiosia-robo', JSON.stringify([...achadas])); } catch (e) {} $('desc').classList.remove('mostra'); $('abreCaderno').classList.remove('pula'); void $('abreCaderno').offsetWidth; $('abreCaderno').classList.add('pula'); atualiza(); setTimeout(proxDesc, 450); };
+const faseDe = d => +Object.keys(FASE_DESC).find(f => FASE_DESC[f].includes(d));
+$('dOk').onclick = () => { const d = $('desc').dataset.d; achadas.add(d);
+  if (NO_PORTAL) avisa({ type: 'discovery', course: CURSO, lesson: AULAS[faseDe(d) - 1], discovery: IDS[d] });
+  else try { localStorage.setItem('curiosia-robo', JSON.stringify([...achadas])); } catch (e) {} $('desc').classList.remove('mostra'); $('abreCaderno').classList.remove('pula'); void $('abreCaderno').offsetWidth; $('abreCaderno').classList.add('pula'); atualiza(); setTimeout(proxDesc, 450); };
 const completa = f => FASE_DESC[f].every(d => achadas.has(d));
 const festa = new Set([1, 2, 3, 4, 5].filter(completa));
 function atualiza() {
   $('nDesc').textContent = achadas.size;
   $('paginas').innerHTML = Object.entries(DESC).map(([k, [ex, t, x]]) => achadas.has(k) ? `<div class="pagina"><span class="ic" style="width:40px">${bipoSVG(ex)}</span><div><b>${t}</b><small>${x}</small></div></div>` : `<div class="pagina vazia"><span class="ic">❔</span><div><b>???</b><small>Continue explorando...</small></div></div>`).join('');
-  for (let f = 1; f <= 5; f++) if (completa(f)) { mostra('nx' + f); if (!festa.has(f)) { festa.add(f); if (atual === f) confete(); } }
+  for (let f = 1; f <= 5; f++) if (completa(f)) {
+    mostra('nx' + f);
+    if (!festa.has(f)) {
+      festa.add(f);
+      if (atual === f) confete();
+      // no portal: depois da festa, a plataforma mostra "Aula concluída" e a próxima aula
+      if (NO_PORTAL && f === FASE_PORTAL) setTimeout(() => avisa({ type: 'completed', course: CURSO, lesson: AULAS[f - 1] }), 2500);
+    }
+  }
   mapa(); cert();
 }
 $('abreCaderno').onclick = () => { $('caderno').classList.add('aberto'); $('cortina').classList.add('aberta'); };
@@ -614,7 +646,29 @@ function cert() {
 $('nomeC').oninput = cert;
 $('bipoCert').innerHTML = bipoSVG('comemorando');
 
-atualiza(); ir(1);
+atualiza();
+if (NO_PORTAL) {
+  document.body.classList.add('no-portal');
+  ir(FASE_PORTAL);
+  window.addEventListener('message', e => {
+    const m = e.data;
+    if (e.source !== window.parent || plataforma.origem || !m || m.type !== 'start' || !Array.isArray(m.discoveries)) return;
+    plataforma.origem = e.origin;
+    Object.entries(IDS).forEach(([d, id]) => { if (m.discoveries.includes(id)) achadas.add(d); });
+    // lições já feitas não viram conclusão nova (rever uma aula não manda 'completed' de novo)
+    [1, 2, 3, 4, 5].filter(completa).forEach(f => festa.add(f));
+    atualiza();
+    plataforma.fila.splice(0).forEach(avisa);
+  });
+  // O portal pode ainda estar carregando: repete o 'ready' até o 'start' chegar (no máximo 30 s).
+  const pronto = { type: 'ready', course: CURSO, version: VERSAO, lesson: aulaPedida };
+  let tentativas = 0;
+  (function chama() {
+    if (plataforma.origem || tentativas++ >= 60) return;
+    window.parent.postMessage(pronto, '*');
+    setTimeout(chama, 500);
+  })();
+} else ir(1);
 </script>
 </body>
 </html>
