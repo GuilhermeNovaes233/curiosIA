@@ -15,6 +15,7 @@ import type {
   School,
   Student,
   CreatedStudentLogin,
+  StudentPasswordReset,
 } from '@curiosia/contracts';
 import { MAX_CHILDREN_PER_GUARDIAN } from '@curiosia/contracts';
 
@@ -180,6 +181,13 @@ export const demo = {
     db.students.push(s);
     c.studentIds.push(s.id);
     return { student: s, username, temporaryPassword: tempPassword() };
+  },
+
+  resetStudentPassword(teacherId: string, classroomId: string, studentId: string): StudentPasswordReset {
+    const c = db.classrooms.find((x) => x.id === classroomId && x.teacherId === teacherId);
+    const s = c?.studentIds.includes(studentId) ? byId(studentId) : undefined;
+    if (!s) throw new Error('not-found');
+    return { username: s.username, temporaryPassword: tempPassword() };
   },
 
   overview() {

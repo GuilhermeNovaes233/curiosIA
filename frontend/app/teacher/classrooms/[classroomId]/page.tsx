@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/PortalShell';
 import { Avatar } from '@/components/Avatar';
 import { AddStudentForm } from './AddStudentForm';
+import { ResetPasswordButton } from './ResetPasswordButton';
 import { requireRole } from '@/lib/session';
 import { getClassroom } from '@/lib/data';
 import { getCourse } from '@/lib/catalog';
@@ -86,6 +87,7 @@ export default async function ClassroomPage({ params }: { params: Promise<{ clas
                   <th>Aulas</th>
                   <th className="num">Descobertas</th>
                   <th>Última atividade</th>
+                  <th>Esqueceu a senha?</th>
                 </tr>
               </thead>
               <tbody>
@@ -115,6 +117,9 @@ export default async function ClassroomPage({ params }: { params: Promise<{ clas
                     </td>
                     <td className="num">{p.discoveries.length}</td>
                     <td>{idle ? <span className="tag tag-soon">{relativeDay(last)}</span> : relativeDay(last)}</td>
+                    <td>
+                      <ResetPasswordButton classroomId={classroom.id} studentId={s.id} firstName={s.name.split(' ')[0]} />
+                    </td>
                   </tr>
                 ))}
               </tbody>

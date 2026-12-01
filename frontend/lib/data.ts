@@ -14,6 +14,7 @@ import type {
   ProgressEvent,
   School,
   Student,
+  StudentPasswordReset,
 } from '@curiosia/contracts';
 import { apiUrl } from './config';
 import { demo } from './demo';
@@ -127,6 +128,22 @@ export async function addClassroomStudent(
         method: 'POST',
         body: input,
       });
+}
+
+/** A new temporary password for a classroom student (shown once; the old one stops working). */
+export async function resetStudentPassword(session: Session, classroomId: string, studentId: string): Promise<StudentPasswordReset> {
+  if (session.demo) {
+    try {
+      return demo.resetStudentPassword(session.id, classroomId, studentId);
+    } catch {
+      throw new ApiError(404, 'student-not-found');
+    }
+  }
+  return api<StudentPasswordReset>(
+    session,
+    `/teacher/classrooms/${encodeURIComponent(classroomId)}/students/${encodeURIComponent(studentId)}/password`,
+    { method: 'POST' },
+  );
 }
 
 /* Admin */
