@@ -7,7 +7,13 @@ import {
   CognitoIdentityProviderClient,
   type AttributeType,
 } from '@aws-sdk/client-cognito-identity-provider';
-import { EmailTakenError, UsernameTakenError, type IdentityProvider, type NewIdentity } from './identity-provider';
+import {
+  EmailTakenError,
+  InvalidPasswordError,
+  UsernameTakenError,
+  type IdentityProvider,
+  type NewIdentity,
+} from './identity-provider';
 
 /**
  * Cognito admin API. In ECS the credentials come from the backend task role
@@ -38,7 +44,8 @@ export class CognitoIdentityProvider implements IdentityProvider {
           UserPoolId,
           Username: input.username,
           UserAttributes: attributes,
-          TemporaryPassword: input.temporaryPassword,
+          // With a permanent password, the temporary one is a throwaway replaced right below.
+          TemporaryPassword: input.permanentPassword ? undefined : input.temporaryPassword,
           // Students have no email: the teacher or guardian hands the password over.
           ...(input.email ? { DesiredDeliveryMediums: ['EMAIL'] } : { MessageAction: 'SUPPRESS' }),
         }),
@@ -48,12 +55,14 @@ export class CognitoIdentityProvider implements IdentityProvider {
       const name = (error as { name?: string }).name;
       if (name === 'UsernameExistsException') throw new UsernameTakenError(input.username);
       if (name === 'AliasExistsException') throw new EmailTakenError(input.email);
+      if (name === 'InvalidPasswordException') throw new InvalidPasswordError(input.username);
       throw error;
     }
     if (!sub) throw new Error('Cognito did not return the new user sub');
 
     try {
       await this.client.send(new AdminAddUserToGroupCommand({ UserPoolId, Username: input.username, GroupName: input.group }));
+      if (input.permanentPassword) await this.setPermanentPassword(input.username, input.permanentPassword);
     } catch (error) {
       await this.deleteUser(input.username).catch(() => undefined);
       throw error;
@@ -66,6 +75,17 @@ export class CognitoIdentityProvider implements IdentityProvider {
     await this.client.send(
       new AdminSetUserPasswordCommand({ UserPoolId: this.poolId(), Username: username, Password: password, Permanent: false }),
     );
+  }
+
+  async setPermanentPassword(username: string, password: string): Promise<void> {
+    try {
+      await this.client.send(
+        new AdminSetUserPasswordCommand({ UserPoolId: this.poolId(), Username: username, Password: password, Permanent: true }),
+      );
+    } catch (error) {
+      if ((error as { name?: string }).name === 'InvalidPasswordException') throw new InvalidPasswordError(username);
+      throw error;
+    }
   }
 
   async deleteUser(username: string): Promise<void> {

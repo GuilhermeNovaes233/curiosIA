@@ -35,12 +35,17 @@ class FakeCognito implements IdentityProvider {
     }
     if (this.takenInCognito.has(input.username)) throw new UsernameTakenError(input.username);
     this.created.push(input);
+    if (input.permanentPassword) this.passwords[input.username] = input.permanentPassword;
     const sub = this.subOverride ?? `sub-${input.username}`;
     this.subOverride = null;
     return { sub };
   }
   async setTemporaryPassword(username: string, password: string) {
     this.passwords[username] = password;
+  }
+  permanent: Record<string, string> = {};
+  async setPermanentPassword(username: string, password: string) {
+    this.permanent[username] = password;
   }
   async deleteUser(username: string) {
     this.deleted.push(username);
@@ -331,5 +336,116 @@ describe('API', { skip }, () => {
     assert.equal((await call('patricia', 'POST', `/teacher/classrooms/${state.classroom}/students/${state.ana}/password`)).status, 404);
     assert.deepEqual((await call('patricia', 'GET', '/teacher/classrooms')).body, []);
     assert.equal((await call('patricia', 'GET', '/teacher/classrooms/not-a-uuid')).status, 400);
+  });
+  it('guardian creates a child: chosen username and password, guardian consent', async () => {
+    const invite = await call('admin', 'POST', '/admin/users', { name: 'Marina Souza', email: 'marina@exemplo.com', role: 'guardian' });
+    assert.equal(invite.status, 201);
+    signIn('marina', 'sub-marina.souza', 'marina.souza', ['guardian']);
+    assert.deepEqual((await call('marina', 'GET', '/guardian/children')).body, []);
+
+    const year = new Date().getFullYear();
+    const child = { name: 'Lia Souza', birthYear: year - 10, username: 'Lia.Souza', password: 'bipo2026x', consent: true };
+    const r = await call('marina', 'POST', '/guardian/children', child);
+    assert.equal(r.status, 201);
+    assert.equal(r.body.username, 'lia.souza', 'usernames are stored in lowercase');
+    assert.deepEqual(r.body.progress, []);
+    state.lia = r.body.id;
+
+    const identity = cognito.created.at(-1)!;
+    assert.equal(identity.group, 'student');
+    assert.equal(identity.email, undefined);
+    assert.equal(identity.permanentPassword, 'bipo2026x');
+    assert.equal(identity.temporaryPassword, undefined);
+
+    const consent = await pool.query('select kind, given_by, policy_version from consents where student_id = $1', [state.lia]);
+    assert.equal(consent.rows[0].kind, 'guardian');
+    assert.equal(consent.rows[0].policy_version, '2026-11');
+    const link = await pool.query('select consent_id from guardianships where student_id = $1', [state.lia]);
+    assert.equal(link.rows.length, 1);
+
+    // the child signs in with what the guardian chose
+    signIn('lia', 'sub-lia.souza', 'lia.souza', ['student']);
+    assert.equal((await call('lia', 'GET', '/student/me')).body.username, 'lia.souza');
+  });
+
+  it('validates the new child form', async () => {
+    const year = new Date().getFullYear();
+    const valid = { name: 'Theo Souza', birthYear: year - 8, username: 'theo.souza', password: 'robo12345', consent: true };
+    const post = (body: unknown) => call('marina', 'POST', '/guardian/children', body);
+
+    for (const [change, why] of [
+      [{ consent: false }, 'no consent'],
+      [{ consent: undefined }, 'consent missing'],
+      [{ username: 'theo souza' }, 'space in username'],
+      [{ username: 'th' }, 'username too short'],
+      [{ password: 'curta1' }, 'password too short'],
+      [{ password: 'semnumeros' }, 'password without numbers'],
+      [{ birthYear: year - 30 }, 'adult'],
+      [{ birthYear: year - 3 }, 'too young'],
+    ] as const) {
+      const r = await post({ ...valid, ...change });
+      assert.equal(r.status, 400, why);
+      assert.equal(r.body.code, 'invalid-body', why);
+    }
+
+    // username already used by a classroom student, in any case
+    const taken = await post({ ...valid, username: 'ANA.LIMA' });
+    assert.equal(taken.status, 409);
+    assert.equal(taken.body.code, 'username-taken');
+    // free in the database but taken in Cognito: the guardian chose it, so no silent "theo.souza2"
+    cognito.takenInCognito.add('theo.cognito');
+    const takenInCognito = await post({ ...valid, username: 'theo.cognito' });
+    assert.equal(takenInCognito.body.code, 'username-taken');
+  });
+
+  it('limits a family to three children', async () => {
+    const year = new Date().getFullYear();
+    for (const username of ['theo.souza', 'nina.souza']) {
+      const r = await call('marina', 'POST', '/guardian/children', { name: username, birthYear: year - 8, username, password: 'robo12345', consent: true });
+      assert.equal(r.status, 201, username);
+    }
+    const fourth = await call('marina', 'POST', '/guardian/children', {
+      name: 'Quarto',
+      birthYear: year - 8,
+      username: 'quarto.souza',
+      password: 'robo12345',
+      consent: true,
+    });
+    assert.equal(fourth.status, 409);
+    assert.equal(fourth.body.code, 'children-limit');
+    const list = await call('marina', 'GET', '/guardian/children');
+    assert.deepEqual(
+      list.body.map((c: { username: string }) => c.username),
+      ['lia.souza', 'theo.souza', 'nina.souza'],
+    );
+  });
+
+  it('guardian follows the child progress and resets the password', async () => {
+    await call('lia', 'POST', '/student/progress', {
+      type: 'discovery',
+      courseId: 'teach-the-robot',
+      lessonId: 'bipo-knows-nothing',
+      discovery: 'more-examples',
+    });
+    const child = await call('marina', 'GET', `/guardian/children/${state.lia}`);
+    assert.equal(child.status, 200);
+    assert.deepEqual(child.body.progress[0].discoveries, ['more-examples']);
+
+    assert.equal((await call('marina', 'POST', `/guardian/children/${state.lia}/password`, { password: 'nova12345' })).status, 204);
+    assert.equal(cognito.permanent['lia.souza'], 'nova12345');
+    assert.equal((await call('marina', 'POST', `/guardian/children/${state.lia}/password`, { password: 'fraca' })).status, 400);
+  });
+
+  it("keeps each family's children private", async () => {
+    await call('admin', 'POST', '/admin/users', { name: 'Outra Mãe', email: 'outra@exemplo.com', role: 'guardian' });
+    signIn('outra', 'sub-outra.mae', 'outra.mae', ['guardian']);
+    assert.deepEqual((await call('outra', 'GET', '/guardian/children')).body, []);
+    assert.equal((await call('outra', 'GET', `/guardian/children/${state.lia}`)).status, 404);
+    assert.equal((await call('outra', 'POST', `/guardian/children/${state.lia}/password`, { password: 'hack12345' })).status, 404);
+    // a classroom student is not anyone's child either
+    assert.equal((await call('outra', 'GET', `/guardian/children/${state.ana}`)).status, 404);
+    // other roles stay out
+    assert.equal((await call('teacher', 'GET', '/guardian/children')).status, 403);
+    assert.equal((await call('lia', 'GET', '/guardian/children')).status, 403);
   });
 });

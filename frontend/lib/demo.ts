@@ -16,6 +16,7 @@ import type {
   Student,
   CreatedStudentLogin,
 } from '@curiosia/contracts';
+import { MAX_CHILDREN_PER_GUARDIAN } from '@curiosia/contracts';
 
 interface DemoUser {
   id: string;
@@ -139,6 +140,7 @@ export const demo = {
   child: (guardianId: string, childId: string) => (db.children[guardianId]?.includes(childId) ? byId(childId) ?? null : null),
 
   createChild(guardianId: string, input: NewChild): Student {
+    if ((db.children[guardianId]?.length ?? 0) >= MAX_CHILDREN_PER_GUARDIAN) throw new Error('children-limit');
     if (db.students.some((s) => s.username === input.username)) throw new Error('username-taken');
     const s = student(nextId('s'), input.name, input.username, input.birthYear, 'purple', []);
     db.students.push(s);

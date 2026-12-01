@@ -116,7 +116,7 @@ Variáveis do frontend: `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `AWS_REGION
 | `POST /api/teacher/classrooms/:id/students` (cria a conta no Cognito, devolve a senha provisória uma vez) | professor | pronta |
 | `POST /api/teacher/classrooms/:id/students/:studentId/password` (nova senha provisória) | professor | pronta (sem tela ainda) |
 | `GET /api/admin/overview`, `GET/POST /api/admin/schools`, `GET/POST /api/admin/users` (convite por e-mail) | admin | pronta |
-| `GET/POST /api/guardian/children`, `GET /api/guardian/children/:id` | responsável | a fazer |
+| `GET/POST /api/guardian/children` (cria a conta do filho com usuário e senha escolhidos e o consentimento), `GET /api/guardian/children/:id`, `POST /api/guardian/children/:id/password` | responsável | pronta |
 
 Erros da API trazem um `code` estável (ex.: `email-taken`, `unknown-lesson`), definido em `ApiErrorBody`.
 

@@ -18,6 +18,9 @@ export async function demoSignInAction() {}
 export async function createChildAction() {
   return { error: NOTHING_SAVED };
 }
+export async function setChildPasswordAction() {
+  return { error: NOTHING_SAVED };
+}
 export async function createClassroomAction() {
   return { error: NOTHING_SAVED };
 }

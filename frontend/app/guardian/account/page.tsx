@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MAX_CHILDREN_PER_GUARDIAN } from '@curiosia/contracts';
 import { PageHead } from '@/components/PortalShell';
 import { requireRole } from '@/lib/session';
 import { listChildren } from '@/lib/data';
@@ -32,7 +33,7 @@ export default async function AccountPage() {
         <section className="panel stack">
           <h2>Plano</h2>
           <p>
-            <strong>Família</strong> · {children.length} de 3 filhos
+            <strong>Família</strong> · {children.length} de {MAX_CHILDREN_PER_GUARDIAN} filhos
           </p>
           <p className="muted">Para mudar de plano ou ver as cobranças, fale com a CuriosIA.</p>
           <a className="btn btn-light btn-small" style={{ justifySelf: 'start' }} href={mail('Meu plano')}>

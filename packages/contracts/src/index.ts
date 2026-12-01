@@ -91,6 +91,14 @@ export interface NewChild {
   consent: true;
 }
 
+/** POST /api/guardian/children/:id/password: the guardian sets a new password for their child. */
+export interface ChildPasswordChange {
+  password: string;
+}
+
+/** How many children a family account can have. */
+export const MAX_CHILDREN_PER_GUARDIAN = 3;
+
 export interface Classroom {
   id: string;
   name: string;

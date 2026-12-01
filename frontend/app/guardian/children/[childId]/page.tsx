@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/PortalShell';
 import { Avatar, ProgressBar } from '@/components/Avatar';
 import { IconStar } from '@/components/Icons';
+import { ChildPasswordForm } from './ChildPasswordForm';
 import { requireRole } from '@/lib/session';
 import { getChild } from '@/lib/data';
 import { DISCOVERIES } from '@/lib/catalog';
@@ -106,9 +107,7 @@ export default async function ChildPage({ params, searchParams }: Props) {
             <dt>Senha</dt>
             <dd>a que você criou</dd>
           </dl>
-          <p className="muted" style={{ fontSize: '0.95rem' }}>
-            Esqueceu a senha? Escreva para a CuriosIA pela sua conta e a gente cria uma nova.
-          </p>
+          <ChildPasswordForm childId={child.id} firstName={first} />
         </section>
       </div>
     </>

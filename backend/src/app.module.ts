@@ -15,10 +15,12 @@ import { StudentController } from './student/student.controller';
 import { StudentService } from './student/student.service';
 import { AdminController } from './admin/admin.controller';
 import { AdminService } from './admin/admin.service';
+import { GuardianController } from './guardian/guardian.controller';
+import { GuardianService } from './guardian/guardian.service';
 
 @Module({
   imports: [DatabaseModule],
-  controllers: [HealthController, MeController, TeacherController, StudentController, AdminController],
+  controllers: [HealthController, MeController, TeacherController, StudentController, GuardianController, AdminController],
   providers: [
     CognitoVerifier,
     AuthGuard,
@@ -28,6 +30,7 @@ import { AdminService } from './admin/admin.service';
     AccountFactory,
     TeacherService,
     StudentService,
+    GuardianService,
     AdminService,
   ],
 })
