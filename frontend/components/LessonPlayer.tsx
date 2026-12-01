@@ -14,7 +14,6 @@ interface Props {
   src: string;
   found: string[];
   discoveryTitles: Record<string, string>;
-  completed: boolean;
   mapHref: string;
   nextHref: string | null;
 }
@@ -26,7 +25,6 @@ interface Props {
 export function LessonPlayer(props: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [found, setFound] = useState(props.found);
-  const [toast, setToast] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
   const report = useCallback(async (event: ProgressEvent) => {
@@ -44,8 +42,8 @@ export function LessonPlayer(props: Props) {
         frame.current?.contentWindow?.postMessage(start, origin);
       } else if (m.type === 'discovery' && m.lesson === props.lessonId) {
         if (!found.includes(m.discovery) && props.discoveryTitles[m.discovery]) {
+          // the lesson shows its own discovery card; the portal updates its counter
           setFound((f) => [...f, m.discovery]);
-          setToast(props.discoveryTitles[m.discovery]);
           report({ type: 'discovery', courseId: props.courseId, lessonId: props.lessonId, discovery: m.discovery });
         }
       } else if (m.type === 'save' && m.lesson === props.lessonId) {
@@ -59,16 +57,7 @@ export function LessonPlayer(props: Props) {
     return () => window.removeEventListener('message', onMessage);
   }, [props, found, report]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 3500);
-    return () => clearTimeout(t);
-  }, [toast]);
 
-  async function finish() {
-    await report({ type: 'completed', courseId: props.courseId, lessonId: props.lessonId });
-    setDone(true);
-  }
 
   const lessonDiscoveries = Object.keys(props.discoveryTitles);
   const foundHere = lessonDiscoveries.filter((d) => found.includes(d)).length;
@@ -81,13 +70,10 @@ export function LessonPlayer(props: Props) {
         </Link>
         <span className="title">{props.lessonTitle}</span>
         <span className="found" aria-label={`${foundHere} de ${lessonDiscoveries.length} descobertas desta aula`}>
-          <IconStar size={20} /> {foundHere}/{lessonDiscoveries.length}
+          <span key={foundHere} className="pop row" style={{ gap: 8 }}>
+            <IconStar size={20} /> {foundHere}/{lessonDiscoveries.length}
+          </span>
         </span>
-        {!props.completed && !done && (
-          <button type="button" className="btn btn-green btn-small" onClick={finish}>
-            Terminei a aula
-          </button>
-        )}
       </header>
       {done ? (
         <div className="lost" style={{ minHeight: 0, background: 'var(--lilac)' }}>
@@ -117,14 +103,6 @@ export function LessonPlayer(props: Props) {
           allow="fullscreen"
           referrerPolicy="no-referrer"
         />
-      )}
-      {toast && (
-        <div className="toast pop" role="status">
-          <span className="seal">
-            <IconStar size={20} />
-          </span>
-          Nova descoberta: {toast}
-        </div>
       )}
     </div>
   );

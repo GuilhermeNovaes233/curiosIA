@@ -98,6 +98,11 @@ export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   },
 };
 
+/** Address of a published course package: <COURSES_URL>/<id>/<version>/index.html (never overwritten). */
+export function lessonPackageUrl(coursesUrl: string, course: CatalogCourse): string | null {
+  return course.manifest ? `${coursesUrl}/${course.id}/${course.manifest.version}/index.html` : null;
+}
+
 export function discoveryCount(course: CatalogCourse): number {
   return course.manifest?.lessons.reduce((total, l) => total + l.discoveries.length, 0) ?? 0;
 }

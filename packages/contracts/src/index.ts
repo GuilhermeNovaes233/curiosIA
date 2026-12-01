@@ -43,7 +43,12 @@ const LESSON_MESSAGE_TYPES = new Set(['ready', 'discovery', 'save', 'completed']
 export function isLessonMessage(data: unknown): data is LessonMessage {
   if (typeof data !== 'object' || data === null) return false;
   const m = data as Record<string, unknown>;
-  return typeof m.type === 'string' && LESSON_MESSAGE_TYPES.has(m.type) && typeof m.course === 'string';
+  if (typeof m.type !== 'string' || !LESSON_MESSAGE_TYPES.has(m.type)) return false;
+  if (typeof m.course !== 'string' || typeof m.lesson !== 'string') return false;
+  if (m.type === 'ready') return typeof m.version === 'string';
+  if (m.type === 'discovery') return typeof m.discovery === 'string';
+  if (m.type === 'save') return 'state' in m;
+  return true;
 }
 
 /* ------------------------------------------------------------------ */

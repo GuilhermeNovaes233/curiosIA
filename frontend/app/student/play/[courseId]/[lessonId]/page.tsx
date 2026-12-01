@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { LessonPlayer } from '@/components/LessonPlayer';
 import { requireRole } from '@/lib/session';
 import { getStudentMe } from '@/lib/data';
-import { COURSES, DISCOVERIES, getCourse } from '@/lib/catalog';
+import { COURSES, DISCOVERIES, getCourse, lessonPackageUrl } from '@/lib/catalog';
 import { coursesUrl, isStaticDemo } from '@/lib/config';
 import { courseProgress, nextLesson } from '@/lib/progress';
 
@@ -37,10 +37,9 @@ export default async function PlayPage({ params }: { params: Promise<{ courseId:
       courseId={course.id}
       lessonId={lesson.id}
       lessonTitle={lesson.title}
-      src={`${coursesUrl}/${course.id}/index.html#lesson=${encodeURIComponent(lesson.id)}`}
+      src={`${lessonPackageUrl(coursesUrl, course)}#lesson=${encodeURIComponent(lesson.id)}`}
       found={progress.discoveries}
       discoveryTitles={Object.fromEntries(lesson.discoveries.map((d) => [d, DISCOVERIES[d]?.title ?? d]))}
-      completed={completed}
       mapHref={`/student/courses/${course.id}`}
       nextHref={following ? `/student/play/${course.id}/${following.id}` : null}
     />
