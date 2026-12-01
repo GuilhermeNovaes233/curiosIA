@@ -107,14 +107,22 @@ origem (contratos `LessonMessage`/`HostMessage`). Em dev, `/dev-courses` serve a
 Variáveis do frontend: `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `AWS_REGION`, `COURSES_URL`,
 `APP_URL` e, opcional, `API_URL` (padrão: `APP_URL`, onde o ALB manda `/api/*` para o backend).
 
-**API que as telas usam** (tipos em `packages/contracts`; o backend ainda precisa implementar):
+**API que as telas usam** (tipos em `packages/contracts`):
 
-| Rota | Tela |
-|---|---|
-| `GET /api/student/me`, `POST /api/student/progress` | portal do aluno e player |
-| `GET/POST /api/guardian/children`, `GET /api/guardian/children/:id` | portal do responsável |
-| `GET/POST /api/teacher/classrooms`, `GET /api/teacher/classrooms/:id`, `POST /api/teacher/classrooms/:id/students` | portal do professor |
-| `GET /api/admin/overview`, `GET/POST /api/admin/schools`, `GET/POST /api/admin/users` | admin |
+| Rota | Quem | Situação |
+|---|---|---|
+| `GET /api/student/me`, `POST /api/student/progress` | aluno | pronta |
+| `GET/POST /api/teacher/classrooms`, `GET /api/teacher/classrooms/:id` | professor | pronta |
+| `POST /api/teacher/classrooms/:id/students` (cria a conta no Cognito, devolve a senha provisória uma vez) | professor | pronta |
+| `POST /api/teacher/classrooms/:id/students/:studentId/password` (nova senha provisória) | professor | pronta (sem tela ainda) |
+| `GET /api/admin/overview`, `GET/POST /api/admin/schools`, `GET/POST /api/admin/users` (convite por e-mail) | admin | pronta |
+| `GET/POST /api/guardian/children`, `GET /api/guardian/children/:id` | responsável | a fazer |
+
+Erros da API trazem um `code` estável (ex.: `email-taken`, `unknown-lesson`), definido em `ApiErrorBody`.
+
+**Primeiro acesso de admin.** Ninguém se cadastra sozinho, então o primeiro admin nasce no console do
+Cognito: crie o usuário (com e-mail verificado) e coloque-o no grupo `admin`. No primeiro login, a API
+cria o registro dele no banco. A partir daí, escolas e professores são cadastrados pelo portal admin.
 
 ## Demonstração no GitHub Pages
 

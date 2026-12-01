@@ -19,6 +19,19 @@ resource "aws_cognito_user_pool" "this" {
 
   admin_create_user_config {
     allow_admin_create_user_only = true
+
+    # Invitation for adults (teachers, guardians, admins). Students get no email:
+    # their temporary password is handed out by the teacher or guardian.
+    invite_message_template {
+      email_subject = "Seu acesso à CuriosIA"
+      email_message = <<-EOT
+        Olá! Você foi convidado para a CuriosIA.<br><br>
+        Para entrar, use o seu e-mail e esta senha provisória: <b>{####}</b><br>
+        (seu nome de usuário é {username})<br><br>
+        No primeiro acesso, você vai criar a sua senha definitiva. A senha provisória vale por 7 dias.
+      EOT
+      sms_message   = "CuriosIA: usuário {username}, senha provisória {####}"
+    }
   }
 
   password_policy {

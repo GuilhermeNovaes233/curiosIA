@@ -2,15 +2,14 @@ import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { configureApp } from './app.setup';
 import { Database } from './database/database';
 import { runMigrations } from './database/migrate';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { logger: ['log', 'warn', 'error'] });
-  app.setGlobalPrefix('api');
+  configureApp(app);
   app.enableShutdownHooks();
-  // The ALB sits in front of the app: trust X-Forwarded-For to get the real client IP
-  app.getHttpAdapter().getInstance().set('trust proxy', 1);
 
   // Bring the schema up to date before accepting requests. If it fails, the task
   // stops and ECS keeps the previous version running.

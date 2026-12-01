@@ -6,9 +6,11 @@ import type { PoolConfig } from 'pg';
  * In AWS the task definition sets DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_SSL, the
  * password comes from Secrets Manager (DB_PASSWORD) and the image ships the RDS
  * certificate bundle (DB_SSL_CA), so the server certificate is verified.
- * Returns null when no database is configured (DB_HOST missing).
+ * Returns null when no database is configured (neither DATABASE_URL nor DB_HOST).
  */
 export function poolConfigFromEnv(env: NodeJS.ProcessEnv = process.env): PoolConfig | null {
+  // A single URL (tests, local tools) takes precedence over the DB_* variables.
+  if (env.DATABASE_URL) return { connectionString: env.DATABASE_URL, max: Number(env.DB_POOL_MAX || 10) };
   if (!env.DB_HOST) return null;
   return {
     host: env.DB_HOST,

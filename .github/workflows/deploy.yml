@@ -50,6 +50,7 @@ jobs:
             backend:
               - backend/**
               - packages/**
+              - courses/*/course.json
               - pnpm-lock.yaml
             frontend:
               - frontend/**
