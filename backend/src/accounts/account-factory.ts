@@ -5,7 +5,13 @@ import { Database, type Db } from '../database/database';
 import { users } from '../database/schema';
 import { apiError, pgCode } from '../common/errors';
 import { usernameCandidates } from '../identity/credentials';
-import { EmailTakenError, IDENTITY_PROVIDER, UsernameTakenError, type IdentityProvider } from '../identity/identity-provider';
+import {
+  EmailTakenError,
+  IDENTITY_PROVIDER,
+  InvalidPasswordError,
+  UsernameTakenError,
+  type IdentityProvider,
+} from '../identity/identity-provider';
 
 export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 
@@ -14,6 +20,9 @@ export interface NewAccount {
   group: Role;
   email?: string;
   temporaryPassword?: string;
+  permanentPassword?: string;
+  /** Use exactly this username (chosen by a guardian) instead of deriving one from the name. */
+  username?: string;
 }
 
 const MAX_ATTEMPTS = 50;
@@ -37,20 +46,31 @@ export class AccountFactory {
   async create<T>(input: NewAccount, persist: (tx: Tx, created: { sub: string; username: string }) => Promise<T>) {
     const db = this.database.db;
     let attempts = 0;
-    for (const username of usernameCandidates(input.name)) {
+    const exact = input.username?.toLowerCase();
+    const usernameTaken = () => apiError(HttpStatus.CONFLICT, 'username-taken', 'This username is already in use');
+    const candidates = exact ? [exact] : usernameCandidates(input.name);
+    for (const username of candidates) {
       if (++attempts > MAX_ATTEMPTS) break;
       const [taken] = await db
         .select({ id: users.id })
         .from(users)
         .where(sql`lower(${users.username}) = ${username}`);
-      if (taken) continue;
+      if (taken) {
+        if (exact) throw usernameTaken();
+        continue;
+      }
 
       let sub: string;
       try {
-        ({ sub } = await this.identity.createUser({ ...input, username }));
+        const { username: _chosen, ...identity } = input;
+        ({ sub } = await this.identity.createUser({ ...identity, username }));
       } catch (error) {
-        if (error instanceof UsernameTakenError) continue;
+        if (error instanceof UsernameTakenError) {
+          if (exact) throw usernameTaken();
+          continue;
+        }
         if (error instanceof EmailTakenError) throw apiError(HttpStatus.CONFLICT, 'email-taken', 'This email already has an account');
+        if (error instanceof InvalidPasswordError) throw apiError(HttpStatus.BAD_REQUEST, 'invalid-password', 'The password does not meet the policy');
         if (error instanceof HttpException) throw error;
         this.logger.error(`Identity provider failed for ${username}: ${(error as Error).message}`);
         throw apiError(HttpStatus.BAD_GATEWAY, 'identity-provider-error', 'Could not create the account');
@@ -65,6 +85,7 @@ export class AccountFactory {
           .catch((e: Error) => this.logger.error(`Could not undo account ${username}: ${e.message}`));
         // someone took the same username between the check and the insert: try the next one
         if (pgCode(error) === '23505' && String((error as { cause?: { constraint?: string } }).cause?.constraint ?? '').includes('username')) {
+          if (exact) throw usernameTaken();
           continue;
         }
         throw error;

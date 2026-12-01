@@ -82,11 +82,20 @@ export async function createChild(session: Session, input: NewChild): Promise<St
   if (session.demo) {
     try {
       return demo.createChild(session.id, input);
-    } catch {
-      throw new ApiError(409, 'username-taken');
+    } catch (error) {
+      throw new ApiError(409, (error as Error).message);
     }
   }
   return api<Student>(session, '/guardian/children', { method: 'POST', body: input });
+}
+
+/** The guardian sets a new password for their child (the child keeps it). */
+export async function setChildPassword(session: Session, childId: string, password: string): Promise<void> {
+  if (session.demo) {
+    if (!demo.child(session.id, childId)) throw new ApiError(404, 'child-not-found');
+    return;
+  }
+  await api(session, `/guardian/children/${encodeURIComponent(childId)}/password`, { method: 'POST', body: { password } });
 }
 
 /* Teacher */
