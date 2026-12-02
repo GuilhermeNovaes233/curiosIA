@@ -51,13 +51,21 @@ assinatura do alerta de orçamento que a AWS envia.
 
 ```bash
 cd infra/environments/dev
-cp terraform.tfvars.example terraform.tfvars   # confira github_repository
+cp terraform.tfvars.example terraform.tfvars   # confira github_repository e coloque o seu e-mail em admin_users
 terraform init -backend-config="bucket=curiosia-terraform-state-<ID_DA_CONTA>"
 terraform plan
 terraform apply
 ```
 
 Commite o arquivo `.terraform.lock.hcl` gerado em cada pasta: ele fixa a versão do provedor.
+
+O `apply` cria o Cognito inteiro: user pool, app client, grupos (`guardian`, `teacher`, `student`,
+`admin`), o e-mail de convite em português e os administradores de `admin_users`. Cada admin recebe
+um e-mail com a senha provisória; no primeiro login no portal, cria a senha definitiva e a API
+registra a conta no banco. Professores, escolas e famílias são cadastrados depois, pelo portal admin.
+
+O Cognito envia e-mails pelo serviço próprio, com limite baixo por dia: suficiente para o piloto.
+Para volume maior, configure o Amazon SES.
 
 ### 3. GitHub
 

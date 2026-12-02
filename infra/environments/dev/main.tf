@@ -37,6 +37,7 @@ module "platform" {
   github_repository = var.github_repository
   domain            = var.domain
   route53_zone_id   = var.route53_zone_id
+  admin_users       = var.admin_users
 
   db_multi_az                = false
   db_backup_retention_days   = 3

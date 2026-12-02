@@ -25,6 +25,7 @@ module "auth" {
   source              = "../auth"
   name                = var.name
   deletion_protection = var.deletion_protection
+  admin_users         = var.admin_users
 }
 
 # ---------- domain and HTTPS (optional) ----------
