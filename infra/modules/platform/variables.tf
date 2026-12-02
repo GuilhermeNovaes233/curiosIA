@@ -74,3 +74,12 @@ variable "deletion_protection" {
   type    = bool
   default = true
 }
+
+variable "admin_users" {
+  description = "Platform administrators created in Cognito (username => email and name); see modules/auth"
+  type = map(object({
+    email = string
+    name  = string
+  }))
+  default = {}
+}

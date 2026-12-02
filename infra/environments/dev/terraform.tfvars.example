@@ -3,3 +3,9 @@ github_repository = "GuilhermeNovaes233/curiosIA"
 # Optional: with a domain and a Route 53 zone, the environment gets HTTPS
 # domain          = "dev.curiosia.com.br"
 # route53_zone_id = "Z0123456789ABCDEFGHIJ"
+
+# Platform administrators (at least you). Cognito emails each one a temporary password.
+# The key is the username (not an email); people sign in with the email.
+admin_users = {
+  guilherme = { email = "voce@exemplo.com", name = "Guilherme" }
+}

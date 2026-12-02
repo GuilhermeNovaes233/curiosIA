@@ -120,9 +120,10 @@ Variáveis do frontend: `COGNITO_USER_POOL_ID`, `COGNITO_CLIENT_ID`, `AWS_REGION
 
 Erros da API trazem um `code` estável (ex.: `email-taken`, `unknown-lesson`), definido em `ApiErrorBody`.
 
-**Primeiro acesso de admin.** Ninguém se cadastra sozinho, então o primeiro admin nasce no console do
-Cognito: crie o usuário (com e-mail verificado) e coloque-o no grupo `admin`. No primeiro login, a API
-cria o registro dele no banco. A partir daí, escolas e professores são cadastrados pelo portal admin.
+**Primeiro acesso de admin.** Ninguém se cadastra sozinho, então os admins são criados pelo
+Terraform (`admin_users` no `terraform.tfvars`). O Cognito envia o convite por e-mail; no primeiro
+login, a API cria o registro no banco. A partir daí, escolas e professores são cadastrados pelo
+portal admin.
 
 ## Demonstração no GitHub Pages
 

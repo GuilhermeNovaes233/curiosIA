@@ -81,3 +81,30 @@ resource "aws_cognito_user_pool_client" "web" {
     refresh_token = "days"
   }
 }
+
+# ---------- administrators ----------
+# Everyone else is created by the API (invites, students); the admins come from
+# here. Cognito sends the invitation (message above) with a temporary password.
+
+resource "aws_cognito_user" "admin" {
+  for_each = var.admin_users
+
+  user_pool_id             = aws_cognito_user_pool.this.id
+  username                 = each.key
+  desired_delivery_mediums = ["EMAIL"]
+
+  attributes = {
+    email          = each.value.email
+    email_verified = true
+    name           = each.value.name
+  }
+  # No temporary_password: Cognito generates it and emails it, so it never sits in the Terraform state.
+}
+
+resource "aws_cognito_user_in_group" "admin" {
+  for_each = var.admin_users
+
+  user_pool_id = aws_cognito_user_pool.this.id
+  group_name   = aws_cognito_user_group.role["admin"].name
+  username     = aws_cognito_user.admin[each.key].username
+}

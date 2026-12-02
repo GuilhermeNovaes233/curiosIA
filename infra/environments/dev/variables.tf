@@ -14,3 +14,12 @@ variable "route53_zone_id" {
   type        = string
   default     = null
 }
+
+variable "admin_users" {
+  description = "Platform administrators: Cognito username => email and name. Each gets an invitation email."
+  type = map(object({
+    email = string
+    name  = string
+  }))
+  default = {}
+}
