@@ -6,7 +6,7 @@ import './globals.css';
 // User-facing text is in Portuguese: the audience is Brazilian families and schools.
 export const metadata: Metadata = {
   title: { default: 'CuriosIA: inteligência artificial para crianças e adolescentes', template: '%s · CuriosIA' },
-  description: 'Seu filho não vai só usar IA. Vai entender como ela pensa. Aulas interativas para quem tem de 6 a 17 anos.',
+  description: 'Seu filho não vai só usar IA. Vai entender como ela pensa. Aulas interativas para quem tem de 8 a 17 anos.',
 };
 
 export const viewport: Viewport = { themeColor: '#5b3fd6' };

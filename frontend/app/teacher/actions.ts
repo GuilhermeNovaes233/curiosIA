@@ -41,8 +41,8 @@ export async function addStudentAction(_prev: StudentFormState, form: FormData):
   const birthYear = Number(form.get('birthYear'));
   const thisYear = new Date().getFullYear();
   if (name.length < 2 || name.length > 80) return { error: 'Digite o nome do aluno.' };
-  if (!Number.isInteger(birthYear) || birthYear < thisYear - 17 || birthYear > thisYear - 6)
-    return { error: 'Confira o ano de nascimento: a CuriosIA é para alunos de 6 a 17 anos.' };
+  if (!Number.isInteger(birthYear) || birthYear < thisYear - 17 || birthYear > thisYear - 8)
+    return { error: 'Confira o ano de nascimento: a CuriosIA é para alunos de 8 a 17 anos.' };
   try {
     return { created: await addClassroomStudent(session, classroomId, { name, birthYear }) };
   } catch {

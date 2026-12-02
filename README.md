@@ -86,7 +86,7 @@ Telas (rotas em inglês, textos em português):
 |---|---|---|
 | Site | `/`, `/courses`, `/courses/[courseId]`, `/schools`, `/pricing`, `/privacy` | todos |
 | Login | `/login` (adultos), `/login/student` (alunos), `/forgot-password` | todos |
-| Aluno | `/student`, `/student/courses/[courseId]`, `/student/discoveries`, `/student/play/[courseId]/[lessonId]` | `student` |
+| Aluno | `/student`, `/student/warmup` (treino do mouse), `/student/courses/[courseId]`, `/student/discoveries`, `/student/play/[courseId]/[lessonId]` | `student` |
 | Responsável | `/guardian`, `/guardian/children/new`, `/guardian/children/[childId]`, `/guardian/account` | `guardian` |
 | Professor | `/teacher`, `/teacher/classrooms/new`, `/teacher/classrooms/[classroomId]` | `teacher` |
 | Admin | `/admin`, `/admin/schools`, `/admin/users`, `/admin/courses` | `admin` |

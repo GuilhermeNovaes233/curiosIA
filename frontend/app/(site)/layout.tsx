@@ -51,7 +51,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <div className="wrap">
           <div className="stack" style={{ '--gap': '12px' } as React.CSSProperties}>
             <Logo mascot={false} />
-            <p>Inteligência artificial para crianças e adolescentes de 6 a 17 anos. Feito em São Paulo.</p>
+            <p>Inteligência artificial para crianças e adolescentes de 8 a 17 anos. Feito em São Paulo.</p>
           </div>
           <nav aria-label="Site">
             <Link href="/courses">Cursos</Link>

@@ -21,8 +21,8 @@ export async function createChildAction(_prev: ChildFormState, form: FormData): 
   const thisYear = new Date().getFullYear();
 
   if (name.length < 2 || name.length > 80) return { error: 'Digite o nome do seu filho.' };
-  if (!Number.isInteger(birthYear) || birthYear < thisYear - 17 || birthYear > thisYear - 6)
-    return { error: 'A CuriosIA é para quem tem de 6 a 17 anos. Confira o ano de nascimento.' };
+  if (!Number.isInteger(birthYear) || birthYear < thisYear - 17 || birthYear > thisYear - 8)
+    return { error: 'A CuriosIA é para quem tem de 8 a 17 anos. Confira o ano de nascimento.' };
   if (!USERNAME.test(username))
     return { error: 'O nome de usuário precisa ter de 3 a 20 letras minúsculas, números ou pontos, sem espaços.' };
   if (!validPassword(password)) return { error: PASSWORD_RULE };

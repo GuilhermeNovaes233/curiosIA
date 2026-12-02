@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { isLessonMessage, type HostMessage, type ProgressEvent } from '@curiosia/contracts';
 import { recordProgressAction } from '@/app/student/actions';
-import { IconStar } from './Icons';
+import { IconExit, IconStar } from './Icons';
 import { Bipo } from './Bipo';
 
 interface Props {
@@ -65,8 +65,8 @@ export function LessonPlayer(props: Props) {
   return (
     <div className="player">
       <header className="player-bar">
-        <Link href={props.mapHref} className="btn btn-light btn-small">
-          Voltar ao mapa
+        <Link href={props.mapHref} className="btn btn-light player-exit">
+          <IconExit size={22} /> Sair
         </Link>
         <span className="title">{props.lessonTitle}</span>
         <span className="found" aria-label={`${foundHere} de ${lessonDiscoveries.length} descobertas desta aula`}>
@@ -78,7 +78,7 @@ export function LessonPlayer(props: Props) {
       {done ? (
         <div className="lost" style={{ minHeight: 0, background: 'var(--lilac)' }}>
           <div>
-            <Bipo size={150} mood="wow" bob />
+            <Bipo size={170} mood="celebrating" bob />
             <h1>Aula concluída!</h1>
             <p className="muted">Suas descobertas foram para o caderno.</p>
             <div className="row" style={{ justifyContent: 'center' }}>
