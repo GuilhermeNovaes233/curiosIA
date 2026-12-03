@@ -157,6 +157,64 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
 .confete{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:cai linear forwards;z-index:40}
 @keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
 @media (max-width:640px){.proxima button{min-width:0;width:100%}.rodape .proxima{flex:1 1 100%}.diz{align-items:flex-start}.balao .pedido{font-size:19px}.trilha li{min-height:40px;padding:0 12px 0 4px;font-size:14px}.trilha li span{width:28px;height:28px}header{padding:10px 12px;gap:8px}.logo span{display:none}.mapa{gap:4px}.mapa button{width:34px;height:34px;font-size:14px;border-width:2px}.titulo{font-size:25px}.pedido{font-size:17px}.palco{padding:14px}.bipo{width:84px}.bicho.grande{width:160px}.grade .bicho{width:70px}.barra{width:150px}.caderno-btn{padding:6px 10px}}
+
+/* ===== Formato missão (v2) =====
+   O curso é uma missão; cada aula é uma fase. Toda fase abre com uma história curta do Bipo
+   (o "vídeo"), e a tela fica dividida em: painel do Bipo à esquerda (onde estou e o que ele diz),
+   palco no centro e barra de baixo com o andamento e o botão principal. */
+header{max-width:none;background:var(--roxo);color:#fff;padding:12px 32px}
+.logo{color:#fff}.logo b{color:var(--amarelo)}
+.mapa button{background:#4630B0;color:#CFC6FF;border:0;width:36px;height:36px;font-size:15px}
+.mapa button.atual{background:var(--laranja);color:var(--ink);box-shadow:0 0 0 4px var(--amarelo);width:44px;height:44px}
+.mapa button.feita{background:var(--verde);color:var(--ink)}
+.mapa button.trancada{color:#7B63F0}
+.caderno-btn{background:transparent;color:#fff;border:2px solid #7B63F0}
+body.no-portal header{display:none}
+main{max-width:1240px;padding:20px 32px 40px}
+.fase.ativa{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"topo palco" "diz palco" "rodape rodape";grid-template-rows:auto 1fr auto;column-gap:22px;align-items:start}
+.fase > .topo{grid-area:topo;flex-direction:column;align-items:flex-start;margin:0 0 12px}
+.fase > .diz{grid-area:diz;flex-direction:column;align-items:stretch;position:sticky;top:12px;margin:0}
+.fase > .diz .bipo{width:170px;align-self:center}
+.fase > .diz .balao{border-radius:22px 22px 22px 6px}
+.fase > .palco,.fase > .intro{grid-area:palco}
+.fase > .rodape{grid-area:rodape}
+.fase > .topo .titulo{font-size:28px}
+.trilha li{min-height:38px;font-size:14px;padding:0 12px 0 4px}.trilha li span{width:28px;height:28px}
+.intro{position:relative;z-index:3;align-self:stretch;min-height:520px;background:#FFF4D6;border-radius:26px;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.intro-cena{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:30px;padding:24px 24px 24px 16%}
+.intro-cena .bipo{width:240px}
+.intro-legenda{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:88%;text-align:center}
+.intro-legenda span{background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-size:24px;font-weight:900;line-height:1.6;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.intro-play{position:absolute;left:70%;top:42%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;padding:0;background:var(--roxo);box-shadow:0 0 0 12px rgba(91,63,214,.25);display:grid;place-items:center}
+.intro-play svg{width:44px;height:44px}
+.intro-barra{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ink);color:#fff}
+.intro-barra .tag{font-weight:900;font-size:14px;color:var(--amarelo);letter-spacing:.5px}
+.intro-barra .prog{flex:1;height:10px;border-radius:5px;background:#3A3566;overflow:hidden}
+.intro-barra .prog i{display:block;height:100%;background:var(--amarelo);transition:width .4s}
+.intro-barra button{min-height:52px}
+.intro-barra .pular{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #7B63F0}
+.intro-barra .comecar.pulsa{animation:pulsa 1.2s infinite}
+.intro-barra .comecar{background:var(--amarelo);color:var(--ink);box-shadow:0 5px 0 #D9A21C}
+.vitoria{position:fixed;inset:0;z-index:60;background:var(--roxo);color:#fff;display:none;align-items:center;justify-content:center;gap:40px;padding:32px;overflow:auto}
+.vitoria.mostra{display:flex;animation:surge .4s}
+.vitoria h2{margin:10px 0 18px;font-size:clamp(48px,8vw,88px);line-height:.95;letter-spacing:-2px}
+.vitoria h2 span{color:var(--amarelo)}
+.vitoria .tag{display:inline-block;background:var(--amarelo);color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:900;font-size:14px}
+.vitoria ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px;max-width:540px}
+.vitoria li{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;font-weight:900;font-size:19px;box-shadow:0 6px 0 #3D2A9E;transform:rotate(-1deg)}
+.vitoria li .ic{width:46px;flex:none}
+.vitoria .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.vitoria .acoes .seguir{background:var(--amarelo);color:var(--ink);font-size:22px;min-height:68px;padding:0 30px;border-radius:99px;box-shadow:0 6px 0 #D9A21C}
+.vitoria .acoes .ficar{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #7B63F0;min-height:68px;border-radius:99px}
+.vitoria .bipo-v{width:300px;height:300px;padding:28px;border-radius:50%;background:#F4F1FF;flex:none}
+@media (max-width:860px){
+  .fase.ativa{grid-template-columns:1fr;grid-template-areas:"topo" "diz" "palco" "rodape"}
+  .fase > .diz{position:static;flex-direction:row;align-items:center}
+  .fase > .diz .bipo{width:96px}
+  header{padding:10px 14px}
+  .intro{min-height:440px}.intro-cena{padding-left:8%}.intro-play{left:74%;width:84px;height:84px}.intro-cena .bipo{width:170px}.intro-legenda span{font-size:19px}
+  .vitoria{flex-direction:column}.vitoria .bipo-v{width:170px;height:170px;padding:16px}
+}
 </style>
 </head>
 <body>
@@ -169,8 +227,9 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
 
 <!-- AULA 1 -->
 <section class="fase" id="f1">
-  <div class="topo"><div><span class="aula-n">Aula 1 de 5</span><h1 class="titulo">O Bipo não sabe nada</h1></div><ol class="trilha" id="tr1" aria-label="Etapas da aula"></ol></div>
+  <div class="topo"><div><span class="aula-n">Fase 1 de 5</span><h1 class="titulo">O Bipo não sabe nada</h1></div><ol class="trilha" id="tr1" aria-label="Etapas da fase"></ol></div>
   <div class="diz"><div class="bipo" id="bipo1"></div><div class="balao"><div class="fala" id="fala1">Eu não sei nada! Me ensina?</div><p class="pedido" id="p1">Diga ao Bipo o que é cada bicho.</p></div></div>
+  <div class="intro" id="in1" aria-label="História de abertura da fase"><div class="intro-cena"><div class="bipo" id="inB1"></div><button class="intro-play" id="inPlay1" aria-label="Assistir à história"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L21 12 L8 20 Z" fill="#fff"/></svg></button><div class="intro-legenda"><span id="inL1"></span></div></div><div class="intro-barra"><span class="tag">HISTÓRIA · FASE 1</span><span class="prog"><i id="inP1" style="width:0"></i></span><button class="pular" id="inSk1">Pular</button><button class="comecar" id="inGo1">Começar a fase ➜</button></div></div>
   <div class="palco">
     <button class="presente" data-fato="Para aprender a reconhecer gatos, algumas IAs viram milhões de fotos. Você vai ensinar o Bipo com bem menos!">🎁</button>
     <div class="duas">
@@ -187,13 +246,14 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
       </div>
     </div>
   </div>
-  <div class="rodape"><p class="status" id="st1"></p><div class="proxima" id="nx1"><button data-ir="2" aria-disabled="true">Próxima aula ➜</button></div></div>
+  <div class="rodape"><p class="status" id="st1"></p><div class="proxima" id="nx1"><button data-ir="2" aria-disabled="true">Próxima fase ➜</button></div></div>
 </section>
 
 <!-- AULA 2 -->
 <section class="fase" id="f2">
-  <div class="topo"><div><span class="aula-n">Aula 2 de 5</span><h1 class="titulo">Exemplos ruins</h1></div><ol class="trilha" id="tr2" aria-label="Etapas da aula"></ol></div>
+  <div class="topo"><div><span class="aula-n">Fase 2 de 5</span><h1 class="titulo">Exemplos ruins</h1></div><ol class="trilha" id="tr2" aria-label="Etapas da fase"></ol></div>
   <div class="diz"><div class="bipo" id="bipo2"></div><div class="balao"><div class="fala" id="fala2">Eu estudei direitinho... por que estou errando?</div><p class="pedido" id="p2">Alguém ensinou o Bipo errado! Ache os erros e clique para corrigir.</p></div></div>
+  <div class="intro" id="in2" aria-label="História de abertura da fase"><div class="intro-cena"><div class="bipo" id="inB2"></div><button class="intro-play" id="inPlay2" aria-label="Assistir à história"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L21 12 L8 20 Z" fill="#fff"/></svg></button><div class="intro-legenda"><span id="inL2"></span></div></div><div class="intro-barra"><span class="tag">HISTÓRIA · FASE 2</span><span class="prog"><i id="inP2" style="width:0"></i></span><button class="pular" id="inSk2">Pular</button><button class="comecar" id="inGo2">Começar a fase ➜</button></div></div>
   <div class="palco">
     <button class="presente" data-fato="Em IA existe um ditado: lixo entra, lixo sai. Se os dados de treino estão errados, a IA aprende errado.">🎁</button>
     <div class="coluna">
@@ -205,13 +265,14 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
       </div>
     </div>
   </div>
-  <div class="rodape"><p class="status" id="st2"></p><div class="proxima" id="nx2"><button data-ir="3" aria-disabled="true">Próxima aula ➜</button></div></div>
+  <div class="rodape"><p class="status" id="st2"></p><div class="proxima" id="nx2"><button data-ir="3" aria-disabled="true">Próxima fase ➜</button></div></div>
 </section>
 
 <!-- AULA 3 -->
 <section class="fase" id="f3">
-  <div class="topo"><div><span class="aula-n">Aula 3 de 5</span><h1 class="titulo">O Bipo injusto</h1></div><ol class="trilha" id="tr3" aria-label="Etapas da aula"></ol></div>
+  <div class="topo"><div><span class="aula-n">Fase 3 de 5</span><h1 class="titulo">O Bipo injusto</h1></div><ol class="trilha" id="tr3" aria-label="Etapas da fase"></ol></div>
   <div class="diz" id="zona3"><div class="bipo" id="bipo3"></div><div class="balao"><div class="fala" id="fala3">Estudei bastante! Pode me testar.</div><p class="pedido" id="p3">O Bipo estudou com estes bichos. Agora vem bicho novo!</p></div></div>
+  <div class="intro" id="in3" aria-label="História de abertura da fase"><div class="intro-cena"><div class="bipo" id="inB3"></div><button class="intro-play" id="inPlay3" aria-label="Assistir à história"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L21 12 L8 20 Z" fill="#fff"/></svg></button><div class="intro-legenda"><span id="inL3"></span></div></div><div class="intro-barra"><span class="tag">HISTÓRIA · FASE 3</span><span class="prog"><i id="inP3" style="width:0"></i></span><button class="pular" id="inSk3">Pular</button><button class="comecar" id="inGo3">Começar a fase ➜</button></div></div>
   <div class="palco">
     <button class="presente" data-fato="Já aconteceu de verdade: sistemas de reconhecimento de rosto errarem mais com pessoas que apareciam pouco nos dados de treino.">🎁</button>
     <div class="coluna">
@@ -222,13 +283,14 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
       <div class="prova esconde" id="varBox3"><h3>🧺 Caixa de variedade: clique para ensinar</h3><div class="grade" id="var3"></div></div>
     </div>
   </div>
-  <div class="rodape"><p class="status" id="st3"></p><div class="proxima" id="nx3"><button data-ir="4" aria-disabled="true">Próxima aula ➜</button></div></div>
+  <div class="rodape"><p class="status" id="st3"></p><div class="proxima" id="nx3"><button data-ir="4" aria-disabled="true">Próxima fase ➜</button></div></div>
 </section>
 
 <!-- AULA 4 -->
 <section class="fase" id="f4">
-  <div class="topo"><div><span class="aula-n">Aula 4 de 5</span><h1 class="titulo">Será que ele entende?</h1></div><ol class="trilha" id="tr4" aria-label="Etapas da aula"></ol></div>
+  <div class="topo"><div><span class="aula-n">Fase 4 de 5</span><h1 class="titulo">Será que ele entende?</h1></div><ol class="trilha" id="tr4" aria-label="Etapas da fase"></ol></div>
   <div class="diz"><div class="bipo grande" id="bipo4"></div><div class="balao"><div class="fala" id="fala4">Pode me mostrar qualquer coisa!</div><p class="pedido" id="p4">Mostre ao Bipo coisas que ele nunca viu.</p></div></div>
+  <div class="intro" id="in4" aria-label="História de abertura da fase"><div class="intro-cena"><div class="bipo" id="inB4"></div><button class="intro-play" id="inPlay4" aria-label="Assistir à história"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L21 12 L8 20 Z" fill="#fff"/></svg></button><div class="intro-legenda"><span id="inL4"></span></div></div><div class="intro-barra"><span class="tag">HISTÓRIA · FASE 4</span><span class="prog"><i id="inP4" style="width:0"></i></span><button class="pular" id="inSk4">Pular</button><button class="comecar" id="inGo4">Começar a fase ➜</button></div></div>
   <div class="palco">
     <button class="presente" data-fato="Uma IA de imagens já confundiu um muffin de mirtilo com a cara de um cachorro chihuahua. Pesquise as fotos: parecem mesmo!">🎁</button>
     <div class="coluna">
@@ -238,13 +300,14 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
         <div class="linha"><button class="sec" data-p="sim">Sabe, ele é esperto</button><button class="sec" data-p="nao">Não, só achou parecido</button></div></div>
     </div>
   </div>
-  <div class="rodape"><p class="status" id="st4"></p><div class="proxima" id="nx4"><button data-ir="5" aria-disabled="true">Próxima aula ➜</button></div></div>
+  <div class="rodape"><p class="status" id="st4"></p><div class="proxima" id="nx4"><button data-ir="5" aria-disabled="true">Próxima fase ➜</button></div></div>
 </section>
 
 <!-- AULA 5 -->
 <section class="fase" id="f5">
-  <div class="topo"><div><span class="aula-n">Aula 5 de 5</span><h1 class="titulo">Meu classificador</h1></div><ol class="trilha" id="tr5" aria-label="Etapas da aula"></ol></div>
+  <div class="topo"><div><span class="aula-n">Fase 5 de 5</span><h1 class="titulo">Meu classificador</h1></div><ol class="trilha" id="tr5" aria-label="Etapas da fase"></ol></div>
   <div class="diz"><div class="bipo" id="bipo5"></div><div class="balao"><div class="fala" id="fala5">Desenhe e me diga o que é!</div><p class="pedido" id="p5">Escolha 3 coisas e desenhe exemplos de cada uma.</p></div></div>
+  <div class="intro" id="in5" aria-label="História de abertura da fase"><div class="intro-cena"><div class="bipo" id="inB5"></div><button class="intro-play" id="inPlay5" aria-label="Assistir à história"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L21 12 L8 20 Z" fill="#fff"/></svg></button><div class="intro-legenda"><span id="inL5"></span></div></div><div class="intro-barra"><span class="tag">HISTÓRIA · FASE 5</span><span class="prog"><i id="inP5" style="width:0"></i></span><button class="pular" id="inSk5">Pular</button><button class="comecar" id="inGo5">Começar a fase ➜</button></div></div>
   <div class="palco">
     <button class="presente" data-fato="É assim que o seu celular aprende a reconhecer a sua letra ou o seu rosto: exemplos, treino e teste.">🎁</button>
     <div class="duas">
@@ -277,6 +340,11 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
   </div>
 </section>
 </main>
+<div class="vitoria" id="vitoria" role="dialog" aria-modal="true" aria-labelledby="vTit">
+  <div><span class="tag" id="vTag">FASE 1 DE 5</span><h2 id="vTit">Fase<br><span>vencida!</span></h2><ul id="vDesc"></ul>
+    <div class="acoes"><button class="seguir" id="vSeguir">Próxima fase ➜</button><button class="ficar" id="vFicar">Ficar nesta fase</button></div></div>
+  <div class="bipo-v" id="vBipo"></div>
+</div>
 
 <div class="descoberta" id="desc"><div class="ic" id="dIc"></div><div><div class="tag">✨ Nova descoberta</div><h3 id="dTit"></h3><p id="dTxt"></p><button id="dOk">Guardar no caderno 📓</button></div></div>
 <div class="cortina" id="cortina"></div>
@@ -480,7 +548,7 @@ function cartao(a, o = {}) {
    com a plataforma por postMessage (contratos LessonMessage/HostMessage em packages/contracts).
    O progresso fica na plataforma, não no localStorage: computadores de escola são compartilhados.
    Aberta sozinha (sem portal), continua como antes, com o mapa e o localStorage. */
-const CURSO = 'teach-the-robot', VERSAO = '1.2.0';
+const CURSO = 'teach-the-robot', VERSAO = '2.0.0';
 const AULAS = ['bipo-knows-nothing', 'bad-examples', 'unfair-bipo', 'does-it-understand', 'my-classifier'];
 const IDS = { d1: 'learns-from-examples', d2: 'more-examples', d3: 'garbage-in-garbage-out', d4: 'bias', d5: 'diversity', d6: 'similar-not-understanding', d7: 'train-test-improve' };
 const aulaPedida = new URLSearchParams(location.hash.slice(1)).get('lesson');
@@ -523,7 +591,7 @@ function atualiza() {
     mostra('nx' + f);
     if (!festa.has(f)) {
       festa.add(f);
-      if (atual === f) confete();
+      if (atual === f) { confete(); if (!NO_PORTAL) setTimeout(() => vitoria(f), 1600); }
       // no portal: depois da festa, a plataforma mostra "Aula concluída" e a próxima aula
       if (NO_PORTAL && f === FASE_PORTAL) setTimeout(() => avisa({ type: 'completed', course: CURSO, lesson: AULAS[f - 1] }), 2500);
     }
@@ -570,8 +638,8 @@ function status(f, aviso) {
   const total = FASE_DESC[f].length, feitas = FASE_DESC[f].filter(d => achadas.has(d)).length, ok = completa(f);
   el.classList.toggle('ok', ok);
   el.textContent = aviso || (ok
-    ? (NO_PORTAL ? '✓ Aula concluída! Você fez todas as descobertas.' : '✓ Aula concluída! Aperte o botão roxo para continuar.')
-    : `Descobertas desta aula: ${feitas} de ${total}. Continue explorando!`);
+    ? (NO_PORTAL ? '✓ Fase vencida! Você fez todas as descobertas.' : '✓ Fase vencida! Aperte o botão roxo para continuar.')
+    : `Descobertas desta fase: ${feitas} de ${total}. Continue explorando!`);
   const b = $('nx' + f).querySelector('button');
   if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
 }
@@ -581,6 +649,37 @@ document.querySelectorAll('.palco').forEach(pc => {
   pc.addEventListener('click', marca, true); pc.addEventListener('pointerdown', marca, true);
 });
 
+
+/* ---------- história de abertura de cada fase (o "vídeo") ----------
+   Falas curtas do Bipo com legenda grande; o aluno assiste, pula ou começa direto. */
+const HISTORIAS = {"1": [["Eu fui ligado agora. Não sei nada!", "confuso"], ["Ninguém escreveu “gato” ou “cachorro” dentro de mim.", "pensando"], ["Uma IA aprende vendo exemplos.", "curioso"], ["E quem mostra os exemplos é você!", "feliz"]], "2": [["Alguém me ensinou um montão de coisas...", "pensando"], ["...mas tem exemplo errado no meio!", "surpreso"], ["Se o exemplo é ruim, eu aprendo errado.", "ops"], ["Vamos caçar os erros?", "curioso"]], "3": [["Estudei com um montão de bichos.", "feliz"], ["Mas quase todos eram parecidos.", "pensando"], ["Será que vou ser justo com um bicho diferente?", "confuso"], ["Vamos descobrir!", "curioso"]], "4": [["Eu acerto muita coisa!", "feliz"], ["Mas será que eu entendo o que vejo?", "pensando"], ["Me mostre coisas que eu nunca vi.", "curioso"]], "5": [["Agora quem manda é você!", "feliz"], ["Escolha 3 coisas e desenhe exemplos.", "curioso"], ["Depois teste e melhore a sua IA.", "pensando"], ["É assim que cientistas trabalham!", "comemorando"]]};
+function historia(f) {
+  const el = $('in' + f); if (!el) return;
+  const falas = HISTORIAS[f]; let i = 0, timer = null;
+  const mostraFala = () => { const [t, e] = falas[i]; $('inL' + f).textContent = t; $('inB' + f).innerHTML = bipoSVG(e); $('inP' + f).style.width = Math.round((i + 1) / falas.length * 100) + '%';
+    if (i === falas.length - 1) $('inGo' + f).classList.add('pulsa'); };
+  const fecha = () => { clearInterval(timer); if ('speechSynthesis' in window) speechSynthesis.cancel(); el.classList.add('esconde'); mexeu.add(f); trilha(f); };
+  mostraFala(); $('inP' + f).style.width = '0';
+  $('inPlay' + f).onclick = () => {
+    $('inPlay' + f).classList.add('esconde'); i = 0; mostraFala(); fala_(falas[0][0]);
+    timer = setInterval(() => { if (i >= falas.length - 1) { clearInterval(timer); return; } i++; mostraFala(); fala_(falas[i][0]); }, 3200);
+  };
+  $('inSk' + f).onclick = fecha; $('inGo' + f).onclick = fecha;
+}
+for (let f = 1; f <= 5; f++) historia(f);
+
+/* ---------- fase vencida (só fora do portal: no portal a plataforma mostra a dela) ---------- */
+function vitoria(f) {
+  $('vTag').textContent = `FASE ${f} DE 5`;
+  $('vDesc').innerHTML = FASE_DESC[f].map(d => `<li><span class="ic">${bipoSVG(DESC[d][0])}</span>${DESC[d][1]}</li>`).join('');
+  $('vBipo').innerHTML = bipoSVG('comemorando');
+  $('vSeguir').textContent = f < 5 ? 'Próxima fase ➜' : 'Ver meu certificado ➜';
+  $('vSeguir').onclick = () => { $('vitoria').classList.remove('mostra'); ir(f + 1); };
+  $('vFicar').onclick = () => $('vitoria').classList.remove('mostra');
+  $('vitoria').classList.add('mostra');
+  $('vSeguir').focus();
+}
+
 /* ---------- navegação ---------- */
 let atual = 1;
 const liberada = f => f === 1 || completa(f - 1);
@@ -588,7 +687,7 @@ function mapa() { $('mapa').innerHTML = [1, 2, 3, 4, 5, 6].map(f => { const c = 
 $('mapa').onclick = e => { const b = e.target.closest('button'); if (b && liberada(+b.dataset.f)) ir(+b.dataset.f); };
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
   const f = +b.dataset.ir - 1;
-  if (!completa(f)) { treme(b); const msg = 'Faça as descobertas desta aula para liberar a próxima.'; status(f, msg); fala_(msg); setTimeout(() => status(f), 3500); return; }
+  if (!completa(f)) { treme(b); const msg = 'Faça as descobertas desta fase para liberar a próxima.'; status(f, msg); fala_(msg); setTimeout(() => status(f), 3500); return; }
   ir(+b.dataset.ir);
 });
 function ir(f) { atual = f; document.querySelectorAll('.fase').forEach(s => s.classList.remove('ativa')); $('f' + f).classList.add('ativa'); mapa(); window.scrollTo({ top: 0, behavior: 'smooth' }); if (f === 5) setTimeout(ajustaTela, 50); }

@@ -32,9 +32,16 @@ export default async function PlayPage({ params }: { params: Promise<{ courseId:
   if (!isStaticDemo && !completed && upNext?.id !== lesson.id) redirect(`/student/courses/${course.id}`);
 
   const following = lessons[index + 1];
+  const phases = lessons.map((l) => ({
+    title: l.title,
+    state: l.id === lesson.id ? ('now' as const) : progress.completedLessons.includes(l.id) ? ('done' as const) : ('locked' as const),
+  }));
   return (
     <LessonPlayer
       courseId={course.id}
+      courseTitle={course.title}
+      phases={phases}
+      phaseNumber={index + 1}
       lessonId={lesson.id}
       lessonTitle={lesson.title}
       src={`${lessonPackageUrl(coursesUrl, course)}#lesson=${encodeURIComponent(lesson.id)}`}

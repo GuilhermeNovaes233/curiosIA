@@ -41,6 +41,27 @@ Regras:
   progresso de um aluno não pode aparecer para outro. O portal é a fonte da verdade.
 - Dentro do portal, a aula mostra só a lição pedida; o mapa e o "próxima aula" são do portal.
 
+## Formato missão (vale para todos os cursos)
+
+Todo curso é uma **missão** e cada aula é uma **fase**, jogadas em ordem. A plataforma já cuida da
+parte de fora: a página da missão (`/student/courses/[courseId]`), a barra roxa do player com as
+bolinhas das fases e a tela de "Fase vencida!" com as descobertas. O pacote do curso cuida da fase
+em si e deve seguir o mesmo padrão do "Ensine o robô":
+
+1. **História de abertura (o "vídeo").** Três ou quatro falas curtas do Bipo, com legenda grande,
+   botão para assistir (com voz), "Pular" e "Começar a fase". Nada de texto longo antes da atividade.
+2. **Painel do Bipo à esquerda.** "Fase N de M", o título, a trilha Pergunte → Experimente → Descubra
+   e o Bipo dizendo **uma** instrução, com o botão Ouvir.
+3. **Palco no centro.** Uma atividade por vez; o aluno aprende fazendo, errando e testando.
+4. **Barra de baixo.** O andamento ("Descobertas desta fase: 1 de 2") e o botão principal sempre no
+   mesmo canto. Ele não some: fica apagado e explica o que falta.
+5. **Erro não pune.** Bipo confuso e cor laranja, nunca vermelho; dica depois de errar.
+6. **Fora do portal** (link direto, para testes), o próprio curso mostra o mapa das fases no topo e
+   a tela de fase vencida. Dentro do portal, esconde o cabeçalho, porque a plataforma já mostra os dois.
+
+Botões com pelo menos 52 px, textos curtos e o Bipo do componente oficial (`bipoSVG` neste pacote,
+`Bipo` em `frontend/components/Bipo.tsx`).
+
 ## Ensine o robô
 
 `teach-the-robot/index.html` é o protótipo original em um único arquivo, com o código interno em
