@@ -82,7 +82,7 @@ export function MouseWarmup() {
         <Link href="/student" className="btn btn-light player-exit">
           Já sei usar o mouse
         </Link>
-        <ol className="trail" aria-label="Missões do treino">
+        <ol className="lesson-steps" aria-label="Missões do treino">
           {MISSIONS.map((m, i) => (
             <li key={m} className={i < step ? 'done' : i === step ? 'current' : ''} aria-current={i === step ? 'step' : undefined}>
               <span>{i < step ? '✓' : i + 1}</span>

@@ -401,13 +401,13 @@ a.course-card:hover { border-color: var(--purple); }
 .player-exit { min-height: 52px; gap: 8px; font-size: 1.05rem; }
 .lesson-frame { max-width: 1180px; margin: 0 auto; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; min-height: calc(100vh - 140px); }
 .lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.trail { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
-.trail li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px 0 8px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 2px var(--line); font-weight: 800; color: var(--muted); }
-.trail li span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--lilac); color: var(--ink); font-weight: 900; }
-.trail li.done { background: var(--green-soft); box-shadow: none; color: var(--ink); font-weight: 900; }
-.trail li.done span { background: var(--green); }
-.trail li.current { background: var(--orange); box-shadow: 0 0 0 5px #ffe8d8; color: var(--ink); font-weight: 900; font-size: 1.1rem; }
-.trail li.current span { background: var(--white); }
+.lesson-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.lesson-steps li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px 0 8px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 2px var(--line); font-weight: 800; color: var(--muted); }
+.lesson-steps li span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--lilac); color: var(--ink); font-weight: 900; }
+.lesson-steps li.done { background: var(--green-soft); box-shadow: none; color: var(--ink); font-weight: 900; }
+.lesson-steps li.done span { background: var(--green); }
+.lesson-steps li.current { background: var(--orange); box-shadow: 0 0 0 5px #ffe8d8; color: var(--ink); font-weight: 900; font-size: 1.1rem; }
+.lesson-steps li.current span { background: var(--white); }
 .lesson-stage { background: var(--white); border-radius: 32px; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
 .lesson-say { display: flex; align-items: center; gap: 16px; }
 .lesson-say .bubble { flex: 1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--lilac); border-radius: 26px 26px 26px 8px; padding: 18px 24px; }

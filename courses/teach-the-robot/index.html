@@ -50,12 +50,34 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
 .palco{background:#fff;border:3px solid var(--line);border-radius:26px;padding:22px;position:relative}
 .linha{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .coluna{display:flex;flex-direction:column;align-items:center;gap:12px}
-.proxima{display:flex;justify-content:flex-end;margin-top:22px}
+.proxima{display:flex;justify-content:flex-end}
 .proxima button{font-size:22px;min-height:68px;min-width:300px;padding:14px 32px;border-radius:999px;animation:pulsa 1.2s infinite}
-.ouvir{display:flex;align-items:center;gap:8px;margin:-8px auto 16px;background:#fff;color:var(--roxo);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:16px;min-height:48px;padding:8px 18px}
+.ouvir{display:flex;align-items:center;gap:8px;margin:0;align-self:flex-start;background:#fff;color:var(--roxo);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:16px;min-height:48px;padding:8px 18px}
 .ouvir svg{width:22px;height:22px}
 .presente{position:absolute;top:12px;right:12px;background:none;box-shadow:none;font-size:28px;padding:4px;animation:pulsa 1.6s infinite;z-index:2}
 .fato{position:absolute;top:56px;right:12px;max-width:270px;background:var(--amarelo);color:#4A3500;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;z-index:3}
+
+/* Três faixas fixas: no alto, onde estou; no meio, o Bipo diz UMA coisa e a atividade;
+   embaixo, um botão principal sempre no mesmo canto, que nunca some. */
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:6px 0 14px}
+.topo .titulo{text-align:left;margin:0}
+.aula-n{font-weight:900;font-size:14px;color:var(--roxo);letter-spacing:.5px;text-transform:uppercase}
+.trilha{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.trilha li{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 6px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;color:var(--muted)}
+.trilha li span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-weight:900}
+.trilha li.feita{background:var(--verde-claro);box-shadow:none;color:var(--ink);font-weight:900}
+.trilha li.feita span{background:var(--verde);color:#fff}
+.trilha li.atual{background:var(--laranja);box-shadow:0 0 0 4px #FFE8D8;color:var(--ink);font-weight:900}
+.trilha li.atual span{background:#fff}
+.diz{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.balao{flex:1;display:flex;flex-direction:column;gap:8px;background:#fff;border:3px solid var(--line);border-radius:24px 24px 24px 6px;padding:14px 18px}
+.balao .fala{background:none;padding:0;max-width:none;min-height:0;color:var(--roxo);font-size:18px}
+.balao .pedido{text-align:left;margin:0;color:var(--ink);font-size:24px;font-weight:900;line-height:1.25}
+.rodape{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:12px 0 14px;background:var(--bg)}
+.rodape .status{flex:1 1 280px;margin:0;min-height:64px;display:flex;align-items:center;padding:0 18px;border-radius:18px;background:#fff;font-size:19px;font-weight:900}
+.rodape .status.ok{background:var(--verde-claro)}
+.rodape .proxima{margin:0}
+.proxima button[aria-disabled="true"]{background:var(--line);color:var(--ink);box-shadow:none;animation:none;cursor:not-allowed}
 
 /* Bipo */
 .bipo-zona{display:flex;align-items:flex-end;gap:10px}
@@ -134,7 +156,7 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
 .selos span.off{filter:grayscale(1);opacity:.25}
 .confete{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:cai linear forwards;z-index:40}
 @keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
-@media (max-width:640px){.proxima button{min-width:0;width:100%}header{padding:10px 12px;gap:8px}.logo span{display:none}.mapa{gap:4px}.mapa button{width:34px;height:34px;font-size:14px;border-width:2px}.titulo{font-size:25px}.pedido{font-size:17px}.palco{padding:14px}.bipo{width:84px}.bicho.grande{width:160px}.grade .bicho{width:70px}.barra{width:150px}.caderno-btn{padding:6px 10px}}
+@media (max-width:640px){.proxima button{min-width:0;width:100%}.rodape .proxima{flex:1 1 100%}.diz{align-items:flex-start}.balao .pedido{font-size:19px}.trilha li{min-height:40px;padding:0 12px 0 4px;font-size:14px}.trilha li span{width:28px;height:28px}header{padding:10px 12px;gap:8px}.logo span{display:none}.mapa{gap:4px}.mapa button{width:34px;height:34px;font-size:14px;border-width:2px}.titulo{font-size:25px}.pedido{font-size:17px}.palco{padding:14px}.bipo{width:84px}.bicho.grande{width:160px}.grade .bicho{width:70px}.barra{width:150px}.caderno-btn{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -147,13 +169,12 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
 
 <!-- AULA 1 -->
 <section class="fase" id="f1">
-  <h1 class="titulo">O Bipo não sabe nada</h1>
-  <p class="pedido" id="p1">Diga ao Bipo o que é cada bicho.</p>
+  <div class="topo"><div><span class="aula-n">Aula 1 de 5</span><h1 class="titulo">O Bipo não sabe nada</h1></div><ol class="trilha" id="tr1" aria-label="Etapas da aula"></ol></div>
+  <div class="diz"><div class="bipo" id="bipo1"></div><div class="balao"><div class="fala" id="fala1">Eu não sei nada! Me ensina?</div><p class="pedido" id="p1">Diga ao Bipo o que é cada bicho.</p></div></div>
   <div class="palco">
     <button class="presente" data-fato="Para aprender a reconhecer gatos, algumas IAs viram milhões de fotos. Você vai ensinar o Bipo com bem menos!">🎁</button>
     <div class="duas">
       <div class="coluna">
-        <div class="bipo-zona"><div class="bipo" id="bipo1"></div><div class="fala" id="fala1">Eu não sei nada! Me ensina?</div></div>
         <div id="carta1"></div>
         <div class="linha escolha"><button id="eGato">🐱 Gato</button><button class="lar" id="eCao">🐶 Cachorro</button></div>
         <div class="contagem" id="cont1">Exemplos ensinados: 0</div>
@@ -166,18 +187,17 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
       </div>
     </div>
   </div>
-  <div class="proxima esconde" id="nx1"><button data-ir="2">Próxima aula ➜</button></div>
+  <div class="rodape"><p class="status" id="st1"></p><div class="proxima" id="nx1"><button data-ir="2" aria-disabled="true">Próxima aula ➜</button></div></div>
 </section>
 
 <!-- AULA 2 -->
 <section class="fase" id="f2">
-  <h1 class="titulo">Exemplos ruins</h1>
-  <p class="pedido" id="p2">Alguém ensinou o Bipo errado! Ache os erros e clique para corrigir.</p>
+  <div class="topo"><div><span class="aula-n">Aula 2 de 5</span><h1 class="titulo">Exemplos ruins</h1></div><ol class="trilha" id="tr2" aria-label="Etapas da aula"></ol></div>
+  <div class="diz"><div class="bipo" id="bipo2"></div><div class="balao"><div class="fala" id="fala2">Eu estudei direitinho... por que estou errando?</div><p class="pedido" id="p2">Alguém ensinou o Bipo errado! Ache os erros e clique para corrigir.</p></div></div>
   <div class="palco">
     <button class="presente" data-fato="Em IA existe um ditado: lixo entra, lixo sai. Se os dados de treino estão errados, a IA aprende errado.">🎁</button>
-    <div class="duas">
-      <div class="coluna"><div class="bipo-zona"><div class="bipo" id="bipo2"></div><div class="fala" id="fala2">Eu estudei direitinho... por que estou errando?</div></div>
-        <div class="contagem" id="cont2"></div></div>
+    <div class="coluna">
+      <div class="contagem esconde" id="cont2"></div>
       <div class="coluna">
         <div class="prova"><h3>📚 O que ensinaram ao Bipo</h3><div class="grade" id="treino2"></div></div>
         <div class="nota"><span class="num" id="nota2">0/12</span><div class="barra"><div id="barra2"></div></div></div>
@@ -185,48 +205,46 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
       </div>
     </div>
   </div>
-  <div class="proxima esconde" id="nx2"><button data-ir="3">Próxima aula ➜</button></div>
+  <div class="rodape"><p class="status" id="st2"></p><div class="proxima" id="nx2"><button data-ir="3" aria-disabled="true">Próxima aula ➜</button></div></div>
 </section>
 
 <!-- AULA 3 -->
 <section class="fase" id="f3">
-  <h1 class="titulo">O Bipo injusto</h1>
-  <p class="pedido" id="p3">O Bipo estudou com estes bichos. Agora vem bicho novo!</p>
+  <div class="topo"><div><span class="aula-n">Aula 3 de 5</span><h1 class="titulo">O Bipo injusto</h1></div><ol class="trilha" id="tr3" aria-label="Etapas da aula"></ol></div>
+  <div class="diz" id="zona3"><div class="bipo" id="bipo3"></div><div class="balao"><div class="fala" id="fala3">Estudei bastante! Pode me testar.</div><p class="pedido" id="p3">O Bipo estudou com estes bichos. Agora vem bicho novo!</p></div></div>
   <div class="palco">
     <button class="presente" data-fato="Já aconteceu de verdade: sistemas de reconhecimento de rosto errarem mais com pessoas que apareciam pouco nos dados de treino.">🎁</button>
     <div class="coluna">
       <div class="prova"><h3>📚 O que o Bipo estudou</h3><div class="grade" id="treino3"></div></div>
       <div class="previsao" id="prev3"><div class="q">🤔 O Bipo vai acertar todos os bichos novos?</div>
         <div class="linha"><button class="sec" data-p="sim">Sim, todos</button><button class="sec" data-p="nao">Vai errar algum</button></div></div>
-      <div class="bipo-zona esconde" id="zona3"><div class="bipo" id="bipo3"></div><div class="fala" id="fala3"></div></div>
       <div class="prova esconde" id="testeBox3"><h3>🆕 Bichos novos</h3><div class="grade" id="novos3"></div></div>
       <div class="prova esconde" id="varBox3"><h3>🧺 Caixa de variedade: clique para ensinar</h3><div class="grade" id="var3"></div></div>
     </div>
   </div>
-  <div class="proxima esconde" id="nx3"><button data-ir="4">Próxima aula ➜</button></div>
+  <div class="rodape"><p class="status" id="st3"></p><div class="proxima" id="nx3"><button data-ir="4" aria-disabled="true">Próxima aula ➜</button></div></div>
 </section>
 
 <!-- AULA 4 -->
 <section class="fase" id="f4">
-  <h1 class="titulo">Será que ele entende?</h1>
-  <p class="pedido" id="p4">Mostre ao Bipo coisas que ele nunca viu.</p>
+  <div class="topo"><div><span class="aula-n">Aula 4 de 5</span><h1 class="titulo">Será que ele entende?</h1></div><ol class="trilha" id="tr4" aria-label="Etapas da aula"></ol></div>
+  <div class="diz"><div class="bipo grande" id="bipo4"></div><div class="balao"><div class="fala" id="fala4">Pode me mostrar qualquer coisa!</div><p class="pedido" id="p4">Mostre ao Bipo coisas que ele nunca viu.</p></div></div>
   <div class="palco">
     <button class="presente" data-fato="Uma IA de imagens já confundiu um muffin de mirtilo com a cara de um cachorro chihuahua. Pesquise as fotos: parecem mesmo!">🎁</button>
     <div class="coluna">
       <div class="grade" id="misterio4"></div>
-      <div class="bipo-zona"><div class="bipo grande" id="bipo4"></div><div class="fala" id="fala4">Pode me mostrar qualquer coisa!</div></div>
       <div class="certeza esconde" id="cert4"></div>
       <div class="previsao esconde" id="prev4"><div class="q">🤔 O Bipo sabe o que é um leão?</div>
         <div class="linha"><button class="sec" data-p="sim">Sabe, ele é esperto</button><button class="sec" data-p="nao">Não, só achou parecido</button></div></div>
     </div>
   </div>
-  <div class="proxima esconde" id="nx4"><button data-ir="5">Próxima aula ➜</button></div>
+  <div class="rodape"><p class="status" id="st4"></p><div class="proxima" id="nx4"><button data-ir="5" aria-disabled="true">Próxima aula ➜</button></div></div>
 </section>
 
 <!-- AULA 5 -->
 <section class="fase" id="f5">
-  <h1 class="titulo">Meu classificador</h1>
-  <p class="pedido" id="p5">Escolha 3 coisas e desenhe exemplos de cada uma.</p>
+  <div class="topo"><div><span class="aula-n">Aula 5 de 5</span><h1 class="titulo">Meu classificador</h1></div><ol class="trilha" id="tr5" aria-label="Etapas da aula"></ol></div>
+  <div class="diz"><div class="bipo" id="bipo5"></div><div class="balao"><div class="fala" id="fala5">Desenhe e me diga o que é!</div><p class="pedido" id="p5">Escolha 3 coisas e desenhe exemplos de cada uma.</p></div></div>
   <div class="palco">
     <button class="presente" data-fato="É assim que o seu celular aprende a reconhecer a sua letra ou o seu rosto: exemplos, treino e teste.">🎁</button>
     <div class="duas">
@@ -236,13 +254,12 @@ main{max-width:1040px;margin:0 auto;padding:4px 20px 80px}
         <button class="sec" id="limpa">🧽 Apagar</button>
       </div>
       <div class="coluna">
-        <div class="bipo-zona"><div class="bipo" id="bipo5"></div><div class="fala" id="fala5">Desenhe e me diga o que é!</div></div>
         <div class="cats" id="cats5"></div>
         <div class="certeza esconde" id="cert5"></div>
       </div>
     </div>
   </div>
-  <div class="proxima esconde" id="nx5"><button data-ir="6">Ver meu certificado ➜</button></div>
+  <div class="rodape"><p class="status" id="st5"></p><div class="proxima" id="nx5"><button data-ir="6" aria-disabled="true">Ver meu certificado ➜</button></div></div>
 </section>
 
 <!-- CERTIFICADO -->
@@ -511,6 +528,7 @@ function atualiza() {
       if (NO_PORTAL && f === FASE_PORTAL) setTimeout(() => avisa({ type: 'completed', course: CURSO, lesson: AULAS[f - 1] }), 2500);
     }
   }
+  for (let f = 1; f <= 5; f++) { trilha(f); status(f); }
   mapa(); cert();
 }
 $('abreCaderno').onclick = () => { $('caderno').classList.add('aberto'); $('cortina').classList.add('aberta'); };
@@ -537,12 +555,42 @@ document.querySelectorAll('.pedido[id]').forEach(p => {
   p.after(b);
 });
 
+/* ---------- onde estou: trilha da aula e barra de baixo ----------
+   Pergunte (ainda não mexeu) → Experimente (mexeu) → Descubra (achou descoberta) → tudo verde. */
+const mexeu = new Set();
+const ETAPAS = ['Pergunte', 'Experimente', 'Descubra'];
+function trilha(f) {
+  const el = $('tr' + f); if (!el) return;
+  const feitas = FASE_DESC[f].filter(d => achadas.has(d)).length;
+  const agora = completa(f) ? 3 : feitas ? 2 : mexeu.has(f) ? 1 : 0;
+  el.innerHTML = ETAPAS.map((t, i) => `<li class="${i < agora ? 'feita' : i === agora ? 'atual' : ''}"${i === agora ? ' aria-current="step"' : ''}><span>${i < agora ? '✓' : i + 1}</span>${t}</li>`).join('');
+}
+function status(f, aviso) {
+  const el = $('st' + f); if (!el) return;
+  const total = FASE_DESC[f].length, feitas = FASE_DESC[f].filter(d => achadas.has(d)).length, ok = completa(f);
+  el.classList.toggle('ok', ok);
+  el.textContent = aviso || (ok
+    ? (NO_PORTAL ? '✓ Aula concluída! Você fez todas as descobertas.' : '✓ Aula concluída! Aperte o botão roxo para continuar.')
+    : `Descobertas desta aula: ${feitas} de ${total}. Continue explorando!`);
+  const b = $('nx' + f).querySelector('button');
+  if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
+}
+document.querySelectorAll('.palco').forEach(pc => {
+  const f = +pc.closest('.fase').id.slice(1);
+  const marca = e => { if (e.target.closest('.presente') || mexeu.has(f)) return; mexeu.add(f); trilha(f); };
+  pc.addEventListener('click', marca, true); pc.addEventListener('pointerdown', marca, true);
+});
+
 /* ---------- navegação ---------- */
 let atual = 1;
 const liberada = f => f === 1 || completa(f - 1);
 function mapa() { $('mapa').innerHTML = [1, 2, 3, 4, 5, 6].map(f => { const c = f === atual ? 'atual' : (f < 6 && completa(f)) ? 'feita' : !liberada(f) ? 'trancada' : ''; return `<button class="${c}" data-f="${f}" aria-label="Aula ${f}">${!liberada(f) ? '🔒' : f === 6 ? '★' : f}</button>`; }).join(''); }
 $('mapa').onclick = e => { const b = e.target.closest('button'); if (b && liberada(+b.dataset.f)) ir(+b.dataset.f); };
-document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(+b.dataset.ir));
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
+  const f = +b.dataset.ir - 1;
+  if (!completa(f)) { treme(b); const msg = 'Faça as descobertas desta aula para liberar a próxima.'; status(f, msg); fala_(msg); setTimeout(() => status(f), 3500); return; }
+  ir(+b.dataset.ir);
+});
 function ir(f) { atual = f; document.querySelectorAll('.fase').forEach(s => s.classList.remove('ativa')); $('f' + f).classList.add('ativa'); mapa(); window.scrollTo({ top: 0, behavior: 'smooth' }); if (f === 5) setTimeout(ajustaTela, 50); }
 
 /* ---------- AULA 1 ---------- */
