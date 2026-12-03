@@ -8,7 +8,7 @@ import { SubmitButton } from '@/components/SubmitButton';
 export function NewChildForm() {
   const [state, action] = useActionState<ChildFormState, FormData>(createChildAction, {});
   const thisYear = new Date().getFullYear();
-  const years = Array.from({ length: 12 }, (_, i) => thisYear - 6 - i);
+  const years = Array.from({ length: 10 }, (_, i) => thisYear - 8 - i);
 
   return (
     <form action={action} className="form-grid">

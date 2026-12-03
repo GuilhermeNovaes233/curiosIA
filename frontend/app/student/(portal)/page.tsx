@@ -40,6 +40,11 @@ export default async function StudentHome() {
                   Ver o mapa
                 </Link>
               </div>
+              {!progress?.completedLessons.length && (
+                <p className="muted">
+                  Primeira vez usando um computador? <Link href="/student/warmup">Faça o treino do mouse</Link> antes da aula.
+                </p>
+              )}
             </>
           ) : current ? (
             <p>Você terminou {current.title}! O Bipo está orgulhoso. Que tal rever suas descobertas?</p>

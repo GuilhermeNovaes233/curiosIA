@@ -8,7 +8,7 @@ export function AddStudentForm({ classroomId, loginAddress }: { classroomId: str
   const [state, action] = useActionState<StudentFormState, FormData>(addStudentAction, {});
   const form = useRef<HTMLFormElement>(null);
   const thisYear = new Date().getFullYear();
-  const years = Array.from({ length: 12 }, (_, i) => thisYear - 6 - i);
+  const years = Array.from({ length: 10 }, (_, i) => thisYear - 8 - i);
 
   useEffect(() => {
     if (state.created) form.current?.reset();

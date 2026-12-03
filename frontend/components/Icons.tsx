@@ -45,3 +45,9 @@ export const IconMenu = ({ size = 24 }: P) => (
 export const IconCheck = ({ size }: P) => (
   <svg {...base(size)}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
+export const IconExit = ({ size }: P) => (
+  <svg {...base(size)}><path d="M14 4H6v16h8" /><path d="M11 12h10M17 8l4 4-4 4" /></svg>
+);
+export const IconSound = ({ size }: P) => (
+  <svg {...base(size)}><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5q2.5 3.5 0 7" /><path d="M19 6q4 6 0 12" /></svg>
+);

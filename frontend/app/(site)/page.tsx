@@ -12,7 +12,7 @@ export default function HomePage() {
           <div>
             <h1>Seu filho não vai só usar IA. Vai entender como ela pensa.</h1>
             <p className="lede">
-              Aulas interativas em que crianças e adolescentes de 6 a 17 anos ensinam, testam e corrigem uma inteligência
+              Aulas interativas em que crianças e adolescentes de 8 a 17 anos ensinam, testam e corrigem uma inteligência
               artificial. Ninguém decora nada: cada aula termina numa descoberta.
             </p>
             <div className="row">
