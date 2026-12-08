@@ -7,7 +7,7 @@ export function AuthLayout({ variant, title, pitch, children }: { variant: 'adul
   return (
     <div className={`auth${student ? ' auth-student' : ''}`}>
       <main className="auth-main" id="content">
-        <Logo mascot={student} />
+        <Logo />
         <div>
           <div className="auth-card">{children}</div>
         </div>
