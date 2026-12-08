@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import Link from 'next/link';
-import { Bipo, type BipoMood } from './Bipo';
+import { Lume, type LumePose } from './Lume';
 import { IconSound } from './Icons';
 
 /**
@@ -63,7 +63,7 @@ export function MouseWarmup() {
     if (interacted.current) speak(SPEECH[step]);
   }, [step]);
 
-  const mood: BipoMood = step === 3 ? 'celebrating' : holding ? 'curious' : step === 0 ? 'happy' : 'curious';
+  const pose: LumePose = step === 3 ? 'amiga' : holding ? 'analisando' : step === 0 ? 'principal' : 'pesquisando';
   const message =
     step === 3
       ? 'Treino completo!'
@@ -94,7 +94,7 @@ export function MouseWarmup() {
 
       <div className="lesson-stage">
         <div className="lesson-say">
-          <Bipo size={120} mood={mood} />
+          <Lume size={130} pose={pose} />
           <div className="bubble">
             <p>{SPEECH[step]}</p>
             <button
@@ -134,7 +134,7 @@ export function MouseWarmup() {
                 <svg width="72" height="102" viewBox="0 0 120 170">
                   <rect x="10" y="10" width="100" height="150" rx="50" fill="#fff" stroke="#24204A" strokeWidth="5" />
                   <path d="M60 10 V70 M10 70 H110" stroke="#24204A" strokeWidth="4" />
-                  <path d="M12.5 68 V60 A47.5 47.5 0 0 1 57.5 12.5 V68 Z" fill="#FF8A3D" />
+                  <path d="M12.5 68 V60 A47.5 47.5 0 0 1 57.5 12.5 V68 Z" fill="#FFC93D" />
                 </svg>
                 <span>
                   Botão da <b>esquerda</b>

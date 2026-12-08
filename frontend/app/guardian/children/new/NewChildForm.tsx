@@ -21,7 +21,7 @@ export function NewChildForm() {
         <label className="field">
           <span>Nome</span>
           <input className="input" name="name" required maxLength={80} autoComplete="off" />
-          <small>Como ele vai aparecer para o Bipo. Pode ser só o primeiro nome.</small>
+          <small>É assim que ele vai ser chamado nas aulas. Pode ser só o primeiro nome.</small>
         </label>
         <label className="field">
           <span>Ano de nascimento</span>

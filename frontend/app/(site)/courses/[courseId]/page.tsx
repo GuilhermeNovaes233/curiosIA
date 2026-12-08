@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Bipo } from '@/components/Bipo';
+import { CourseCover } from '@/components/CourseCard';
+import { IconChevron } from '@/components/Icons';
 import { COURSES, DISCOVERIES, getCourse } from '@/lib/catalog';
 
 export function generateStaticParams() {
@@ -21,33 +22,49 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
 
   return (
     <>
-      <section className={`section cover-${course.color}`} style={{ paddingBlock: 56, color: course.color === 'yellow' ? 'var(--ink)' : 'var(--white)' }}>
-        <div className="wrap split">
-          <div className="stack">
+      <section className="hero">
+        <div className="wrap hero-split">
+          <div>
             <div className="breadcrumb">
-              <Link href="/courses" style={{ color: 'inherit' }}>
-                Cursos
+              <Link href="/courses" style={{ color: 'var(--white)' }}>
+                Todos os cursos
               </Link>
             </div>
             <h1>{course.title}</h1>
-            <p style={{ fontSize: '1.2rem', maxWidth: '40ch' }}>{course.summary}</p>
-            <p style={{ fontWeight: 900 }}>
+            <p className="lede">{course.summary}</p>
+            <p className="lede" style={{ fontWeight: 700, marginTop: 12 }}>
               {course.ageRange[0]} a {course.ageRange[1]} anos
-              {lessons.length ? ` · ${lessons.length} aulas · cerca de ${Math.round(minutes / 5) * 5} minutos no total` : ''}
+              {lessons.length ? ` · ${lessons.length} aulas · uns ${Math.round(minutes / 5) * 5} minutos no total` : ' · em breve'}
             </p>
+            <div className="row">
+              {course.status === 'available' ? (
+                <>
+                  <Link href="/pricing" className="btn btn-white btn-big">
+                    Começar em família <IconChevron />
+                  </Link>
+                  <Link href="/schools" className="btn btn-dark btn-big">
+                    Usar na escola <IconChevron />
+                  </Link>
+                </>
+              ) : (
+                <Link href="/courses" className="btn btn-white btn-big">
+                  Ver os cursos disponíveis <IconChevron />
+                </Link>
+              )}
+            </div>
           </div>
-          <div style={{ justifySelf: 'center' }}>
-            <Bipo size={200} mood={course.status === 'available' ? 'happy' : 'thinking'} bob />
+          <div className="hero-art">
+            <CourseCover course={course} />
           </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap split" style={{ alignItems: 'start' }}>
-          <div className="stack">
+        <div className="wrap split">
+          <div>
             <h2>{lessons.length ? 'As aulas' : 'O que vem por aí'}</h2>
             {lessons.length ? (
-              <ol className="lesson-list">
+              <ol className="lesson-list" style={{ marginTop: 24 }}>
                 {lessons.map((l, i) => (
                   <li key={l.id}>
                     <span className="state">{i + 1}</span>
@@ -62,34 +79,18 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
                 ))}
               </ol>
             ) : (
-              <p className="muted">
+              <p className="muted" style={{ marginTop: 16 }}>
                 Este curso está em produção. Os alunos de escolas parceiras testam as primeiras aulas antes de todo mundo.
               </p>
             )}
           </div>
-          <div className="panel stack">
+          <div className="card">
             <h3>O que seu filho vai entender</h3>
             <ul className="ticks">
               {course.skills.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
-            <div className="row" style={{ marginTop: 24 }}>
-              {course.status === 'available' ? (
-                <>
-                  <Link href="/pricing" className="btn">
-                    Começar em família
-                  </Link>
-                  <Link href="/schools" className="btn btn-light">
-                    Usar na escola
-                  </Link>
-                </>
-              ) : (
-                <Link href="/courses/teach-the-robot" className="btn">
-                  Conhecer o curso disponível
-                </Link>
-              )}
-            </div>
           </div>
         </div>
       </section>

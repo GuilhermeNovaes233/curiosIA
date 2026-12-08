@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PageHead } from '@/components/PortalShell';
 import { Avatar, ProgressBar } from '@/components/Avatar';
-import { Bipo } from '@/components/Bipo';
+import { IconUsers } from '@/components/Icons';
 import { requireRole } from '@/lib/session';
 import { listChildren } from '@/lib/data';
 import { age, courseProgress, lastActivity, nextLesson, percent, relativeDay, studentCourses } from '@/lib/progress';
@@ -27,7 +27,9 @@ export default async function GuardianHome() {
       />
       {children.length === 0 ? (
         <div className="panel empty">
-          <Bipo size={120} mood="thinking" />
+          <span className="icon-square sq-pink">
+            <IconUsers />
+          </span>
           <h2>Crie a conta do seu filho</h2>
           <p>Você escolhe o nome de usuário e a senha. Ele não precisa de e-mail nem de celular.</p>
           <Link href="/guardian/children/new" className="btn">

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { IconCheck, IconLock, IconStar } from '@/components/Icons';
-import { Bipo } from '@/components/Bipo';
+import { Lume } from '@/components/Lume';
 import { requireRole } from '@/lib/session';
 import { getStudentMe } from '@/lib/data';
 import { COURSES, getCourse } from '@/lib/catalog';
@@ -55,12 +55,12 @@ export default async function MissionPage({ params }: { params: Promise<{ course
             )}
           </div>
         </div>
-        <div className="mission-bipo" aria-hidden>
+        <div className="mission-lume" aria-hidden>
           <div className="chat">
-            <span>{doneCount ? `Já fizemos ${doneCount} de ${lessons.length} fases!` : 'Oi! Eu sou o Bipo.'}</span>
+            <span>{doneCount ? `Já fizemos ${doneCount} de ${lessons.length} fases!` : 'Oi! Eu sou a Lume.'}</span>
             <span>{next ? `Agora é a fase ${nextIndex + 1}: ${next.title}.` : 'Você completou tudo. Bate aqui!'}</span>
           </div>
-          <Bipo size={230} mood={next ? (doneCount ? 'happy' : 'curious') : 'celebrating'} />
+          <Lume size={250} pose={next ? (doneCount ? 'entendi' : 'principal') : 'amiga'} />
         </div>
       </section>
 
