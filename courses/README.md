@@ -49,9 +49,10 @@ bolinhas das fases e a tela de "Fase vencida!" com as descobertas. O pacote do c
 em si e segue o mesmo padrão dos Guardiões da Floresta:
 
 1. **História de abertura (o "vídeo").** Três ou quatro falas curtas dos personagens, com legenda
-   grande, "Ouvir", "Pular" e "Começar a fase". Nada de texto longo antes da atividade.
+   grande, "Próximo", "Pular" e "Começar a fase". Sem áudio: tudo é lido na tela. Nada de texto
+   longo antes da atividade.
 2. **Painel da Lume à esquerda.** A Lume, a etiqueta "FASE N: título", as últimas falas (a Lume e o
-   personagem do curso) e os botões Ouvir e Dica.
+   personagem do curso) e o botão Dica.
 3. **Palco no centro.** Uma atividade por vez; o aluno aprende fazendo, errando e testando.
 4. **Barra de baixo.** O andamento numa frase e o botão principal sempre no mesmo canto. Ele não
    some: fica apagado e diz o que falta.
@@ -67,18 +68,20 @@ amarelo, creme e Nunito; botões de pelo menos 52 px com degrau embaixo; a Lume 
 
 ## Guardiões da Floresta
 
-`forest-guardians/` é a primeira missão (8 a 12 anos, 5 fases, uns 95 minutos). As câmeras
-escondidas num parque tiraram 10 mil fotos; o aluno ensina a Lume a achar as onças, com a ajuda da
-Jaci, guarda-parque.
+`forest-guardians/` é a primeira missão (8 a 12 anos, 5 fases, uns 90 minutos). A trilha do parque
+abre amanhã e a Jaci, guarda-parque, precisa saber por onde anda a onça Estrela com o filhote. As
+câmeras tiraram 10 mil fotos numa noite; o aluno ensina a Lume a achar as onças, confere os erros
+dela e, no fim, toma a decisão que ela não consegue tomar.
 
-| Fase | Atividade | Descobertas |
+| Fase | Atividade | Descoberta |
 |---|---|---|
-| `find-the-jaguar` | marca fotos, testa a Lume, ensina mais exemplos | `learns-from-examples`, `more-examples` |
-| `messy-photos` | joga fora as fotos borradas, escuras ou tampadas | `garbage-in-garbage-out` |
-| `black-jaguar` | prevê o erro da Lume com a onça-preta e ensina exemplos variados | `bias`, `diversity` |
-| `cushion-jaguar` | a almofada com estampa engana a Lume; escolhe o exemplo que corrige | `similar-not-understanding` |
-| `your-detector` | monta o detector e decide a foto em dúvida com a Jaci | `train-test-improve`, `people-and-ai` |
+| `the-call` | O chamado: separa as fotos em "é onça" e "não é onça" | `learns-from-examples` |
+| `first-search` | A primeira busca: confere as respostas da Lume, que confunde uma jaguatirica | `ai-makes-mistakes` |
+| `black-jaguar` | A onça-preta: acha o filhote com a lanterna e revê os exemplos da fase 1 | `missing-examples` |
+| `teach-again` | Ensinar de novo: a Lume exagera; o aluno monta um álbum equilibrado | `varied-examples` |
+| `the-decision` | A decisão: junta as pistas, fecha o trecho certo da trilha e batiza o filhote | `people-decide` |
 
 Arquivos: `index.html`, `style.css`, `app.js` (sem build) e `assets/` (fotos das câmeras, a Lume e a
-Jaci em WebP). As fotos dos bichos são ilustrações provisórias, ampliadas de imagens pequenas: troque
-por versões maiores quando houver.
+Jaci em WebP). As fotos dos bichos são ilustrações provisórias: a jaguatirica, o cachorro preto, a
+anta e a sombra são vetores simples, e a Estrela com o filhote é uma montagem. Troque por arte
+definitiva quando houver.

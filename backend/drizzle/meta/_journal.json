@@ -15,6 +15,13 @@
       "when": 1796697641819,
       "tag": "0001_forest_guardians",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796733905641,
+      "tag": "0002_forest_guardians_story",
+      "breakpoints": true
     }
   ]
 }

@@ -35,14 +35,8 @@ export const DEMO_USERS: Record<Role, DemoUser> = {
 };
 
 const COURSE = 'forest-guardians';
-const LESSONS = ['find-the-jaguar', 'messy-photos', 'black-jaguar', 'cushion-jaguar', 'your-detector'];
-const DISCOVERIES = [
-  ['learns-from-examples', 'more-examples'],
-  ['garbage-in-garbage-out'],
-  ['bias', 'diversity'],
-  ['similar-not-understanding'],
-  ['train-test-improve'],
-];
+const LESSONS = ['the-call', 'first-search', 'black-jaguar', 'teach-again', 'the-decision'];
+const DISCOVERIES = [['learns-from-examples'], ['ai-makes-mistakes'], ['missing-examples'], ['varied-examples'], ['people-decide']];
 
 function daysAgo(days: number) {
   return new Date(Date.now() - days * 86_400_000).toISOString();
