@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Bipo } from '@/components/Bipo';
+import Link from 'next/link';
+import { IconChevron, IconMonitor, IconUsers } from '@/components/Icons';
 import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'Para escolas' };
@@ -7,22 +8,23 @@ export const metadata: Metadata = { title: 'Para escolas' };
 export default function SchoolsPage() {
   return (
     <>
-      <section className="section band" style={{ paddingBlock: 64 }}>
-        <div className="wrap split">
-          <div className="stack">
-            <h1>Uma aula de IA que a turma pede para repetir</h1>
-            <p style={{ fontSize: '1.2rem', color: '#d9d1ff', maxWidth: '40ch' }}>
-              A CuriosIA leva inteligência artificial para o laboratório de informática com aulas prontas, interativas e
-              curtas. O professor acompanha cada aluno pelo painel.
-            </p>
-            <div className="row">
-              <a href="#contact" className="btn btn-orange btn-big">
-                Quero levar para minha escola
-              </a>
-            </div>
-          </div>
-          <div style={{ justifySelf: 'center' }}>
-            <Bipo size={220} mood="happy" bob />
+      <section className="hero">
+        <div className="wrap">
+          <p className="overline" style={{ color: 'var(--white)' }}>
+            Para escolas
+          </p>
+          <h1 style={{ marginTop: 12 }}>Uma aula de IA que a turma pede para repetir</h1>
+          <p className="lede">
+            A CuriosIA leva inteligência artificial para o laboratório de informática com aulas prontas, interativas e curtas. O
+            professor acompanha cada aluno pelo painel.
+          </p>
+          <div className="row">
+            <a href="#contact" className="btn btn-white btn-big">
+              Quero levar para minha escola <IconChevron />
+            </a>
+            <Link href="/courses" className="btn btn-dark btn-big">
+              Ver os cursos <IconChevron />
+            </Link>
           </div>
         </div>
       </section>
@@ -33,7 +35,7 @@ export default function SchoolsPage() {
             <h2>Como funciona o piloto</h2>
             <p>Estamos começando com poucas escolas em São Paulo, de perto, para ajustar tudo com quem está na sala de aula.</p>
           </div>
-          <ol className="steps">
+          <ol className="numbered">
             <li>
               <h3>Conversa</h3>
               <p>Entendemos as turmas, os horários do laboratório e o que a escola espera do projeto.</p>
@@ -50,10 +52,13 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--white)' }}>
-        <div className="wrap split" style={{ alignItems: 'start' }}>
-          <div className="stack">
-            <h2>O que o professor recebe</h2>
+      <section className="section section-alt">
+        <div className="wrap split">
+          <div className="card">
+            <span className="icon-square sq-blue">
+              <IconUsers />
+            </span>
+            <h3>O que o professor recebe</h3>
             <ul className="ticks">
               <li>Painel da turma: quem começou, quem travou, quem já terminou cada aula.</li>
               <li>Logins dos alunos criados pelo próprio professor, com senha provisória para imprimir.</li>
@@ -61,28 +66,33 @@ export default function SchoolsPage() {
               <li>Formação curta antes de começar. Não é preciso saber programar.</li>
             </ul>
           </div>
-          <div className="stack">
-            <h2>O que a escola precisa</h2>
+          <div className="card">
+            <span className="icon-square sq-green">
+              <IconMonitor />
+            </span>
+            <h3>O que a escola precisa</h3>
             <ul className="ticks">
               <li>Computadores, Chromebooks ou tablets com navegador atualizado.</li>
               <li>Internet no laboratório. Nada para instalar.</li>
               <li>Uma aula por semana, de 15 a 25 minutos de atividade.</li>
+              <li>Dados dos alunos guardados no Brasil, seguindo a LGPD.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="section band-yellow" id="contact">
+      <section className="navy-band" id="contact">
         <div className="wrap split">
-          <div className="stack">
-            <h2>Vamos conversar</h2>
-            <p style={{ fontSize: '1.1rem', maxWidth: '44ch' }}>
-              Conte o nome da escola, a cidade e quais anos você quer atender. Respondemos em até dois dias úteis.
+          <div>
+            <p className="overline" style={{ color: 'var(--white)' }}>
+              Vamos conversar
             </p>
+            <h2 style={{ marginTop: 12 }}>Leve a CuriosIA para a sua escola</h2>
+            <p>Conte o nome da escola, a cidade e quais anos você quer atender. Respondemos em até dois dias úteis.</p>
           </div>
-          <div className="stack">
-            <a className="btn btn-big" href={`mailto:${CONTACT_EMAIL}?subject=CuriosIA%20na%20minha%20escola`}>
-              Escrever para {CONTACT_EMAIL}
+          <div>
+            <a className="btn btn-white btn-big" href={`mailto:${CONTACT_EMAIL}?subject=CuriosIA%20na%20minha%20escola`}>
+              Escrever para {CONTACT_EMAIL} <IconChevron />
             </a>
           </div>
         </div>

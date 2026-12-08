@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Bipo } from '@/components/Bipo';
+import { Lume } from '@/components/Lume';
 import { ProgressBar } from '@/components/Avatar';
 import { CourseCover } from '@/components/CourseCard';
 import { IconStar } from '@/components/Icons';
@@ -24,7 +24,7 @@ export default async function StudentHome() {
   return (
     <>
       <section className="welcome">
-        <Bipo size={140} mood="happy" bob />
+        <Lume pose="principal" size={170} />
         <div>
           <h1>Oi, {name}!</h1>
           {next ? (
@@ -33,7 +33,7 @@ export default async function StudentHome() {
                 Sua próxima aula é <strong>{next.title}</strong>. Leva uns {next.minutes} minutos.
               </p>
               <div className="row">
-                <Link href={`/student/play/${current.id}/${next.id}`} className="btn btn-orange btn-big">
+                <Link href={`/student/play/${current.id}/${next.id}`} className="btn btn-sun btn-big">
                   {progress?.completedLessons.length ? 'Continuar' : 'Começar a primeira aula'}
                 </Link>
                 <Link href={`/student/courses/${current.id}`} className="btn btn-light btn-big">
@@ -47,7 +47,7 @@ export default async function StudentHome() {
               )}
             </>
           ) : current ? (
-            <p>Você terminou {current.title}! O Bipo está orgulhoso. Que tal rever suas descobertas?</p>
+            <p>Você terminou {current.title}! A Lume está orgulhosa. Que tal rever suas descobertas?</p>
           ) : (
             <p>Ainda não tem nenhum curso aqui. Peça para quem criou sua conta liberar um curso.</p>
           )}
@@ -69,7 +69,7 @@ export default async function StudentHome() {
                     <span className="meta">
                       {p.completedLessons.length} de {c.manifest?.lessons.length ?? 0} aulas
                     </span>
-                    <ProgressBar value={pct} label={`${pct}% de ${c.title}`} tone="orange" />
+                    <ProgressBar value={pct} label={`${pct}% de ${c.title}`} />
                   </div>
                 </Link>
               );
@@ -110,7 +110,7 @@ export default async function StudentHome() {
           <div className="course-grid">
             {soon.map((c) => (
               <div key={c.id} className="course-card" style={{ opacity: 0.85 }}>
-                <CourseCover course={c} size={72} />
+                <CourseCover course={c} />
                 <div className="body">
                   <span className="tag tag-soon">Em breve</span>
                   <h3>{c.title}</h3>

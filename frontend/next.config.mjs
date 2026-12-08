@@ -30,6 +30,8 @@ const config = {
   //   On Windows, standalone mode fails without permission to create symlinks.
   output: staticDemo ? 'export' : process.env.NEXT_STANDALONE === 'true' ? 'standalone' : undefined,
   basePath: basePath || undefined,
+  // lib/asset.ts prefixes files in public/ with it (plain <img> tags do not get the base path)
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   trailingSlash: staticDemo,
   // monorepo: trace dependencies from the repository root
   outputFileTracingRoot: root,

@@ -119,7 +119,7 @@ const nextId = (prefix: string) => `${prefix}-${++db.seq}`;
 const byId = (id: string) => db.students.find((s) => s.id === id);
 
 function tempPassword() {
-  const words = ['robo', 'pixel', 'bipo', 'cometa', 'faisca', 'orbita'];
+  const words = ['robo', 'pixel', 'lume', 'cometa', 'faisca', 'orbita'];
   return `${words[Math.floor(Math.random() * words.length)]}${Math.floor(1000 + Math.random() * 9000)}`;
 }
 

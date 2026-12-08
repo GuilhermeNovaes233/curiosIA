@@ -1,107 +1,227 @@
 import Link from 'next/link';
-import { TeachBipo } from '@/components/TeachBipo';
 import { CourseCard } from '@/components/CourseCard';
-import { Bipo } from '@/components/Bipo';
+import { IconBook, IconChevron, IconHome, IconLeaf, IconSchool, IconShield, IconUsers } from '@/components/Icons';
 import { COURSES } from '@/lib/catalog';
 
+const PILLARS = [
+  { icon: <IconBook />, tone: 'blue', title: 'Cursos', text: 'Aulas de 15 a 25 minutos em que a criança ensina uma IA e descobre como ela funciona.', link: 'Explorar cursos', href: '/courses' },
+  { icon: <IconSchool />, tone: 'green', title: 'Escolas', text: 'Painel do professor, logins sem e-mail e roteiro de conversa para cada aula.', link: 'Conhecer o programa', href: '/schools' },
+  { icon: <IconHome />, tone: 'pink', title: 'Famílias', text: 'Você cria a conta do seu filho e acompanha cada descoberta que ele faz.', link: 'Ver os planos', href: '/pricing' },
+  { icon: <IconShield />, tone: 'orange', title: 'Segurança', text: 'Sem anúncios, sem chat com desconhecidos e dados guardados no Brasil.', link: 'Ler a política', href: '/privacy' },
+];
+
+const AUDIENCE = [
+  {
+    icon: <IconHome size={34} />,
+    title: 'Famílias',
+    text: 'Seu filho entra com nome de usuário e senha, sem e-mail nem celular. Você acompanha cada aula pelo painel.',
+    cta: 'Ver os planos',
+    href: '/pricing',
+    art: 'blue',
+    points: ['Aulas curtas, que cabem numa tarde de semana', 'Andamento de cada aula no painel', 'Sem coleta de dados para publicidade'],
+  },
+  {
+    icon: <IconUsers size={34} />,
+    title: 'Professores',
+    text: 'Crie a turma, imprima os logins e acompanhe quem começou, quem travou e quem terminou cada aula.',
+    cta: 'Começar',
+    href: '/schools',
+    art: 'pink',
+    points: ['Painel da turma, aula por aula', 'Logins criados pelo professor', 'Roteiro com perguntas para a conversa'],
+  },
+  {
+    icon: <IconSchool size={34} />,
+    title: 'Escolas',
+    text: 'Um piloto feito de perto com a coordenação, com relatório do que cada turma descobriu.',
+    cta: 'Falar com a CuriosIA',
+    href: '/schools#contact',
+    art: 'green',
+    points: ['Funciona no navegador do laboratório', 'Pensado para a computação na BNCC', 'Dados dos alunos no Brasil, seguindo a LGPD'],
+  },
+];
+
 export default function HomePage() {
+  const course = COURSES.find((c) => c.status === 'available');
   return (
     <>
       <section className="hero">
         <div className="wrap">
-          <div>
-            <h1>Seu filho não vai só usar IA. Vai entender como ela pensa.</h1>
-            <p className="lede">
-              Aulas interativas em que crianças e adolescentes de 8 a 17 anos ensinam, testam e corrigem uma inteligência
-              artificial. Ninguém decora nada: cada aula termina numa descoberta.
-            </p>
-            <div className="row">
-              <Link href="/courses" className="btn btn-big">
-                Ver os cursos
-              </Link>
-              <Link href="/schools" className="btn btn-light btn-big">
-                Levar para minha escola
-              </Link>
-            </div>
+          <h1>Seu filho já usa IA. Ele também deveria entendê-la.</h1>
+          <p className="lede">
+            A CuriosIA ensina crianças e adolescentes de 8 a 17 anos a entender como a IA aprende, erra e decide, com aulas
+            curtas em que eles mexem antes de ouvir a explicação.
+          </p>
+          <div className="row">
+            <Link href="/pricing" className="btn btn-white btn-big">
+              Comece com seu filho <IconChevron />
+            </Link>
+            <Link href="/schools" className="btn btn-dark btn-big">
+              Leve para a sua escola <IconChevron />
+            </Link>
           </div>
-          <TeachBipo />
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--white)' }}>
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Como é uma aula</h2>
-            <p>A explicação vem depois da curiosidade, nunca antes. Entre 15 e 25 minutos, sem instalar nada.</p>
+      {course && (
+        <section className="news-band">
+          <div className="wrap">
+            <IconLeaf size={34} />
+            <p>
+              <strong>O primeiro curso está no ar: {course.title}.</strong>
+              {course.summary}
+            </p>
+            <Link href={`/courses/${course.id}`} className="btn btn-small">
+              Conhecer o curso <IconChevron />
+            </Link>
           </div>
-          <ol className="steps">
-            <li>
-              <h3>Experimenta</h3>
-              <p>O aluno mexe primeiro: ensina o Bipo com exemplos, aperta botões, vê o que acontece.</p>
-            </li>
-            <li>
-              <h3>Estranha</h3>
-              <p>O Bipo erra de um jeito curioso. Por que ele achou que o carro era fruta? Agora o aluno quer saber.</p>
-            </li>
-            <li>
-              <h3>Descobre</h3>
-              <p>A explicação chega como resposta, e vira uma figurinha no caderno de descobertas.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section">
         <div className="wrap">
-          <div className="section-head">
-            <h2>Cursos</h2>
-            <p>Começamos pelo que toda IA faz: aprender com exemplos. Os próximos cursos chegam ao longo do ano.</p>
+          <div className="intro">
+            <h2 className="two-tone">
+              <span>IA para entender,</span>
+              <br />
+              não só para usar.
+            </h2>
+            <p>
+              A IA chegou à vida das crianças antes de a escola decidir o que elas deveriam saber sobre ela. A CuriosIA fecha essa
+              lacuna com cursos curtos, apoio ao professor e um ambiente seguro para a família.
+            </p>
+          </div>
+          <div className="pillars">
+            {PILLARS.map((p) => (
+              <div key={p.title} className="pillar">
+                <span className={`icon-square sq-${p.tone}`}>{p.icon}</span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <Link href={p.href} className="link-arrow">
+                    {p.link} <IconChevron />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="wrap">
+          <div className="section-row">
+            <h2>Cursos que começam pela curiosidade</h2>
+            <Link href="/courses" className="btn btn-big">
+              Explore todos os cursos <IconChevron />
+            </Link>
           </div>
           <div className="course-grid">
-            {COURSES.map((c) => (
+            {COURSES.slice(0, 3).map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section band">
+      <section className="navy-band">
         <div className="wrap split">
-          <div className="stack">
-            <h2>Para escolas</h2>
-            <p className="muted" style={{ fontSize: '1.1rem' }}>
-              Uma aula de IA pronta para o laboratório de informática, com o professor no controle da turma.
+          <div>
+            <p className="overline" style={{ color: 'var(--white)' }}>
+              Para professores
             </p>
-            <Link href="/schools" className="btn btn-orange">
-              Conhecer o programa para escolas
+            <h2 style={{ marginTop: 12 }}>Prepare a primeira aula sem saber programar</h2>
+            <p>Uma formação curta antes de começar, roteiro de cada aula com perguntas para a conversa e painel com o andamento da turma.</p>
+            <Link href="/schools" className="btn btn-on-dark btn-big" style={{ marginTop: 24 }}>
+              Conhecer o programa <IconChevron />
             </Link>
           </div>
-          <ul className="ticks">
-            <li>Painel do professor com o andamento de cada aluno, aula por aula.</li>
-            <li>Funciona no navegador do laboratório, no Chromebook ou no tablet.</li>
-            <li>Conteúdo pensado para as competências de computação da BNCC.</li>
-            <li>Dados dos alunos guardados no Brasil, seguindo a LGPD.</li>
-          </ul>
+          <div className="steps-art" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap split">
-          <div style={{ justifySelf: 'center' }}>
-            <Bipo size={220} mood="wow" bob />
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Como funciona</h2>
+            <p>Aulas pensadas para quem nunca programou.</p>
           </div>
-          <div className="stack">
-            <h2>Para famílias</h2>
-            <ul className="ticks">
-              <li>Você cria a conta do seu filho e acompanha cada descoberta que ele faz.</li>
-              <li>Sem anúncios, sem chat com desconhecidos, sem coleta de dados para publicidade.</li>
-              <li>Aulas curtas, que cabem numa tarde de semana.</li>
-            </ul>
-            <div className="row">
-              <Link href="/pricing" className="btn">
-                Ver planos
-              </Link>
+          <ul className="stats">
+            <li>
+              <strong>15–25</strong>
+              <span>Minutos por aula</span>
+              <p>A criança mexe primeiro e a explicação vem como resposta à curiosidade.</p>
+            </li>
+            <li>
+              <strong>{course?.manifest?.lessons.length ?? 5}</strong>
+              <span>Aulas no primeiro curso</span>
+              <p>Cada aula termina numa descoberta guardada no caderno do aluno.</p>
+            </li>
+            <li>
+              <strong>0</strong>
+              <span>Anúncios e chats</span>
+              <p>O aluno conversa só com os personagens do curso.</p>
+            </li>
+            <li>
+              <strong>100%</strong>
+              <span>No navegador</span>
+              <p>Computador, Chromebook ou tablet. Nada para instalar.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap audience">
+          {AUDIENCE.map((a) => (
+            <div key={a.title} className="audience-row">
+              <div className="text">
+                {a.icon}
+                <div>
+                  <h2>{a.title}</h2>
+                  <p>{a.text}</p>
+                  <Link href={a.href} className="btn btn-light">
+                    {a.cta} <IconChevron />
+                  </Link>
+                </div>
+              </div>
+              <div className={`art art-${a.art}`}>
+                <ul>
+                  {a.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-band" id="quem-somos">
+        <div className="wrap">
+          <h2>Quem somos</h2>
+          <p>
+            A CuriosIA é uma escola online brasileira de IA para crianças e adolescentes. Criamos os cursos, apoiamos os
+            professores e cuidamos para que a criança aprenda num ambiente seguro: sem anúncios, sem chat e com o mínimo de dados.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap closing">
+          <h2>Comece pelo primeiro curso</h2>
+          <p>Crie a conta do seu filho em dois minutos, ou leve a CuriosIA para as turmas da sua escola.</p>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <Link href="/pricing" className="btn btn-big">
+              Ver os planos <IconChevron />
+            </Link>
+            <Link href="/schools" className="btn btn-dark btn-big">
+              Sou de uma escola <IconChevron />
+            </Link>
           </div>
         </div>
       </section>

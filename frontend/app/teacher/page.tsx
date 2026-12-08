@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PageHead } from '@/components/PortalShell';
 import { ProgressBar } from '@/components/Avatar';
-import { Bipo } from '@/components/Bipo';
+import { IconSchool } from '@/components/Icons';
 import { requireRole } from '@/lib/session';
 import { listClassrooms } from '@/lib/data';
 import { getCourse } from '@/lib/catalog';
@@ -30,7 +30,9 @@ export default async function TeacherHome() {
       />
       {classrooms.length === 0 ? (
         <div className="panel empty">
-          <Bipo size={120} mood="thinking" />
+          <span className="icon-square sq-green">
+            <IconSchool />
+          </span>
           <h2>Crie sua primeira turma</h2>
           <p>Depois é só cadastrar os alunos. Cada um recebe um login simples, sem e-mail.</p>
           <Link href="/teacher/classrooms/new" className="btn">

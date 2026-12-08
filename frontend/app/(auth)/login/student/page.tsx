@@ -17,7 +17,7 @@ export default async function StudentLoginPage({ searchParams }: { searchParams:
   if (home) redirect(safeNext(next) ?? home);
 
   return (
-    <AuthLayout variant="student" title="O Bipo está te esperando!" pitch="Entre para continuar de onde você parou.">
+    <AuthLayout variant="student" title="A Lume está te esperando!" pitch="Entre para continuar de onde você parou.">
       <h1>Oi! Vamos entrar?</h1>
       <p className="lede">Use o nome de usuário e a senha que você recebeu.</p>
       <SignInForm audience="student" next={safeNext(next) ?? undefined} />

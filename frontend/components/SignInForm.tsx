@@ -70,7 +70,7 @@ export function SignInForm({ audience, next }: { audience: 'adult' | 'student'; 
         <span>{copy.password}</span>
         <input className="input" type="password" name="password" autoComplete="current-password" required />
       </label>
-      <SubmitButton className={`btn btn-big${audience === 'student' ? ' btn-orange' : ''}`} pendingText="Entrando…">
+      <SubmitButton className="btn btn-big" pendingText="Entrando…">
         Entrar
       </SubmitButton>
     </form>

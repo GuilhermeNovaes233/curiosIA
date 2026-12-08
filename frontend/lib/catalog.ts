@@ -14,8 +14,8 @@ export interface CatalogCourse {
   title: string;
   summary: string;
   ageRange: [number, number];
-  /** Brand color used on the course card and map. */
-  color: 'purple' | 'orange' | 'yellow' | 'green';
+  /** Accent of the course cover (design-system/tokens.json: blue, green, pink, orange). */
+  color: 'blue' | 'green' | 'pink' | 'orange';
   status: 'available' | 'soon';
   skills: string[];
   manifest?: CourseManifest;
@@ -26,9 +26,9 @@ export const COURSES: CatalogCourse[] = [
     id: teachTheRobot.id,
     title: teachTheRobot.title,
     summary:
-      'O Bipo não sabe nada. Seu filho ensina com exemplos, vê o robô errar quando os exemplos são ruins e descobre por que uma IA pode ser injusta.',
+      'Seu filho ensina uma IA com exemplos, vê ela errar quando os exemplos são ruins e descobre por que uma IA pode ser injusta.',
     ageRange: teachTheRobot.ageRange,
-    color: 'purple',
+    color: 'green',
     status: 'available',
     skills: ['Como uma IA aprende', 'Qualidade dos dados', 'Viés e justiça', 'Treinar, testar, melhorar'],
     manifest: teachTheRobot,
@@ -38,7 +38,7 @@ export const COURSES: CatalogCourse[] = [
     title: 'Como a IA enxerga',
     summary: 'Pixels, padrões e por que um computador confunde um cachorro com um bolinho.',
     ageRange: [9, 13],
-    color: 'orange',
+    color: 'blue',
     status: 'soon',
     skills: ['Imagens viram números', 'Reconhecer padrões', 'Quando a visão falha'],
   },
@@ -47,7 +47,7 @@ export const COURSES: CatalogCourse[] = [
     title: 'Máquinas que conversam',
     summary: 'Como um chatbot escolhe a próxima palavra, e por que ele às vezes inventa respostas com toda a confiança.',
     ageRange: [12, 17],
-    color: 'yellow',
+    color: 'pink',
     status: 'soon',
     skills: ['Prever a próxima palavra', 'Alucinações', 'Perguntar bem'],
   },
@@ -56,7 +56,7 @@ export const COURSES: CatalogCourse[] = [
     title: 'A IA e eu',
     summary: 'Privacidade, deepfakes e decisões automáticas: o que a IA pode decidir sobre você e o que fazer a respeito.',
     ageRange: [13, 17],
-    color: 'green',
+    color: 'orange',
     status: 'soon',
     skills: ['Meus dados', 'Verdadeiro ou gerado?', 'Quem decide?'],
   },
@@ -74,7 +74,7 @@ export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   },
   'more-examples': {
     title: 'Mais exemplos, menos chute',
-    text: 'Com poucos exemplos o robô adivinha. Com muitos e variados, ele acerta mais.',
+    text: 'Com poucos exemplos a IA adivinha. Com muitos e variados, ela acerta mais.',
   },
   'garbage-in-garbage-out': {
     title: 'Lixo entra, lixo sai',

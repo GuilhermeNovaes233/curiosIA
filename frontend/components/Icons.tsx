@@ -51,3 +51,18 @@ export const IconExit = ({ size }: P) => (
 export const IconSound = ({ size }: P) => (
   <svg {...base(size)}><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 8.5q2.5 3.5 0 7" /><path d="M19 6q4 6 0 12" /></svg>
 );
+export const IconChevron = ({ size = 16 }: P) => (
+  <svg {...base(size)} strokeWidth={3}><path d="M9 6l6 6-6 6" /></svg>
+);
+export const IconShield = ({ size }: P) => (
+  <svg {...base(size)}><path d="M12 3l7.5 3v5.5c0 6-7.5 9.5-7.5 9.5s-7.5-3.5-7.5-9.5V6z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg>
+);
+export const IconClock = ({ size }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+);
+export const IconLeaf = ({ size }: P) => (
+  <svg {...base(size)}><path d="M5 19C4 7 19 5 19 5c0 14-13 14-13 14z" /><path d="M5 19c5-7 10-10 10-10" /></svg>
+);
+export const IconMonitor = ({ size }: P) => (
+  <svg {...base(size)}><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M9 20h6M12 16.5V20" /></svg>
+);

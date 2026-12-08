@@ -14,12 +14,13 @@ export default async function StudentPortalLayout({ children }: { children: Reac
   return (
     <div className="kid">
       <header className="kid-bar">
-        <Logo href="/student" />
+        <div className="inner">
+        <Logo href="/student" tone="dark" mascot />
         <nav aria-label="Menu do aluno">
           <NavLink href="/student" exact>
             Início
           </NavLink>
-          <NavLink href="/student/discoveries">Descobertas</NavLink>
+          <NavLink href="/student/discoveries">Meu caderno</NavLink>
         </nav>
         <div className="row" style={{ gap: 10 }}>
           <Avatar name={me?.name ?? session.name} color={me?.avatar} />
@@ -37,6 +38,7 @@ export default async function StudentPortalLayout({ children }: { children: Reac
               </button>
             </form>
           )}
+        </div>
         </div>
       </header>
       <main className="kid-main" id="content">

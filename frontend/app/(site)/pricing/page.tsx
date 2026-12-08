@@ -6,17 +6,23 @@ export const metadata: Metadata = { title: 'Planos' };
 
 export default function PricingPage() {
   return (
-    <section className="section" style={{ paddingTop: 40 }}>
+    <>
+    <section className="hero hero-small">
       <div className="wrap">
-        <div className="section-head">
-          <h1>Planos</h1>
-          <p>Um plano para a família inteira, ou um contrato para a escola. Todos com os cursos completos.</p>
-        </div>
+        <p className="overline" style={{ color: 'var(--white)' }}>
+          Planos
+        </p>
+        <h1 style={{ marginTop: 12 }}>Um plano para a família inteira, ou um contrato para a escola.</h1>
+        <p className="lede">Todos com os cursos completos. Sem anúncios.</p>
+      </div>
+    </section>
+    <section className="section" style={{ paddingTop: 56 }}>
+      <div className="wrap">
         <div className="plans">
           {PLANS.map((p) => (
             <article key={p.id} className={`plan${p.featured ? ' plan-featured' : ''}`}>
               <div className="row">
-                <h2 style={{ fontSize: '1.4rem' }}>{p.name}</h2>
+                <h2>{p.name}</h2>
                 {p.featured && <span className="tag">Mais escolhido</span>}
               </div>
               <p className="price">
@@ -29,11 +35,11 @@ export default function PricingPage() {
                 ))}
               </ul>
               {p.cta.href.startsWith('/') ? (
-                <Link href={p.cta.href} className={`btn${p.featured ? '' : ' btn-light'}`}>
+                <Link href={p.cta.href} className={`btn btn-big${p.featured ? '' : ' btn-light'}`}>
                   {p.cta.label}
                 </Link>
               ) : (
-                <a href={p.cta.href} className={`btn${p.featured ? '' : ' btn-light'}`}>
+                <a href={p.cta.href} className={`btn btn-big${p.featured ? '' : ' btn-light'}`}>
                   {p.cta.label}
                 </a>
               )}
@@ -41,9 +47,8 @@ export default function PricingPage() {
           ))}
         </div>
 
-        <div className="section-head" style={{ marginTop: 72, marginBottom: 20 }}>
+        <div className="split" style={{ marginTop: 96 }} id="faq">
           <h2>Perguntas frequentes</h2>
-        </div>
         <div className="faq">
           <details>
             <summary>A partir de que idade?</summary>
@@ -55,7 +60,7 @@ export default function PricingPage() {
           </details>
           <details>
             <summary>Tem chat ou contato com outras pessoas?</summary>
-            <p>Não. O aluno conversa só com o Bipo, dentro das aulas. Não há chat, comentários nem perfis públicos.</p>
+            <p>Não. O aluno conversa só com os personagens do curso, dentro das aulas. Não há chat, comentários nem perfis públicos.</p>
           </details>
           <details>
             <summary>Quais dados vocês guardam?</summary>
@@ -65,7 +70,9 @@ export default function PricingPage() {
             </p>
           </details>
         </div>
+        </div>
       </div>
     </section>
+    </>
   );
 }

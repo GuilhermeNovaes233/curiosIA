@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { isLessonMessage, type HostMessage, type ProgressEvent } from '@curiosia/contracts';
 import { recordProgressAction } from '@/app/student/actions';
 import { IconCheck, IconExit, IconStar } from './Icons';
-import { Bipo, BipoMark } from './Bipo';
+import { Lume, LumeHead } from './Lume';
 
 export interface Phase {
   title: string;
@@ -78,7 +78,7 @@ export function LessonPlayer(props: Props) {
     <div className="player">
       <header className="player-bar">
         <Link href={props.mapHref} className="player-mission" aria-label={`Voltar à missão ${props.courseTitle}`}>
-          <BipoMark size={40} variant="light" />
+          <LumeHead size={40} />
           <span>
             Fase {props.phaseNumber} de {total}
             <small>{props.lessonTitle}</small>
@@ -104,7 +104,7 @@ export function LessonPlayer(props: Props) {
             <IconStar size={20} /> {foundHere}/{lessonDiscoveries.length}
           </span>
         </span>
-        <Link href={props.mapHref} className="btn player-exit">
+        <Link href={props.mapHref} className="btn btn-light player-exit">
           <IconExit size={22} /> Sair
         </Link>
       </header>
@@ -149,9 +149,9 @@ export function LessonPlayer(props: Props) {
               </Link>
             </div>
           </div>
-          <div className="phase-won-bipo" aria-hidden>
+          <div className="phase-won-lume" aria-hidden>
             <span className="bubble">Bate aqui! Você ensina muito bem.</span>
-            <Bipo size={300} mood="celebrating" bob />
+            <Lume pose="amiga" size={300} />
           </div>
         </div>
       ) : (

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from './Logo';
 import { NavLink } from './NavLink';
 import { IconMenu } from './Icons';
+import { Avatar } from './Avatar';
 import { signOutAction } from '@/lib/actions/auth';
 import { ROLE_HOME, ROLE_LABEL } from '@/lib/roles';
 import { isStaticDemo } from '@/lib/config';
@@ -15,7 +16,7 @@ export interface NavItem {
   exact?: boolean;
 }
 
-/** Layout of the adult portals (guardian, teacher, admin): sidebar on desktop, menu on mobile. */
+/** Layout of the adult portals (guardian, teacher, admin): navy bar on top, menu folded on mobile. */
 export function PortalShell({ session, role, nav, children }: { session: Session; role: Role; nav: NavItem[]; children: React.ReactNode }) {
   const otherPortals = session.roles.filter((r) => r !== role && r !== 'student');
   const links = (
@@ -25,6 +26,11 @@ export function PortalShell({ session, role, nav, children }: { session: Session
           {item.icon}
           {item.label}
         </NavLink>
+      ))}
+      {otherPortals.map((r) => (
+        <Link key={r} href={ROLE_HOME[r]}>
+          Ir para {ROLE_LABEL[r]}
+        </Link>
       ))}
     </>
   );
@@ -39,34 +45,29 @@ export function PortalShell({ session, role, nav, children }: { session: Session
   );
   return (
     <div className="portal">
-      <aside className="sidebar">
-        <Logo href={ROLE_HOME[role]} />
-        <nav aria-label="Menu do portal">{links}</nav>
-        <div className="who">
-          <strong>{session.name}</strong>
-          <span>
-            {ROLE_LABEL[role]}
-            {session.demo ? ' · demonstração' : ''}
+      <header className="app-bar">
+        <div className="inner">
+          <Logo href={ROLE_HOME[role]} tone="dark" />
+          <span className="area-tag">
+            {ROLE_LABEL[role].toUpperCase()}
+            {session.demo ? ' · DEMONSTRAÇÃO' : ''}
           </span>
-          {otherPortals.map((r) => (
-            <Link key={r} href={ROLE_HOME[r]}>
-              Ir para {ROLE_LABEL[r]}
-            </Link>
-          ))}
-          {signOut}
-        </div>
-      </aside>
-      <header className="mobile-bar">
-        <Logo href={ROLE_HOME[role]} />
-        <details>
-          <summary aria-label="Abrir menu">
-            <IconMenu />
-          </summary>
-          <nav aria-label="Menu do portal">
-            {links}
+          <nav aria-label="Menu do portal">{links}</nav>
+          <div className="who">
+            <Avatar name={session.name} color="purple" />
+            <strong>{session.name}</strong>
             {signOut}
-          </nav>
-        </details>
+          </div>
+          <details className="menu">
+            <summary aria-label="Abrir menu">
+              <IconMenu />
+            </summary>
+            <nav aria-label="Menu do portal">
+              {links}
+              {signOut}
+            </nav>
+          </details>
+        </div>
       </header>
       <main className="portal-main" id="content">
         {children}
