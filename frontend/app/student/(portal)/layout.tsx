@@ -15,7 +15,7 @@ export default async function StudentPortalLayout({ children }: { children: Reac
     <div className="kid">
       <header className="kid-bar">
         <div className="inner">
-        <Logo href="/student" tone="dark" mascot />
+        <Logo href="/student" tone="dark" />
         <nav aria-label="Menu do aluno">
           <NavLink href="/student" exact>
             Início
