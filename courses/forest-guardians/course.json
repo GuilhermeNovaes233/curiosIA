@@ -1,14 +1,14 @@
 {
   "id": "forest-guardians",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Guardiões da Floresta",
   "ageRange": [8, 12],
   "bncc": [],
   "lessons": [
-    { "id": "find-the-jaguar", "title": "Ache a onça", "minutes": 20, "discoveries": ["learns-from-examples", "more-examples"] },
-    { "id": "messy-photos", "title": "Fotos bagunçadas", "minutes": 15, "discoveries": ["garbage-in-garbage-out"] },
-    { "id": "black-jaguar", "title": "A onça-preta", "minutes": 20, "discoveries": ["bias", "diversity"] },
-    { "id": "cushion-jaguar", "title": "A onça de almofada", "minutes": 15, "discoveries": ["similar-not-understanding"] },
-    { "id": "your-detector", "title": "Seu detector", "minutes": 25, "discoveries": ["train-test-improve", "people-and-ai"] }
+    { "id": "the-call", "title": "O chamado", "minutes": 15, "discoveries": ["learns-from-examples"] },
+    { "id": "first-search", "title": "A primeira busca", "minutes": 15, "discoveries": ["ai-makes-mistakes"] },
+    { "id": "black-jaguar", "title": "A onça-preta", "minutes": 20, "discoveries": ["missing-examples"] },
+    { "id": "teach-again", "title": "Ensinar de novo", "minutes": 20, "discoveries": ["varied-examples"] },
+    { "id": "the-decision", "title": "A decisão", "minutes": 20, "discoveries": ["people-decide"] }
   ]
 }

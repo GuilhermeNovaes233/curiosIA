@@ -26,11 +26,11 @@ export const COURSES: CatalogCourse[] = [
     id: forestGuardians.id,
     title: forestGuardians.title,
     summary:
-      'As câmeras de um parque tiraram 10 mil fotos. Seu filho ensina a Lume, uma IA, a achar as onças, vê ela errar e descobre por quê.',
+      'A trilha do parque abre amanhã e a onça Estrela anda por aí com o filhote. Seu filho ensina a Lume, uma IA, a achar as onças, confere os erros dela e decide onde fechar a trilha.',
     ageRange: forestGuardians.ageRange,
     color: 'green',
     status: 'available',
-    skills: ['Como uma IA aprende', 'Qualidade dos dados', 'Viés e justiça', 'Atalhos errados', 'Pessoas e IA juntas'],
+    skills: ['Como uma IA aprende', 'Conferir os erros da IA', 'Exemplos que faltam', 'Exemplos variados', 'Pessoas decidem'],
     manifest: forestGuardians,
   },
   {
@@ -70,35 +70,23 @@ export function getCourse(id: string): CatalogCourse | undefined {
 export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   'learns-from-examples': {
     title: 'A IA aprende com exemplos',
-    text: 'Ninguém escreveu regras para a Lume. Ela aprendeu com as fotos que você marcou.',
+    text: 'Ninguém escreveu regras para a Lume. Ela aprendeu com as fotos que você separou.',
   },
-  'more-examples': {
-    title: 'Mais exemplos, menos chute',
-    text: 'Com poucos exemplos a IA chuta. Com mais fotos, e de bichos diferentes, ela acerta.',
+  'ai-makes-mistakes': {
+    title: 'A IA erra, e alguém precisa conferir',
+    text: 'A Lume confundiu uma jaguatirica com uma onça. Você conferiu e achou o erro.',
   },
-  'garbage-in-garbage-out': {
-    title: 'Lixo entra, lixo sai',
-    text: 'Foto borrada, escura ou tampada ensina errado. Antes de treinar uma IA, a gente limpa os dados.',
+  'missing-examples': {
+    title: 'Se falta exemplo, a IA não reconhece',
+    text: 'Todas as onças dos exemplos eram amarelas. Por isso a Lume não reconheceu o filhote de onça-preta.',
   },
-  bias: {
-    title: 'A IA só conhece o que viu',
-    text: 'A Lume nunca tinha visto uma onça-preta e achou que não era onça. Quem fica de fora dos exemplos sai prejudicado.',
+  'varied-examples': {
+    title: 'Bons exemplos são variados',
+    text: 'Com onças de várias cores e bichos escuros que não são onça, a Lume aprendeu a diferença.',
   },
-  diversity: {
-    title: 'Exemplos variados deixam a IA mais justa',
-    text: 'Com fotos de onça-pintada e de onça-preta, a Lume reconhece as duas.',
-  },
-  'similar-not-understanding': {
-    title: 'Parecer não é ser',
-    text: 'A Lume achou que uma almofada com manchas era onça. A IA acha coisas parecidas, mas não entende o que elas são.',
-  },
-  'train-test-improve': {
-    title: 'Treinar, testar, melhorar',
-    text: 'Quem faz IA treina, testa com exemplos novos, encontra os erros e treina de novo.',
-  },
-  'people-and-ai': {
-    title: 'IA e pessoas trabalham juntas',
-    text: 'A IA olha milhares de fotos rapidinho. Quando ela fica em dúvida, uma pessoa confere.',
+  'people-decide': {
+    title: 'A IA ajuda, as pessoas decidem',
+    text: 'A Lume olhou 10 mil fotos. Mas quem juntou as pistas e decidiu foi você.',
   },
 };
 
