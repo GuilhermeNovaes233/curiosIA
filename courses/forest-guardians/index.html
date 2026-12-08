@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardiões da Floresta · CuriosIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Outside the portal (direct link, for testing) the course shows its own bar and map.
+     Inside the portal the platform shows both, so the bar is hidden (body.in-portal). -->
+<header class="course-bar" id="courseBar">
+  <a class="logo" href="#" id="homeLink" aria-label="Guardiões da Floresta, início da missão">Curios<b>IA</b></a>
+  <ol class="phase-dots" id="phaseDots" aria-label="Fases da missão"></ol>
+  <button type="button" class="notebook-btn" id="notebookBtn">Caderno <b id="notebookCount">0</b></button>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<div class="overlay" id="discoveryOverlay" hidden>
+  <div class="discovery-card" role="dialog" aria-modal="true" aria-labelledby="discoveryTitle">
+    <span class="discovery-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="#fff"/></svg></span>
+    <span class="discovery-tag">DESCOBERTA</span>
+    <h2 id="discoveryTitle"></h2>
+    <p id="discoveryText"></p>
+    <button type="button" class="btn btn-sun btn-big" id="discoveryKeep">Guardar no caderno</button>
+  </div>
+</div>
+
+<div class="overlay" id="notebookOverlay" hidden>
+  <div class="notebook" role="dialog" aria-modal="true" aria-labelledby="notebookTitle">
+    <div class="notebook-head"><h2 id="notebookTitle">Caderno de descobertas</h2><button type="button" class="btn btn-light" id="notebookClose">Fechar</button></div>
+    <div class="notebook-pages" id="notebookPages"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

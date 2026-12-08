@@ -34,8 +34,8 @@ export const DEMO_USERS: Record<Role, DemoUser> = {
   admin: { id: 'a-1', username: 'guilherme', name: 'Guilherme', email: 'guilherme@curiosia.com.br', roles: ['admin'] },
 };
 
-const COURSE = 'teach-the-robot';
-const LESSONS = ['bipo-knows-nothing', 'bad-examples', 'unfair-bipo', 'does-it-understand', 'my-classifier'];
+const COURSE = 'forest-guardians';
+const LESSONS = ['find-the-jaguar', 'messy-photos', 'black-jaguar', 'cushion-jaguar', 'your-detector'];
 const DISCOVERIES = [
   ['learns-from-examples', 'more-examples'],
   ['garbage-in-garbage-out'],

@@ -39,5 +39,5 @@ export function age(birthYear: number): number {
 export function studentCourses(student: Student) {
   const ids = new Set(student.progress.map((p) => p.courseId));
   const fromProgress = [...ids].map(getCourse).filter((c): c is CatalogCourse => !!c);
-  return fromProgress.length ? fromProgress : [getCourse('teach-the-robot')!];
+  return fromProgress.length ? fromProgress : [getCourse('forest-guardians')!];
 }

@@ -1,7 +1,7 @@
 import type { CourseManifest } from '@curiosia/contracts';
-import teachTheRobotJson from '../../courses/teach-the-robot/course.json';
+import forestGuardiansJson from '../../courses/forest-guardians/course.json';
 
-const teachTheRobot = teachTheRobotJson as unknown as CourseManifest;
+const forestGuardians = forestGuardiansJson as unknown as CourseManifest;
 
 /**
  * Course catalog shown on the site and in the portals.
@@ -23,15 +23,15 @@ export interface CatalogCourse {
 
 export const COURSES: CatalogCourse[] = [
   {
-    id: teachTheRobot.id,
-    title: teachTheRobot.title,
+    id: forestGuardians.id,
+    title: forestGuardians.title,
     summary:
-      'Seu filho ensina uma IA com exemplos, vê ela errar quando os exemplos são ruins e descobre por que uma IA pode ser injusta.',
-    ageRange: teachTheRobot.ageRange,
+      'As câmeras de um parque tiraram 10 mil fotos. Seu filho ensina a Lume, uma IA, a achar as onças, vê ela errar e descobre por quê.',
+    ageRange: forestGuardians.ageRange,
     color: 'green',
     status: 'available',
-    skills: ['Como uma IA aprende', 'Qualidade dos dados', 'Viés e justiça', 'Treinar, testar, melhorar'],
-    manifest: teachTheRobot,
+    skills: ['Como uma IA aprende', 'Qualidade dos dados', 'Viés e justiça', 'Atalhos errados', 'Pessoas e IA juntas'],
+    manifest: forestGuardians,
   },
   {
     id: 'how-ai-sees',
@@ -70,31 +70,35 @@ export function getCourse(id: string): CatalogCourse | undefined {
 export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   'learns-from-examples': {
     title: 'A IA aprende com exemplos',
-    text: 'Ninguém programa cada resposta. Você mostra exemplos e ela encontra o padrão.',
+    text: 'Ninguém escreveu regras para a Lume. Ela aprendeu com as fotos que você marcou.',
   },
   'more-examples': {
     title: 'Mais exemplos, menos chute',
-    text: 'Com poucos exemplos a IA adivinha. Com muitos e variados, ela acerta mais.',
+    text: 'Com poucos exemplos a IA chuta. Com mais fotos, e de bichos diferentes, ela acerta.',
   },
   'garbage-in-garbage-out': {
     title: 'Lixo entra, lixo sai',
-    text: 'Se os exemplos estão errados, a IA aprende errado, e com toda a confiança.',
+    text: 'Foto borrada, escura ou tampada ensina errado. Antes de treinar uma IA, a gente limpa os dados.',
   },
   bias: {
-    title: 'A IA copia nossos tropeços',
-    text: 'Quando os exemplos deixam gente de fora, a IA trata essas pessoas pior.',
+    title: 'A IA só conhece o que viu',
+    text: 'A Lume nunca tinha visto uma onça-preta e achou que não era onça. Quem fica de fora dos exemplos sai prejudicado.',
   },
   diversity: {
-    title: 'Exemplos de todo mundo',
-    text: 'Uma IA justa precisa aprender com exemplos variados, de pessoas diferentes.',
+    title: 'Exemplos variados deixam a IA mais justa',
+    text: 'Com fotos de onça-pintada e de onça-preta, a Lume reconhece as duas.',
   },
   'similar-not-understanding': {
-    title: 'Parecer não é entender',
-    text: 'A IA acha coisas parecidas. Isso não quer dizer que ela entende o que elas são.',
+    title: 'Parecer não é ser',
+    text: 'A Lume achou que uma almofada com manchas era onça. A IA acha coisas parecidas, mas não entende o que elas são.',
   },
   'train-test-improve': {
     title: 'Treinar, testar, melhorar',
-    text: 'Quem faz IA testa com exemplos novos, encontra os erros e treina de novo.',
+    text: 'Quem faz IA treina, testa com exemplos novos, encontra os erros e treina de novo.',
+  },
+  'people-and-ai': {
+    title: 'IA e pessoas trabalham juntas',
+    text: 'A IA olha milhares de fotos rapidinho. Quando ela fica em dúvida, uma pessoa confere.',
   },
 };
 

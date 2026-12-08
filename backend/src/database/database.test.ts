@@ -125,7 +125,7 @@ describe('database', { skip }, () => {
     const [school] = await db().insert(schema.schools).values({ name: 'Escola', city: 'São Paulo', contactEmail: 'c@e.br' }).returning();
     const [classroom] = await db()
       .insert(schema.classrooms)
-      .values({ schoolId: school.id, name: '5º A', grade: '5º ano', courseId: 'teach-the-robot' })
+      .values({ schoolId: school.id, name: '5º A', grade: '5º ano', courseId: 'forest-guardians' })
       .returning();
     const student = await createStudent('lia.souza');
     const [consent] = await db()
@@ -136,10 +136,10 @@ describe('database', { skip }, () => {
     await db().insert(schema.classroomStudents).values({ classroomId: classroom.id, studentId: student.id });
     await db()
       .insert(schema.lessonProgress)
-      .values({ studentId: student.id, courseId: 'teach-the-robot', lessonId: 'bipo-knows-nothing', completedAt: new Date() });
+      .values({ studentId: student.id, courseId: 'forest-guardians', lessonId: 'find-the-jaguar', completedAt: new Date() });
     await db()
       .insert(schema.discoveries)
-      .values({ studentId: student.id, courseId: 'teach-the-robot', discoveryId: 'bias', lessonId: 'unfair-bipo' });
+      .values({ studentId: student.id, courseId: 'forest-guardians', discoveryId: 'bias', lessonId: 'black-jaguar' });
 
     await db().delete(schema.users).where(eq(schema.users.id, student.id));
 
@@ -158,7 +158,7 @@ describe('database', { skip }, () => {
     const [school] = await db().insert(schema.schools).values({ name: 'Escola', city: 'Campinas', contactEmail: 'c@e.br' }).returning();
     const [classroom] = await db()
       .insert(schema.classrooms)
-      .values({ schoolId: school.id, teacherId: teacher.id, name: '4º B', grade: '4º ano', courseId: 'teach-the-robot' })
+      .values({ schoolId: school.id, teacherId: teacher.id, name: '4º B', grade: '4º ano', courseId: 'forest-guardians' })
       .returning();
 
     assert.equal(await code(db().delete(schema.schools).where(eq(schema.schools.id, school.id))), '23503');
@@ -170,7 +170,7 @@ describe('database', { skip }, () => {
 
   it('records progress once per lesson and discovery', async () => {
     const student = await createStudent('theo');
-    const key = { studentId: student.id, courseId: 'teach-the-robot', lessonId: 'bad-examples' };
+    const key = { studentId: student.id, courseId: 'forest-guardians', lessonId: 'messy-photos' };
     await db().insert(schema.lessonProgress).values({ ...key, state: { step: 1 } });
     await db()
       .insert(schema.lessonProgress)
@@ -183,7 +183,7 @@ describe('database', { skip }, () => {
     assert.equal(rows.length, 1);
     assert.deepEqual(rows[0].state, { step: 2 });
 
-    const discovery = { studentId: student.id, courseId: 'teach-the-robot', discoveryId: 'garbage-in-garbage-out', lessonId: 'bad-examples' };
+    const discovery = { studentId: student.id, courseId: 'forest-guardians', discoveryId: 'garbage-in-garbage-out', lessonId: 'messy-photos' };
     await db().insert(schema.discoveries).values(discovery);
     await db().insert(schema.discoveries).values(discovery).onConflictDoNothing();
     assert.equal((await db().select().from(schema.discoveries)).length, 1);
