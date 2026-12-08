@@ -44,28 +44,41 @@ Regras:
 ## Formato missão (vale para todos os cursos)
 
 Todo curso é uma **missão** e cada aula é uma **fase**, jogadas em ordem. A plataforma já cuida da
-parte de fora: a página da missão (`/student/courses/[courseId]`), a barra roxa do player com as
+parte de fora: a página da missão (`/student/courses/[courseId]`), a barra verde do player com as
 bolinhas das fases e a tela de "Fase vencida!" com as descobertas. O pacote do curso cuida da fase
-em si e deve seguir o mesmo padrão do "Ensine o robô":
+em si e segue o mesmo padrão dos Guardiões da Floresta:
 
-1. **História de abertura (o "vídeo").** Três ou quatro falas curtas do Bipo, com legenda grande,
-   botão para assistir (com voz), "Pular" e "Começar a fase". Nada de texto longo antes da atividade.
-2. **Painel do Bipo à esquerda.** "Fase N de M", o título, a trilha Pergunte → Experimente → Descubra
-   e o Bipo dizendo **uma** instrução, com o botão Ouvir.
+1. **História de abertura (o "vídeo").** Três ou quatro falas curtas dos personagens, com legenda
+   grande, "Ouvir", "Pular" e "Começar a fase". Nada de texto longo antes da atividade.
+2. **Painel da Lume à esquerda.** A Lume, a etiqueta "FASE N: título", as últimas falas (a Lume e o
+   personagem do curso) e os botões Ouvir e Dica.
 3. **Palco no centro.** Uma atividade por vez; o aluno aprende fazendo, errando e testando.
-4. **Barra de baixo.** O andamento ("Descobertas desta fase: 1 de 2") e o botão principal sempre no
-   mesmo canto. Ele não some: fica apagado e explica o que falta.
-5. **Erro não pune.** Bipo confuso e cor laranja, nunca vermelho; dica depois de errar.
-6. **Fora do portal** (link direto, para testes), o próprio curso mostra o mapa das fases no topo e
-   a tela de fase vencida. Dentro do portal, esconde o cabeçalho, porque a plataforma já mostra os dois.
+4. **Barra de baixo.** O andamento numa frase e o botão principal sempre no mesmo canto. Ele não
+   some: fica apagado e diz o que falta.
+5. **Erro não pune.** A Lume confusa e borda laranja, nunca vermelho; a dica aparece depois de errar.
+6. **Descoberta é um cartão.** Quando o aluno descobre algo, um cartão pede "Guardar no caderno";
+   só depois de guardar a aula avisa o portal.
+7. **Fora do portal** (link direto, para testes), o próprio curso mostra a barra com as fases, o
+   caderno, a tela inicial da missão e a tela de fase vencida. Dentro do portal, esconde a barra.
 
-Botões com pelo menos 52 px, textos curtos e o Bipo do componente oficial (`bipoSVG` neste pacote,
-`Bipo` em `frontend/components/Bipo.tsx`).
+Visual: a camada de cursos do design system (`design-system/`, tokens `course-*`): verde-floresta,
+amarelo, creme e Nunito; botões de pelo menos 52 px com degrau embaixo; a Lume nas poses de
+`assets/lume-*.webp`.
 
-## Ensine o robô
+## Guardiões da Floresta
 
-`teach-the-robot/index.html` é o protótipo original em um único arquivo, com o código interno em
-português (fases `f1`–`f5`, descobertas `d1`–`d7`). A ponte com o portal está no bloco
-"plataforma", que traduz esses nomes para os ids do manifesto. Aberto sozinho, fora do portal,
-o arquivo funciona como antes (mapa próprio e `localStorage`). Ele será reescrito em inglês quando
-o Bipo, o caderno e as descobertas forem extraídos para um motor compartilhado.
+`forest-guardians/` é a primeira missão (8 a 12 anos, 5 fases, uns 95 minutos). As câmeras
+escondidas num parque tiraram 10 mil fotos; o aluno ensina a Lume a achar as onças, com a ajuda da
+Jaci, guarda-parque.
+
+| Fase | Atividade | Descobertas |
+|---|---|---|
+| `find-the-jaguar` | marca fotos, testa a Lume, ensina mais exemplos | `learns-from-examples`, `more-examples` |
+| `messy-photos` | joga fora as fotos borradas, escuras ou tampadas | `garbage-in-garbage-out` |
+| `black-jaguar` | prevê o erro da Lume com a onça-preta e ensina exemplos variados | `bias`, `diversity` |
+| `cushion-jaguar` | a almofada com estampa engana a Lume; escolhe o exemplo que corrige | `similar-not-understanding` |
+| `your-detector` | monta o detector e decide a foto em dúvida com a Jaci | `train-test-improve`, `people-and-ai` |
+
+Arquivos: `index.html`, `style.css`, `app.js` (sem build) e `assets/` (fotos das câmeras, a Lume e a
+Jaci em WebP). As fotos dos bichos são ilustrações provisórias, ampliadas de imagens pequenas: troque
+por versões maiores quando houver.

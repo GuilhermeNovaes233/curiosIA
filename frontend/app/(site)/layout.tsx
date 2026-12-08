@@ -56,7 +56,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Cursos">
             <strong>Cursos</strong>
             <Link href="/courses">Todos os cursos</Link>
-            <Link href="/courses/teach-the-robot">O primeiro curso</Link>
+            <Link href="/courses/forest-guardians">Guardiões da Floresta</Link>
           </nav>
           <nav aria-label="Para quem">
             <strong>Para quem</strong>

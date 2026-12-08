@@ -1,5 +1,5 @@
 # Static course packages (HTML, JS, images), versioned by folder:
-#   s3://<bucket>/teach-the-robot/1.0.0/index.html
+#   s3://<bucket>/forest-guardians/1.0.0/index.html
 # The bucket is private; only CloudFront reads it (Origin Access Control).
 
 resource "aws_s3_bucket" "courses" {
