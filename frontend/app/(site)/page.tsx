@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CourseCard } from '@/components/CourseCard';
 import { IconBook, IconChevron, IconHome, IconLeaf, IconSchool, IconShield, IconUsers } from '@/components/Icons';
+import { asset } from '@/lib/asset';
 import { COURSES } from '@/lib/catalog';
 
 const PILLARS = [
@@ -44,7 +45,17 @@ export default function HomePage() {
   const course = COURSES.find((c) => c.status === 'available');
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-home">
+        <img
+          className="hero-photo"
+          src={asset('/photos/hero-alunos.webp')}
+          srcSet={`${asset('/photos/hero-alunos-800.webp')} 800w, ${asset('/photos/hero-alunos.webp')} 1344w`}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          width={1344}
+          height={756}
+          alt="Três alunos sorrindo, de mochila, na biblioteca da escola"
+          fetchPriority="high"
+        />
         <div className="wrap">
           <h1>Seu filho já usa IA. Ele também deveria entendê-la.</h1>
           <p className="lede">
