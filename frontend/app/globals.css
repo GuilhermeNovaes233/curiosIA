@@ -247,12 +247,7 @@ a.course-card:hover { border-color: var(--violet); }
 .navy-band h2 { color: var(--white); }
 .navy-band p { margin-top: 14px; max-width: 54ch; font-weight: 500; }
 .navy-band .split { align-items: center; }
-.steps-art { position: relative; height: 240px; }
-.steps-art i { position: absolute; bottom: 0; width: 18%; background: var(--violet-mid); border-top: 14px solid var(--lavender); }
-.steps-art i:nth-child(1) { left: 8%; height: 24%; }
-.steps-art i:nth-child(2) { left: 30%; height: 46%; }
-.steps-art i:nth-child(3) { left: 52%; height: 70%; }
-.steps-art i:nth-child(4) { left: 74%; height: 94%; border-top-color: var(--band); }
+.band-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
 .stats li { border-left: 2px solid var(--line); padding: 4px 0 4px 22px; display: grid; gap: 8px; align-content: start; }
