@@ -10,7 +10,7 @@
  * notebook and progress in localStorage. */
 
 const COURSE = 'forest-guardians';
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 
 const LESSONS = [
   { id: 'the-call', title: 'O chamado', discoveries: ['learns-from-examples'] },
@@ -22,20 +22,20 @@ const LESSONS = [
 
 const DISCOVERIES = {
   'learns-from-examples': ['A IA aprende com exemplos', 'Ninguém escreveu regras para a Lume. Ela aprendeu com as fotos que você separou.'],
-  'ai-makes-mistakes': ['A IA erra, e alguém precisa conferir', 'A Lume confundiu uma jaguatirica com uma onça. Você conferiu e achou o erro.'],
+  'ai-makes-mistakes': ['A IA erra, e alguém precisa conferir', 'A Lume confundiu um gato com uma onça. Você conferiu e achou o erro.'],
   'missing-examples': ['Se falta exemplo, a IA não reconhece', 'Todas as onças dos exemplos eram amarelas. Por isso a Lume não reconheceu o filhote de onça-preta.'],
-  'varied-examples': ['Bons exemplos são variados', 'Com onças de várias cores e bichos escuros que não são onça, a Lume aprendeu a diferença.'],
+  'varied-examples': ['Bons exemplos são variados', 'Com onças de várias cores e bichos parecidos que não são onça, a Lume aprendeu a diferença.'],
   'people-decide': ['A IA ajuda, as pessoas decidem', 'A Lume olhou 10 mil fotos. Mas quem juntou as pistas e decidiu foi você.'],
 };
 
 const PHOTO = {
   jaguar: 'photo-jaguar', blackJaguar: 'photo-black-jaguar', anteater: 'photo-anteater', capybara: 'photo-capybara',
-  ocelot: 'photo-ocelot', blackDog: 'photo-black-dog', tapir: 'photo-tapir', shadow: 'photo-shadow',
+  cat: 'photo-cat', dog: 'photo-dog', armadillo: 'photo-armadillo', shadow: 'photo-shadow',
   nightPair: 'photo-night-pair', nightPairLit: 'photo-night-pair-lit', cubBlurry: 'photo-cub-blurry',
 };
 const NAME = {
   jaguar: 'onça-pintada', blackJaguar: 'onça-preta', anteater: 'tamanduá-bandeira', capybara: 'capivara',
-  ocelot: 'jaguatirica', blackDog: 'cachorro preto', tapir: 'anta', shadow: 'sombra de uma árvore',
+  cat: 'gato', dog: 'cachorro', armadillo: 'tatu', shadow: 'trilha com sombras de folhas',
   nightPair: 'a onça Estrela e um vulto escuro', nightPairLit: 'a onça Estrela e o filhote de onça-preta', cubBlurry: 'um bicho escuro, tremido',
 };
 
@@ -365,12 +365,12 @@ function theCall() {
   return p;
 }
 
-/* Phase 2, A primeira busca: check Lume's answers. She mistakes an ocelot for a jaguar. */
+/* Phase 2, A primeira busca: check Lume's answers. She mistakes a cat for a jaguar. */
 function firstSearch() {
   const ANSWERS = [
     { id: 'a', kind: 'jaguar', cam: 'CAM 03 · 22:14', says: 'É onça', right: true, estrela: true },
     { id: 'b', kind: 'capybara', cam: 'CAM 04 · 22:50', says: 'Não é onça', right: true },
-    { id: 'c', kind: 'ocelot', cam: 'CAM 06 · 23:31', says: 'É onça', right: false },
+    { id: 'c', kind: 'cat', cam: 'CAM 06 · 23:31', says: 'É onça', right: false },
     { id: 'd', kind: 'anteater', cam: 'CAM 05 · 00:18', says: 'Não é onça', right: true, mirror: true },
     { id: 'e', kind: 'jaguar', cam: 'CAM 08 · 01:02', says: 'É onça', right: true, estrela: true, mirror: true },
     { id: 'f', kind: 'capybara', cam: 'CAM 02 · 01:44', says: 'Não é onça', right: true, mirror: true },
@@ -383,7 +383,7 @@ function firstSearch() {
       ['jaci', 'Que alegria! E o filhote? Não tem sinal dele...'],
       ['jaci', 'Antes de confiar, vamos conferir as respostas da Lume, uma por uma.'],
     ],
-    hintText: 'Dica: tem um gato pintado bem menor que a onça, com listras no pescoço.',
+    hintText: 'Dica: um dos bichos tem listras em vez de pintas e é bem menor que a onça.',
     won: false,
     act(a, v) {
       if (a === 'ok' || a === 'bad') { s.verdict[v] = a; return; }
@@ -400,13 +400,13 @@ function firstSearch() {
         const caught = p.won && !x.right;
         return `<div class="pcard ${check ? 'check' : caught ? 'wrong' : v ? 'labeled' : ''}">
           ${x.estrela ? '<span class="tag-estrela">Estrela</span>' : ''}${cam(x.kind, x)}
-          <div class="verdict"><span class="says">${caught ? 'Jaguatirica' : esc(x.says)}</span>
+          <div class="verdict"><span class="says">${caught ? 'Gato' : esc(x.says)}</span>
             <button type="button" data-a="ok" data-v="${x.id}" aria-pressed="${v === 'ok'}" aria-label="A Lume acertou">Certo</button>
             <button type="button" data-a="bad" data-v="${x.id}" aria-pressed="${v === 'bad'}" aria-label="A Lume errou">Errado</button></div></div>`;
       }).join('');
       let chat = [L('Achei a Estrela! Ela passou nas câmeras 3 e 8!'), J('Que alegria! Mas... e o filhote? Confere se a Lume acertou tudo.')];
       if (s.tried && !p.won) chat.push(J('Olha de novo as bordas laranja. Será que a Lume acertou mesmo?'));
-      if (p.won) chat = [L('Ops! Aquela era uma jaguatirica. Ainda bem que você conferiu.', 'warn'), J('A Estrela apareceu. Mas nem sinal do filhote...')];
+      if (p.won) chat = [L('Ops! Aquele era um gato. Ainda bem que você conferiu.', 'warn'), J('A Estrela apareceu. Mas nem sinal do filhote...')];
       return {
         lume: p.won ? 'pesquisando' : 'entendi',
         chat,
@@ -425,7 +425,7 @@ function firstSearch() {
 function blackJaguar() {
   const s = { step: 'piles', x: 70, y: 30, seen: false, pick: null };
   const OPTIONS = [['dark', 'Onças de pelo escuro'], ['night', 'Fotos tiradas de noite'], ['capy', 'Mais fotos de capivara']];
-  const onCub = () => s.x > 3 && s.x < 42 && s.y > 58 && s.y < 94;
+  const onCub = () => s.x > 16 && s.x < 56 && s.y > 62 && s.y < 97;
   const light = (x, y) => {
     s.x = Math.max(0, Math.min(100, x)); s.y = Math.max(0, Math.min(100, y));
     if (s.seen || !onCub()) return false;
@@ -438,7 +438,7 @@ function blackJaguar() {
       ['jaci', 'Espera. Nesta foto da pilha “não é onça” tem um vulto escuro ao lado da Estrela...'],
       ['jaci', 'Pegue a lanterna. Vamos olhar de perto.'],
     ],
-    hintText: 'Dica: o vulto está no canto de baixo, à esquerda.',
+    hintText: 'Dica: o vulto está embaixo da Estrela, perto do chão.',
     won: false,
     act(a, v) {
       if (a === 'lantern') { s.step = 'lantern'; return; }
@@ -501,80 +501,156 @@ function blackJaguar() {
   return p;
 }
 
-/* Phase 4, Ensinar de novo: Lume now calls everything dark a jaguar. Build a balanced album. */
+/* Phase 4, Ensinar de novo: after learning that a jaguar can be black, Lume calls every animal
+   on the trail a jaguar (even leaf shadows look like spots to her). The student spots her mistakes,
+   then builds the album she studies and tests her again. Her answers come from the album: a look-alike
+   she has never seen as "não é onça" still becomes a jaguar; a kind of jaguar missing from the album
+   is not recognized. So the album only works when it is varied. */
+const LOOKALIKES = ['dog', 'armadillo', 'cat', 'shadow'];
 function teachAgain() {
-  const POOL = [
-    { id: 'a', kind: 'jaguar', cam: 'CAM 03', g: 'spotted', label: 'onça' },
-    { id: 'b', kind: 'blackJaguar', cam: 'CAM 07', g: 'black', label: 'onça-preta' },
-    { id: 'c', kind: 'blackDog', cam: 'CAM 02', g: 'dark', label: 'cachorro' },
-    { id: 'd', kind: 'jaguar', cam: 'CAM 08', g: 'spotted', label: 'onça', mirror: true },
-    { id: 'e', kind: 'tapir', cam: 'CAM 09', g: 'dark', label: 'anta' },
-    { id: 'f', kind: 'capybara', cam: 'CAM 04', g: 'other', label: 'capivara' },
-    { id: 'g', kind: 'blackJaguar', cam: 'CAM 06', g: 'black', label: 'onça-preta', mirror: true },
-    { id: 'h', kind: 'shadow', cam: 'CAM 05', g: 'dark', label: 'sombra' },
-    { id: 'i', kind: 'ocelot', cam: 'CAM 01', g: 'other', label: 'jaguatirica' },
-    { id: 'j', kind: 'anteater', cam: 'CAM 10', g: 'other', label: 'tamanduá' },
+  const OVERDO = [
+    { id: 'dog', kind: 'dog', cam: 'CAM 02 · 03:40', jaguar: false },
+    { id: 'armadillo', kind: 'armadillo', cam: 'CAM 09 · 04:05', jaguar: false },
+    { id: 'black', kind: 'blackJaguar', cam: 'CAM 07 · 04:12', jaguar: true },
+    { id: 'shadow', kind: 'shadow', cam: 'CAM 05 · 04:22', jaguar: false },
+    { id: 'cat', kind: 'cat', cam: 'CAM 06 · 04:31', jaguar: false },
   ];
-  const GOALS = [['spotted', 'Onças-pintadas', 2, 'sun'], ['black', 'Onças-pretas', 2, 'ink'], ['dark', 'Escuros que não são onça', 3, 'leaf']];
-  const TESTS = [{ kind: 'blackDog', cam: 'CAM 02 · 03:40' }, { kind: 'tapir', cam: 'CAM 09 · 04:05' }, { kind: 'shadow', cam: 'CAM 05 · 04:22' }];
-  const s = { step: 'overdo', on: {} };
-  const count = (g) => POOL.filter((x) => x.g === g && s.on[x.id]).length;
-  const ready = () => GOALS.every(([g, , need]) => count(g) >= need);
+  const POOL = [
+    { id: 'p1', kind: 'jaguar', g: 'spotted' }, { id: 'p2', kind: 'blackJaguar', g: 'black' },
+    { id: 'p3', kind: 'dog', g: 'dog' }, { id: 'p4', kind: 'capybara', g: 'capybara' },
+    { id: 'p5', kind: 'jaguar', g: 'spotted', mirror: true }, { id: 'p6', kind: 'armadillo', g: 'armadillo' },
+    { id: 'p7', kind: 'shadow', g: 'shadow' }, { id: 'p8', kind: 'blackJaguar', g: 'black', mirror: true },
+    { id: 'p9', kind: 'cat', g: 'cat' }, { id: 'p10', kind: 'anteater', g: 'anteater' },
+  ];
+  const TESTS = [
+    { kind: 'jaguar', g: 'spotted', jaguar: true }, { kind: 'blackJaguar', g: 'black', jaguar: true },
+    { kind: 'dog', g: 'dog', jaguar: false }, { kind: 'armadillo', g: 'armadillo', jaguar: false },
+    { kind: 'cat', g: 'cat', jaguar: false }, { kind: 'shadow', g: 'shadow', jaguar: false },
+  ];
+  const s = { step: 'overdo', flag: {}, tried: false, on: {}, result: null, runs: 0 };
+  const has = (g) => POOL.some((x) => s.on[x.id] && x.g === g);
+  const count = (pred) => POOL.filter((x) => s.on[x.id] && pred(x)).length;
+  /** Whether Lume gets a test photo right: only if the album shows her that kind of photo. */
+  const answer = (t) => has(t.g);
+  const flagsRight = () => OVERDO.every((x) => !!s.flag[x.id] === !x.jaguar);
   const p = {
     story: [
       ['jaci', 'Colocamos fotos de onça-preta nos exemplos. A Lume já reconhece o filhote.'],
-      ['lume', 'Aprendi! Agora eu vejo onça em todo canto!', 'entendi'],
+      ['lume', 'Aprendi! Onça pode ser amarela ou preta. Agora vejo onça em todo canto!', 'entendi'],
       ['jaci', 'Hum... em todo canto? Vamos ver o que ela anda achando.'],
     ],
-    hintText: 'Dica: ponha bichos escuros que NÃO são onça, para ela aprender a diferença.',
+    hintText: 'Dica: a onça-preta é a única onça de verdade. Os outros quatro são engano da Lume.',
     won: false,
     act(a, v) {
-      if (a === 'album') { s.step = 'album'; return; }
-      if (a === 'toggle') { s.on[v] = !s.on[v]; return; }
-      if (a === 'retest' && ready()) { s.step = 'retest'; discover('varied-examples'); p.won = true; }
+      if (a === 'flag') { s.flag[v] = !s.flag[v]; return; }
+      if (a === 'flagged') {
+        if (flagsRight()) { s.step = 'album'; s.tried = false; p.hint = false; p.hintText = 'Dica: ponha no álbum os bichos que a Lume confundiu, como exemplos de “não é onça”.'; }
+        else s.tried = true;
+        return;
+      }
+      if (a === 'toggle') { s.on[v] = !s.on[v]; s.result = null; return; }
+      if (a === 'test' && count(() => true)) {
+        s.runs++;
+        s.result = TESTS.map(answer);
+        if (s.result.every(Boolean)) { discover('varied-examples'); p.won = true; }
+      }
     },
     view() {
-      if (s.step !== 'album') {
-        const done = s.step === 'retest';
-        const cards = TESTS.map((t) => `<div class="pcard ${done ? 'right' : 'wrong'}">${cam(t.kind, t)}
-          <div class="guess">A Lume acha que... <b>${done ? 'Não é onça' : 'É onça!'}</b><span class="mark ${done ? 'ok' : 'no'}" aria-label="${done ? 'certo' : 'errado'}">${done ? '✓' : '✗'}</span></div><span class="label">${esc(NAME[t.kind])}</span></div>`).join('');
+      if (s.step === 'overdo') {
+        const n = OVERDO.filter((x) => s.flag[x.id]).length;
+        const cards = OVERDO.map((x) => {
+          const f = !!s.flag[x.id];
+          const check = s.tried && f !== !x.jaguar;
+          return `<button type="button" class="pcard flag-card ${check ? 'check' : f ? 'flagged' : ''}" data-a="flag" data-v="${x.id}" aria-pressed="${f}">
+            ${cam(x.kind, x)}<span class="guess">A Lume diz: <b>É onça!</b></span><span class="flag-mark">${f ? '✗ Errou' : 'Toque se ela errou'}</span></button>`;
+        }).join('');
         return {
-          lume: done ? 'entendi' : 'pesquisando',
-          chat: done ? [L('Cachorro, anta e sombra: nada de onça!'), J('Agora sim. Com exemplos variados, ela acerta.')] : [L('Aprendi a onça-preta! Agora vejo onça em todo canto!'), J('Ih, exagerou: cachorro, anta e até sombra viraram onça.')],
-          stage: `${stageHead(done ? 'Teste de novo' : 'A Lume exagerou', done ? 'As mesmas fotos, depois do álbum novo.' : 'Ela só viu onças-pretas como exemplo de coisa escura.')}
-            <div class="grid" style="--min:220px">${cards}</div>${done ? discoveryBox('varied-examples') : ''}`,
-          msg: done ? 'Fase vencida! Seus exemplos ficaram variados.' : 'Tudo que é escuro virou onça para a Lume.',
-          tone: done ? 'ok' : 'warn',
-          button: done ? null : { a: 'album', label: 'Montar um álbum equilibrado', sun: true },
+          lume: 'entendi',
+          chat: s.tried ? [J('Quase! Olhe de novo as bordas laranja.'), L('Mas todos andam de quatro patas...', 'note')] : [L('Achei 5 onças na trilha! Todas são onça!'), J('Será? Toque nas fotos em que a Lume errou.')],
+          stage: `${stageHead('A Lume exagerou', 'Ela chamou todas estas fotos de onça. Toque nas que estão erradas.', `${n} marcadas`)}
+            <div class="grid" style="--min:200px">${cards}</div>`,
+          msg: s.tried ? 'Alguma marcação não bate. Confira as bordas laranja.' : n ? `Você marcou ${n} ${n === 1 ? 'erro' : 'erros'}.` : 'Toque nas fotos em que a Lume errou.',
+          tone: s.tried ? 'warn' : '',
+          button: { a: 'flagged', label: n ? 'Mostrar para a Jaci' : 'Marque os erros', off: !n, sun: !!n },
         };
       }
-      const pool = POOL.map((x) => `<button type="button" class="album-photo" data-a="toggle" data-v="${x.id}" aria-pressed="${!!s.on[x.id]}">${cam(x.kind, x)}<span>${esc(x.label)}</span></button>`).join('');
-      const goals = GOALS.map(([g, t, need, color]) => {
-        const n = Math.min(count(g), need);
-        return `<div class="goal"><div><span>${t}</span><span>${n} de ${need}</span></div><div class="goal-track"><div class="goal-fill ${color}" style="width:${Math.round((n / need) * 100)}%"></div></div></div>`;
+      const pool = POOL.map((x) => `<button type="button" class="album-photo" data-a="toggle" data-v="${x.id}" aria-pressed="${!!s.on[x.id]}">${cam(x.kind, x)}<span>${esc(NAME[x.kind])}</span><span class="album-tag ${x.g === 'spotted' || x.g === 'black' ? 'yes' : 'no'}">${x.g === 'spotted' || x.g === 'black' ? 'é onça' : 'não é onça'}</span></button>`).join('');
+      const spotted = count((x) => x.g === 'spotted');
+      const black = count((x) => x.g === 'black');
+      const look = count((x) => LOOKALIKES.includes(x.g));
+      const other = count((x) => x.g === 'capybara' || x.g === 'anteater');
+      const total = spotted + black + look + other;
+      const tests = TESTS.map((t, k) => {
+        const r = s.result && s.result[k];
+        const said = s.result ? ((t.jaguar ? r : !r) ? 'É onça' : 'Não é onça') : '?';
+        return `<div class="test-mini ${s.result ? (r ? 'right' : 'wrong') : ''}">${cam(t.kind, { cam: 'TESTE', mirror: true })}<span>${said}${s.result ? (r ? ' ✓' : ' ✗') : ''}</span></div>`;
       }).join('');
+      const score = s.result ? s.result.filter(Boolean).length : 0;
+      let chat = [J('Escolha as fotos que a Lume vai estudar. Depois teste.'), L('Quanto mais variado, melhor eu aprendo!')];
+      if (s.result && !p.won) {
+        const missed = TESTS.filter((t, k) => !s.result[k]);
+        const lookMiss = missed.filter((t) => !t.jaguar).map((t) => NAME[t.kind]);
+        const jagMiss = missed.filter((t) => t.jaguar).map((t) => NAME[t.kind]);
+        chat = [L(lookMiss.length ? `Eu nunca vi ${lookMiss.join(', ')} como “não é onça”. Achei que era onça!` : `Não reconheci: ${jagMiss.join(', ')}. Faltou exemplo!`, 'warn'), J('Ajuste o álbum e teste de novo.')];
+      }
+      if (p.won) chat = [L('Cachorro, tatu, gato e sombra: nada de onça! E as onças eu reconheço.'), J('Agora sim. Com exemplos variados, ela acerta.')];
       return {
-        lume: ready() ? 'principal' : 'analisando',
-        chat: [J('Monte um álbum com onças de várias cores e outros bichos escuros.'), L('Assim eu vejo a diferença entre escuro e onça!')],
-        stage: `${stageHead('Monte um álbum equilibrado', 'Escolha as fotos que a Lume vai estudar.')}
-          <div class="album"><div class="album-pool">${pool}</div><div class="album-goals"><h3>Álbum equilibrado</h3>${goals}<p>Toque nas fotos para pôr ou tirar do álbum.</p></div></div>`,
-        msg: ready() ? 'Álbum pronto! Teste a Lume de novo.' : 'Complete as três metas do álbum.',
-        tone: '',
-        button: { a: 'retest', label: ready() ? 'Testar de novo' : 'Complete o álbum', off: !ready(), sun: ready() },
+        lume: p.won ? 'entendi' : s.result ? 'pesquisando' : total ? 'analisando' : 'principal',
+        chat,
+        stage: `${stageHead('Monte o álbum da Lume e teste', 'Toque nas fotos para pôr ou tirar do álbum.', `${total} no álbum`)}
+          <div class="album"><div class="album-pool">${pool}</div>
+            <div class="album-goals"><h3>Álbum da Lume</h3>
+              <div class="album-count"><span>Onças-pintadas</span><b>${spotted}</b></div>
+              <div class="album-count"><span>Onças-pretas</span><b>${black}</b></div>
+              <div class="album-count"><span>Parecidos que não são onça</span><b>${look}</b></div>
+              <div class="album-count"><span>Outros bichos</span><b>${other}</b></div>
+            </div></div>
+          <div class="test-strip"><h3>Teste da Lume${s.result ? `: acertou ${score} de ${TESTS.length}` : ''}</h3><div class="test-row">${tests}</div></div>
+          ${p.won ? discoveryBox('varied-examples') : ''}`,
+        msg: p.won ? 'Fase vencida! Seus exemplos ficaram variados.' : s.result ? `A Lume acertou ${score} de ${TESTS.length}. Ajuste o álbum e teste de novo.` : total ? 'Quando quiser, teste a Lume com fotos novas.' : 'Comece pondo fotos no álbum.',
+        tone: p.won ? 'ok' : s.result ? 'warn' : '',
+        button: p.won ? null : { a: 'test', label: s.runs && !s.result ? 'Testar de novo' : 'Testar a Lume', off: !total || !!s.result, sun: !!total && !s.result },
       };
     },
   };
   return p;
 }
 
-/* Phase 5, A decisão: a blurry photo at dawn. Collect clues, close the right stretch, name the cub. */
+/* Phase 5, A decisão: a blurry photo at dawn and Lume is not sure. The student solves three clues
+   (footprint, size, camera on the map), watches Lume's certainty grow, decides which stretch of the
+   trail to close and names the cub. */
 function theDecision() {
-  const CLUES = [['tracks', 'Pegadas', 'Pegadas pequenas de onça na lama, perto da ponte.'], ['size', 'Tamanho', 'O bicho tem metade do tamanho da Estrela.'], ['place', 'Local', 'Câmera 7, na trilha do rio, às 5h40.']];
-  const TRAILS = [['river', 'Trilha do rio', 150, 196], ['forest', 'Trilha da mata', 40, 70], ['falls', 'Trilha da cachoeira', 250, 70]];
+  const PAW_JAGUAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 52c14 0 26 10 26 24 0 10-8 14-14 12-5-2-8-4-12-4s-7 2-12 4c-6 2-14-2-14-12 0-14 12-24 26-24z" fill="#6B4A2B"/><ellipse cx="22" cy="42" rx="8" ry="10" fill="#6B4A2B"/><ellipse cx="38" cy="26" rx="8" ry="11" fill="#6B4A2B"/><ellipse cx="62" cy="26" rx="8" ry="11" fill="#6B4A2B"/><ellipse cx="78" cy="42" rx="8" ry="10" fill="#6B4A2B"/></svg>';
+  const PAW_DOG = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50c12 0 22 10 22 22 0 9-6 14-12 13-4-1-6-3-10-3s-6 2-10 3c-6 1-12-4-12-13 0-12 10-22 22-22z" fill="#6B4A2B"/><ellipse cx="26" cy="44" rx="7" ry="9" fill="#6B4A2B"/><ellipse cx="41" cy="30" rx="7" ry="10" fill="#6B4A2B"/><ellipse cx="59" cy="30" rx="7" ry="10" fill="#6B4A2B"/><ellipse cx="74" cy="44" rx="7" ry="9" fill="#6B4A2B"/><g stroke="#6B4A2B" stroke-width="4" stroke-linecap="round"><path d="M24 32l-2-6M41 17v-6M59 17v-6M76 32l2-6"/></g></svg>';
+  const CLUES = [
+    {
+      id: 'tracks', title: 'Pegadas', gain: 15,
+      q: 'Na lama, perto da câmera 7, tinha esta pegada. De quem ela é?',
+      art: `<div class="paw found">${PAW_JAGUAR}</div>`,
+      options: [['jaguar', `<span class="paw">${PAW_JAGUAR}</span>Onça: dedos redondos, sem marca de unha`], ['dog', `<span class="paw">${PAW_DOG}</span>Cachorro: marca de unha na frente dos dedos`]],
+      right: 'jaguar', wrong: 'Olhe a pegada da lama: tem marca de unha?', done: 'Pegada de onça, sem marca de unha.',
+    },
+    {
+      id: 'size', title: 'Tamanho', gain: 15,
+      q: 'A pegada da lama mede 5 cm. A pegada da Estrela mede 10 cm. Então o bicho é...',
+      art: '<div class="sizes"><span style="--s:50px">5 cm</span><span style="--s:100px">10 cm · Estrela</span></div>',
+      options: [['cub', 'Um filhote, com metade do tamanho da Estrela'], ['adult', 'Uma onça adulta, do tamanho da Estrela']],
+      right: 'cub', wrong: '5 cm é metade de 10 cm. É do tamanho de um adulto?', done: 'Metade do tamanho da Estrela: é um filhote.',
+    },
+    {
+      id: 'place', title: 'Local', gain: 10,
+      q: 'A foto veio da câmera 7. Toque nela no mapa: em que trilha ela fica?',
+      map: true, right: 'c7', wrong: 'Essa é outra câmera. Procure o número 7.', done: 'A câmera 7 fica na trilha do rio.',
+    },
+  ];
+  const CAMS = [['c3', '3', 118, 70], ['c7', '7', 196, 182], ['c8', '8', 300, 96]];
+  const TRAILS = [['river', 'Trilha do rio', 70, 238], ['forest', 'Trilha da mata', 60, 120], ['falls', 'Trilha da cachoeira', 300, 150]];
   const NAMES = ['Breu', 'Tupã', 'Noite', 'Pipoca'];
   const MAP = '<svg aria-hidden="true" viewBox="0 0 420 300"><rect width="420" height="300" rx="16" fill="#CFE6B8"/><path d="M0 210 Q90 190 160 220 Q250 260 420 230 L420 262 Q250 290 160 250 Q90 222 0 242Z" fill="#7CC4E4"/><path d="M300 0 Q300 60 330 90 L345 88 Q318 56 318 0Z" fill="#7CC4E4"/><g fill="#7FB26A"><circle cx="60" cy="60" r="26"/><circle cx="95" cy="40" r="20"/><circle cx="370" cy="150" r="24"/><circle cx="230" cy="40" r="22"/><circle cx="200" cy="140" r="18"/></g><path d="M40 285 Q120 200 210 170 Q280 150 330 90" fill="none" stroke="#E8D3A6" stroke-width="16" stroke-linecap="round"/><path d="M210 170 Q160 110 120 40" fill="none" stroke="#E8D3A6" stroke-width="16" stroke-linecap="round"/><rect x="118" y="214" width="46" height="14" rx="4" fill="#8A5A30"/></svg>';
-  const s = { step: 'decide', open: {}, trail: null };
-  const allClues = () => CLUES.every(([id]) => s.open[id]);
+  const pos = (x, y) => `left:${(x / 420) * 100}%;top:${(y / 300) * 100}%`;
+  const s = { step: 'clues', open: 'tracks', pick: {}, solved: {}, trail: null };
+  const certainty = () => 55 + CLUES.reduce((n, c) => n + (s.solved[c.id] ? c.gain : 0), 0);
+  const allSolved = () => CLUES.every((c) => s.solved[c.id]);
   const p = {
     story: [
       ['jaci', 'Amanheceu. A trilha abre daqui a pouco.'],
@@ -582,34 +658,73 @@ function theDecision() {
       ['lume', 'Acho que é o filhote... mas não tenho certeza.', 'pesquisando'],
       ['jaci', 'Quando a Lume não tem certeza, quem decide somos nós. Vamos juntar as pistas.'],
     ],
-    hintText: 'Dica: em que trilha fica a câmera 7?',
+    hintText: 'Dica: resolva as pistas uma por uma. Cada pista deixa a Lume mais segura.',
     won: false,
     act(a, v) {
-      if (a === 'clue') { s.open[v] = true; return; }
+      if (a === 'open') { s.open = v; return; }
+      if (a === 'answer' || a === 'cam') {
+        const c = CLUES.find((x) => x.id === s.open);
+        if (!c || s.solved[c.id]) return;
+        s.pick[c.id] = v;
+        if (v === c.right) {
+          s.solved[c.id] = true;
+          const next = CLUES.find((x) => !s.solved[x.id]);
+          s.open = next ? next.id : null;
+        }
+        return;
+      }
+      if (a === 'decide' && allSolved()) { s.step = 'decide'; p.hint = false; p.hintText = 'Dica: feche o trecho onde fica a câmera 7.'; return; }
       if (a === 'trail') { s.trail = v; return; }
-      if (a === 'close' && allClues() && s.trail === 'river') { s.step = 'name'; p.hintText = ''; return; }
+      if (a === 'close' && s.trail === 'river') { s.step = 'name'; p.hintText = ''; return; }
       if (a === 'name' && s.step === 'name') {
         cubName = v; persist();
         if (!p.won) { discover('people-decide'); p.won = true; }
       }
     },
     view() {
+      const meter = `<div class="certainty" role="img" aria-label="A Lume tem ${certainty()}% de certeza"><span>A Lume tem certeza de que é o filhote:</span><div class="certainty-track"><div class="certainty-fill" style="width:${certainty()}%"></div></div><b>${certainty()}%</b></div>`;
+      const mapCams = (clickable) => CAMS.map(([id, n, x, y]) => {
+        const st = s.pick.place === id ? (id === 'c7' ? 'right' : 'tried') : '';
+        return clickable
+          ? `<button type="button" class="cam-pin ${st}" data-a="cam" data-v="${id}" aria-label="Câmera ${n}" style="${pos(x, y)}">${n}</button>`
+          : `<span class="cam-pin ${id === 'c7' ? 'right' : ''}" style="${pos(x, y)}" aria-hidden="true">${n}</span>`;
+      }).join('');
+      if (s.step === 'clues') {
+        const list = CLUES.map((c) => `<button type="button" class="clue ${s.solved[c.id] ? 'open' : ''} ${s.open === c.id ? 'current' : ''}" data-a="open" data-v="${c.id}" aria-pressed="${s.open === c.id}"><b>${s.solved[c.id] ? '✓' : '?'} ${c.title}</b><span>${s.solved[c.id] ? c.done : 'Pista para resolver'}</span></button>`).join('');
+        const c = CLUES.find((x) => x.id === s.open);
+        let task = '<div class="clue-task done"><p class="question">Todas as pistas resolvidas!</p><p>Agora é com você: qual trecho da trilha fechar?</p></div>';
+        if (c && !s.solved[c.id]) {
+          const picked = s.pick[c.id];
+          const body = c.map
+            ? `<div class="map">${MAP}${mapCams(true)}</div>`
+            : `${c.art}<div class="options-list">${c.options.map(([id, t]) => `<button type="button" class="option-line ${picked === id ? (id === c.right ? 'right' : 'tried') : ''}" data-a="answer" data-v="${id}" aria-pressed="${picked === id}">${t}</button>`).join('')}</div>`;
+          task = `<div class="clue-task"><h3>Pista: ${c.title}</h3><p class="question">${c.q}</p>${body}${picked && picked !== c.right ? `<p class="note-warn">${c.wrong}</p>` : ''}</div>`;
+        }
+        return {
+          lume: allSolved() ? 'entendi' : 'pesquisando',
+          chat: allSolved() ? [L('Com as suas pistas, agora tenho 95% de certeza: é o filhote!'), J('A Lume ajudou. Mas quem decide o que fazer é você.')] : [J('Amanheceu. Chegou uma foto nova, tremida.'), L('Acho que é o filhote, mas não tenho certeza.', 'note')],
+          stage: `${stageHead('Junte as pistas', 'A trilha abre daqui a pouco. Resolva as três pistas.')}
+            ${meter}
+            <div class="decide"><div class="decide-clues">${cam('cubBlurry', { cam: 'CAM 07 · 05:40' })}${list}</div><div class="decide-map">${task}</div></div>`,
+          msg: allSolved() ? 'Pistas resolvidas! Hora de decidir.' : `Pistas resolvidas: ${CLUES.filter((x) => s.solved[x.id]).length} de ${CLUES.length}.`,
+          tone: '',
+          button: { a: 'decide', label: allSolved() ? 'Decidir o trecho' : 'Resolva as pistas', off: !allSolved(), sun: allSolved() },
+        };
+      }
       if (s.step === 'decide') {
         const right = s.trail === 'river';
-        const clues = CLUES.map(([id, t, txt]) => `<button type="button" class="clue ${s.open[id] ? 'open' : ''}" data-a="clue" data-v="${id}" aria-expanded="${!!s.open[id]}"><b>${s.open[id] ? '✓' : '+'} ${t}</b><span>${s.open[id] ? txt : 'Toque para ver a pista'}</span></button>`).join('');
-        const trails = TRAILS.map(([id, t, x, y]) => `<button type="button" class="trail ${s.trail === id ? (id === 'river' ? 'right' : 'tried') : ''}" data-a="trail" data-v="${id}" aria-pressed="${s.trail === id}" style="left:${(x / 420) * 100}%;top:${(y / 300) * 100}%">${t}</button>`).join('');
-        const chat = [J('Amanheceu. Chegou uma foto nova, tremida.'), L('Acho que é o filhote, mas não tenho certeza.', 'note')];
-        if (allClues()) chat.push(J('Com as pistas, quem decide é você.'));
+        const trails = TRAILS.map(([id, t, x, y]) => `<button type="button" class="trail ${s.trail === id ? (id === 'river' ? 'right' : 'tried') : ''}" data-a="trail" data-v="${id}" aria-pressed="${s.trail === id}" style="${pos(x, y)}">${t}</button>`).join('');
+        const why = { forest: 'A trilha da mata fica longe da câmera 7. A família não passou por lá.', falls: 'A trilha da cachoeira fica do outro lado. As pistas não levam para lá.' };
         return {
-          lume: 'pesquisando',
-          chat,
-          stage: `${stageHead('Junte as pistas e decida', 'A trilha abre daqui a pouco. Qual trecho fechar?')}
-            <div class="decide"><div class="decide-clues">${cam('cubBlurry', { cam: 'CAM 07 · 05:40' })}<h3>Pistas</h3>${clues}</div>
-            <div class="decide-map"><h3>Qual trecho da trilha a Jaci deve fechar?</h3><div class="map">${MAP}${trails}</div>
-            ${s.trail && !right ? '<p class="note-warn">Esse trecho não bate com as pistas. Onde fica a câmera 7?</p>' : ''}</div></div>`,
-          msg: !allClues() ? 'Abra as três pistas.' : !s.trail ? 'Escolha um trecho no mapa.' : right ? 'Boa escolha! Confirme a decisão.' : 'Esse trecho não bate com as pistas.',
+          lume: 'entendi',
+          chat: [L('Eu sei onde a câmera 7 fica. Mas não sei decidir o que fechar.'), J('Qual trecho fechamos para a família passar em segurança?')],
+          stage: `${stageHead('Decida qual trecho fechar', 'Toque em um trecho no mapa.')}
+            ${meter}
+            <div class="decide"><div class="decide-map wide"><div class="map">${MAP}${mapCams(false)}${trails}</div></div>
+            <div class="decide-why">${s.trail ? (right ? '<p class="question">Boa escolha! A câmera 7, as pegadas e o filhote estão na trilha do rio.</p>' : `<p class="note-warn">${why[s.trail]}</p>`) : '<p class="question">A câmera 7 está marcada em verde no mapa.</p>'}</div></div>`,
+          msg: !s.trail ? 'Escolha um trecho no mapa.' : right ? 'Confirme a sua decisão.' : 'Esse trecho não bate com as pistas.',
           tone: s.trail && !right ? 'warn' : '',
-          button: { a: 'close', label: allClues() && right ? 'Fechar a trilha do rio' : 'Decida pelo mapa', off: !(allClues() && right), sun: allClues() && right },
+          button: { a: 'close', label: right ? 'Fechar a trilha do rio' : 'Escolha no mapa', off: !right, sun: right },
         };
       }
       const names = NAMES.map((n) => `<button type="button" data-a="name" data-v="${n}" aria-pressed="${cubName === n && p.won}">${n}</button>`).join('');
