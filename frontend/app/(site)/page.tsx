@@ -11,6 +11,27 @@ const PILLARS = [
   { icon: <IconShield />, tone: 'orange', title: 'Segurança', text: 'Sem anúncios, sem chat com desconhecidos e dados guardados no Brasil.', link: 'Ler a política', href: '/privacy' },
 ];
 
+const VALUES = [
+  {
+    icon: <IconLeaf />,
+    tone: 'orange',
+    title: 'A curiosidade vem primeiro',
+    text: 'A criança ensina, testa e corrige uma IA antes de qualquer explicação. A teoria chega como resposta a uma pergunta dela.',
+  },
+  {
+    icon: <IconUsers />,
+    tone: 'blue',
+    title: 'Junto com quem educa',
+    text: 'Professores recebem roteiro e painel da turma; famílias acompanham o caderno de descobertas. Ninguém precisa saber programar.',
+  },
+  {
+    icon: <IconShield />,
+    tone: 'green',
+    title: 'Seguro por padrão',
+    text: 'Sem anúncios e sem chat com desconhecidos. Login sem e-mail para a criança e dados guardados no Brasil, seguindo a LGPD.',
+  },
+];
+
 const AUDIENCE = [
   {
     icon: <IconHome size={34} />,
@@ -228,13 +249,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="about-band" id="quem-somos">
-        <div className="wrap">
-          <h2>Quem somos</h2>
-          <p>
-            A CuriosIA é uma escola online brasileira de IA para crianças e adolescentes. Criamos os cursos, apoiamos os
-            professores e cuidamos para que a criança aprenda num ambiente seguro: sem anúncios, sem chat e com o mínimo de dados.
-          </p>
+      <section className="section section-alt about" id="quem-somos">
+        <div className="wrap about-grid">
+          <div className="about-copy">
+            <p className="overline">Quem somos</p>
+            <h2 className="two-tone">
+              <span>Uma escola de IA feita no Brasil</span> para crianças que perguntam “por quê?”
+            </h2>
+            <p>
+              As crianças já conversam com a IA todos os dias. A CuriosIA existe para que elas entendam o que está do outro lado:
+              como a máquina aprende, por que ela erra e quem decide no fim.
+            </p>
+            <p>
+              Criamos os cursos, preparamos os professores e cuidamos do ambiente. A família e a escola acompanham cada
+              descoberta.
+            </p>
+          </div>
+          <ul className="about-values">
+            {VALUES.map((v) => (
+              <li key={v.title}>
+                <span className={`icon-square sq-${v.tone}`}>{v.icon}</span>
+                <div>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
