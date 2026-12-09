@@ -10,7 +10,7 @@
  * notebook and progress in localStorage. */
 
 const COURSE = 'forest-guardians';
-const VERSION = '2.1.1';
+const VERSION = '2.1.2';
 
 const LESSONS = [
   { id: 'the-call', title: 'O chamado', discoveries: ['learns-from-examples'] },
