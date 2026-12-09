@@ -19,6 +19,7 @@ const AUDIENCE = [
     cta: 'Ver os planos',
     href: '/pricing',
     art: 'blue',
+    photo: { src: '/photos/familia-em-casa', small: 800, width: 1408, height: 704, alt: 'Pai ao lado do filho, que usa o notebook em casa' },
     points: ['Aulas curtas, que cabem numa tarde de semana', 'Andamento de cada aula no painel', 'Sem coleta de dados para publicidade'],
   },
   {
@@ -28,6 +29,7 @@ const AUDIENCE = [
     cta: 'Começar',
     href: '/schools',
     art: 'pink',
+    photo: { src: '/photos/professora-turma', small: 720, width: 1152, height: 864, alt: 'Professora ajudando alunos que usam notebooks em sala de aula' },
     points: ['Painel da turma, aula por aula', 'Logins criados pelo professor', 'Roteiro com perguntas para a conversa'],
   },
   {
@@ -37,6 +39,7 @@ const AUDIENCE = [
     cta: 'Falar com a CuriosIA',
     href: '/schools#contact',
     art: 'green',
+    photo: { src: '/photos/escola-biblioteca', small: 800, width: 1408, height: 704, alt: 'Alunos rindo juntos diante dos notebooks na biblioteca da escola' },
     points: ['Funciona no navegador do laboratório', 'Pensado para a computação na BNCC', 'Dados dos alunos no Brasil, seguindo a LGPD'],
   },
 ];
@@ -204,7 +207,16 @@ export default function HomePage() {
                   </Link>
                 </div>
               </div>
-              <div className={`art art-${a.art}`}>
+              <div className={`art art-${a.art} art-photo`}>
+                <img
+                  src={asset(`${a.photo.src}.webp`)}
+                  srcSet={`${asset(`${a.photo.src}-${a.photo.small}.webp`)} ${a.photo.small}w, ${asset(`${a.photo.src}.webp`)} ${a.photo.width}w`}
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  width={a.photo.width}
+                  height={a.photo.height}
+                  alt={a.photo.alt}
+                  loading="lazy"
+                />
                 <ul>
                   {a.points.map((p) => (
                     <li key={p}>{p}</li>

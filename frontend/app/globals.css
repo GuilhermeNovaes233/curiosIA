@@ -267,6 +267,10 @@ a.course-card:hover { border-color: var(--violet); }
 .art-green { background: linear-gradient(180deg, var(--green), #9bddb0); }
 .art ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: min(380px, 100%); }
 .art li { background: var(--white); border-radius: var(--radius-s); padding: 12px 16px; font-weight: 600; box-shadow: 0 2px 10px rgb(30 26 94 / 0.12); }
+/* Photo on top, the three cards overlapping its bottom edge, like code.org */
+.audience-row .art-photo { display: block; padding: 0 0 24px; min-height: 0; background: none; }
+.audience-row .art-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-l); }
+.audience-row .art-photo ul { position: relative; margin: -56px 24px 0; }
 @media (max-width: 860px) { .audience-row { grid-template-columns: 1fr; } .audience-row:nth-child(even) > :first-child { order: 0; } }
 
 .about-band { background: var(--orange); color: var(--white); padding: 72px 0; }
