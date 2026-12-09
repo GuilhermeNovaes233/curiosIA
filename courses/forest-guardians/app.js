@@ -10,7 +10,7 @@
  * notebook and progress in localStorage. */
 
 const COURSE = 'forest-guardians';
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 
 const LESSONS = [
   { id: 'the-call', title: 'O chamado', discoveries: ['learns-from-examples'] },
@@ -260,15 +260,14 @@ function render() {
 function finishPhase() {
   phase.finished = true;
   const lesson = LESSONS[current];
-  const firstTime = !completed.has(lesson.id);
   whenDiscoveriesKept(() => {
     completed.add(lesson.id);
     persist();
     updateBar();
-    if (IN_PORTAL) {
-      // the portal shows "Fase vencida!" and the next phase; reviewing a phase reports nothing new
-      if (firstTime) setTimeout(() => tell({ type: 'completed', course: COURSE, lesson: lesson.id }), 900);
-    } else setTimeout(showWon, 900);
+    // In the portal, always report: a discovery found on an earlier try does not mean the phase was
+    // completed, and the portal ignores a phase it already has. It shows "Fase vencida!" and the next phase.
+    if (IN_PORTAL) setTimeout(() => tell({ type: 'completed', course: COURSE, lesson: lesson.id }), 900);
+    else setTimeout(showWon, 900);
   });
 }
 
@@ -754,8 +753,6 @@ if (IN_PORTAL) {
     if (e.source !== window.parent || portal.origin || !m || m.type !== 'start' || !Array.isArray(m.discoveries)) return;
     portal.origin = e.origin;
     m.discoveries.forEach((d) => { if (DISCOVERIES[d]) found.add(d); });
-    // a phase whose discoveries were all found before is a review: it reports no new completion
-    LESSONS.forEach((l) => { if (l.discoveries.every((d) => found.has(d))) completed.add(l.id); });
     portal.queue.splice(0).forEach(tell);
   });
   // The portal may still be loading: repeat 'ready' until 'start' arrives (at most 30 s).
