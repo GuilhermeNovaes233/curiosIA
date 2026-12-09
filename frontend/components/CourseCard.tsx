@@ -1,10 +1,27 @@
 import Link from 'next/link';
 import { Lume } from './Lume';
 import { IconChevron, IconClock } from './Icons';
+import { asset } from '@/lib/asset';
 import { discoveryCount, type CatalogCourse } from '@/lib/catalog';
 
-/** Dark cover with shapes in the course color; available courses show Lume. */
+/** The course cover art; a course without one gets a dark cover with shapes in its color (and Lume, once available). */
 export function CourseCover({ course }: { course: CatalogCourse }) {
+  if (course.cover) {
+    return (
+      <div className="cover cover-art" aria-hidden="true">
+        <img
+          src={asset(`/courses/${course.id}.webp`)}
+          srcSet={`${asset(`/courses/${course.id}-704.webp`)} 704w, ${asset(`/courses/${course.id}.webp`)} 1408w`}
+          sizes="(max-width: 700px) 100vw, 460px"
+          width={1408}
+          height={704}
+          alt=""
+          loading="lazy"
+        />
+        {course.status !== 'available' && <span className="tag tag-on-dark">Em breve</span>}
+      </div>
+    );
+  }
   return (
     <div className={`cover cover-${course.color}`} aria-hidden="true">
       <i />
