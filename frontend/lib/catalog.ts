@@ -16,6 +16,8 @@ export interface CatalogCourse {
   ageRange: [number, number];
   /** Accent of the course cover (design-system/tokens.json: blue, green, pink, orange). */
   color: 'blue' | 'green' | 'pink' | 'orange';
+  /** Cover art in public/courses/<id>.webp (2:1, with a <id>-704.webp copy). Without it the cover is shapes in the course color. */
+  cover?: boolean;
   status: 'available' | 'soon';
   skills: string[];
   manifest?: CourseManifest;
@@ -29,6 +31,7 @@ export const COURSES: CatalogCourse[] = [
       'A trilha do parque abre amanhã e a onça Estrela anda por aí com o filhote. Seu filho ensina a Lume, uma IA, a achar as onças, confere os erros dela e decide onde fechar a trilha.',
     ageRange: forestGuardians.ageRange,
     color: 'green',
+    cover: true,
     status: 'available',
     skills: ['Como uma IA aprende', 'Conferir os erros da IA', 'Exemplos que faltam', 'Exemplos variados', 'Pessoas decidem'],
     manifest: forestGuardians,
@@ -39,6 +42,7 @@ export const COURSES: CatalogCourse[] = [
     summary: 'Pixels, padrões e por que um computador confunde um cachorro com um bolinho.',
     ageRange: [9, 13],
     color: 'blue',
+    cover: true,
     status: 'soon',
     skills: ['Imagens viram números', 'Reconhecer padrões', 'Quando a visão falha'],
   },
@@ -48,6 +52,7 @@ export const COURSES: CatalogCourse[] = [
     summary: 'Como um chatbot escolhe a próxima palavra, e por que ele às vezes inventa respostas com toda a confiança.',
     ageRange: [12, 17],
     color: 'pink',
+    cover: true,
     status: 'soon',
     skills: ['Prever a próxima palavra', 'Alucinações', 'Perguntar bem'],
   },
