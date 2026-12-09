@@ -74,7 +74,7 @@ export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   },
   'ai-makes-mistakes': {
     title: 'A IA erra, e alguém precisa conferir',
-    text: 'A Lume confundiu uma jaguatirica com uma onça. Você conferiu e achou o erro.',
+    text: 'A Lume confundiu um gato com uma onça. Você conferiu e achou o erro.',
   },
   'missing-examples': {
     title: 'Se falta exemplo, a IA não reconhece',
@@ -82,7 +82,7 @@ export const DISCOVERIES: Record<string, { title: string; text: string }> = {
   },
   'varied-examples': {
     title: 'Bons exemplos são variados',
-    text: 'Com onças de várias cores e bichos escuros que não são onça, a Lume aprendeu a diferença.',
+    text: 'Com onças de várias cores e bichos parecidos que não são onça, a Lume aprendeu a diferença.',
   },
   'people-decide': {
     title: 'A IA ajuda, as pessoas decidem',

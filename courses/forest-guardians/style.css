@@ -208,35 +208,66 @@ body.in-portal .phase { min-height: 100vh; }
 .option-line.right { border: 3px solid var(--leaf); background: var(--mint-soft); }
 .option-line.tried { border: 3px dashed var(--orange); background: #fff4ec; }
 
-/* phase 4: balanced album */
+/* phase 4: spotting the mistakes, the album and the test */
+.flag-card { font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
+.flag-card .guess { font-size: 15px; }
+.flag-mark { font-size: 14px; font-weight: 900; color: var(--muted); }
+.pcard.flagged { border: 3px solid var(--orange); background: #fff4ec; }
+.pcard.flagged .flag-mark { color: var(--alert-ink); }
 .album { display: flex; gap: 16px; flex-wrap: wrap; }
 .album-pool { flex: 1 1 480px; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; align-content: start; }
-.album-photo { border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; color: var(--ink); cursor: pointer; }
+.album-photo { border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; color: var(--ink); cursor: pointer; }
 .album-photo .cam { --w: 100%; width: 100%; }
 .album-photo span { font-size: 14px; font-weight: 900; }
+.album-photo .album-tag { font-size: 12px; border-radius: 999px; padding: 1px 8px; }
+.album-tag.yes { background: var(--sun); }
+.album-tag.no { background: #e2e0d6; }
 .album-photo[aria-pressed='true'] { border: 3px solid var(--leaf); background: var(--mint-soft); }
-.album-goals { flex: 0 1 260px; background: var(--cream); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.album-goals { flex: 0 1 240px; background: var(--cream); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .album-goals h3 { font-size: 19px; }
-.album-goals p { margin-top: auto; font-size: 14px; color: var(--muted); }
-.goal > div:first-child { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-.goal-track { height: 12px; border-radius: 999px; background: #e2e0d6; overflow: hidden; }
-.goal-fill { height: 100%; border-radius: 999px; }
-.goal-fill.sun { background: var(--sun); }
-.goal-fill.ink { background: var(--ink); }
-.goal-fill.leaf { background: var(--leaf); }
+.album-count { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+.album-count b { min-width: 34px; text-align: center; background: #fff; border-radius: 10px; padding: 2px 8px; font-size: 18px; }
+.test-strip { margin-top: 14px; }
+.test-strip h3 { font-size: 17px; margin-bottom: 8px; }
+.test-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.test-mini { border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 900; font-size: 14px; }
+.test-mini .cam { --w: 100%; width: 100%; }
+.test-mini .cam figcaption { display: none; }
+.test-mini.right { border: 3px solid var(--leaf); background: var(--mint-soft); }
+.test-mini.wrong { border: 3px dashed var(--orange); background: #fff4ec; }
 
-/* phase 5: clues, map, naming the cub */
+/* phase 5: clues, certainty, map, naming the cub */
+.certainty { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--cream); border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; font-weight: 800; }
+.certainty-track { flex: 1 1 160px; height: 14px; border-radius: 999px; background: #e2e0d6; overflow: hidden; }
+.certainty-fill { height: 100%; border-radius: 999px; background: var(--leaf); transition: width 0.4s ease; }
+.certainty b { font-size: 20px; }
 .decide { display: flex; gap: 18px; flex-wrap: wrap; }
 .decide h3 { font-size: 17px; }
-.decide-clues { flex: 0 1 300px; display: flex; flex-direction: column; gap: 10px; }
+.decide-clues { flex: 0 1 280px; display: flex; flex-direction: column; gap: 10px; }
 .decide-clues .cam { --w: 100%; width: 100%; }
 .clue { text-align: left; border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 8px 12px; color: var(--ink); font: inherit; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
 .clue b { font-size: 16px; }
 .clue span { font-size: 14px; color: var(--muted); }
 .clue.open { border-color: var(--leaf); background: var(--mint-soft); }
+.clue.current { box-shadow: 0 0 0 3px var(--sun); }
 .decide-map { flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; }
+.decide-why { flex: 1 1 220px; align-self: center; }
+.clue-task { display: flex; flex-direction: column; gap: 12px; }
+.clue-task .question { font-size: 22px; }
+.clue-task.done { justify-content: center; min-height: 200px; }
+.paw { display: inline-block; width: 44px; height: 44px; vertical-align: middle; margin-right: 10px; flex: 0 0 auto; }
+.paw svg, .paw.found svg { width: 100%; height: 100%; }
+.paw.found { width: 110px; height: 110px; background: #d9b98a; border-radius: 50%; padding: 14px; margin: 0; }
+.clue-task .option-line { display: flex; align-items: center; min-height: 64px; }
+.sizes { display: flex; align-items: flex-end; gap: 18px; }
+.sizes span { width: var(--s); height: var(--s); border-radius: 50%; background: #6B4A2B; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 900; padding: 4px; }
 .map { position: relative; width: min(480px, 100%); aspect-ratio: 420 / 300; }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.decide-map.wide .map { width: min(560px, 100%); }
+.cam-pin { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: var(--ink); color: #fff; font: inherit; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgb(0 0 0 / 0.15); }
+button.cam-pin { cursor: pointer; }
+.cam-pin.right { background: #2e9d5b; }
+.cam-pin.tried { background: var(--orange); }
 .trail { position: absolute; border-radius: 12px; border: 3px solid #fff; background: #fff; padding: 6px 10px; font: inherit; font-size: 14px; font-weight: 900; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 rgb(0 0 0 / 0.12); }
 .trail.right { border-color: #2e9d5b; background: var(--mint); }
 .trail.tried { border-color: var(--orange); background: #fff4ec; }

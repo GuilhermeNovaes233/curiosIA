@@ -76,12 +76,13 @@ dela e, no fim, toma a decisão que ela não consegue tomar.
 | Fase | Atividade | Descoberta |
 |---|---|---|
 | `the-call` | O chamado: separa as fotos em "é onça" e "não é onça" | `learns-from-examples` |
-| `first-search` | A primeira busca: confere as respostas da Lume, que confunde uma jaguatirica | `ai-makes-mistakes` |
+| `first-search` | A primeira busca: confere as respostas da Lume, que confunde um gato | `ai-makes-mistakes` |
 | `black-jaguar` | A onça-preta: acha o filhote com a lanterna e revê os exemplos da fase 1 | `missing-examples` |
-| `teach-again` | Ensinar de novo: a Lume exagera; o aluno monta um álbum equilibrado | `varied-examples` |
-| `the-decision` | A decisão: junta as pistas, fecha o trecho certo da trilha e batiza o filhote | `people-decide` |
+| `teach-again` | Ensinar de novo: marca os exageros da Lume, monta o álbum que ela estuda e testa até ela acertar tudo | `varied-examples` |
+| `the-decision` | A decisão: resolve três pistas (pegada, tamanho, câmera no mapa), vê a certeza da Lume subir, fecha o trecho certo e batiza o filhote | `people-decide` |
 
 Arquivos: `index.html`, `style.css`, `app.js` (sem build) e `assets/` (fotos das câmeras, a Lume e a
-Jaci em WebP). As fotos dos bichos são ilustrações provisórias: a jaguatirica, o cachorro preto, a
-anta e a sombra são vetores simples, e a Estrela com o filhote é uma montagem. Troque por arte
-definitiva quando houver.
+Jaci em WebP). A Estrela com o filhote, o gato, o cachorro, o tatu e a trilha com sombras são
+ilustrações em 944×672; a foto noturna e a foto tremida da fase 5 saem da ilustração da Estrela.
+As fotos da onça-pintada, da onça-preta, da capivara e do tamanduá ainda são pequenas (472×336):
+troque por versões maiores quando houver.
