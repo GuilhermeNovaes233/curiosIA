@@ -146,12 +146,16 @@ export default function HomePage() {
               Conhecer o programa <IconChevron />
             </Link>
           </div>
-          <div className="steps-art" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
+          <img
+            className="band-photo"
+            src={asset('/photos/professora-turma.webp')}
+            srcSet={`${asset('/photos/professora-turma-720.webp')} 720w, ${asset('/photos/professora-turma.webp')} 1152w`}
+            sizes="(max-width: 900px) 100vw, 560px"
+            width={1152}
+            height={864}
+            alt="Professora ajudando alunos que usam notebooks em sala de aula"
+            loading="lazy"
+          />
         </div>
       </section>
 
