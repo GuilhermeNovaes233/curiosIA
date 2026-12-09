@@ -82,7 +82,7 @@ dela e, no fim, toma a decisão que ela não consegue tomar.
 | `the-decision` | A decisão: resolve três pistas (pegada, tamanho, câmera no mapa), vê a certeza da Lume subir, fecha o trecho certo e batiza o filhote | `people-decide` |
 
 Arquivos: `index.html`, `style.css`, `app.js` (sem build) e `assets/` (fotos das câmeras, a Lume e a
-Jaci em WebP). A Estrela com o filhote, o gato, o cachorro, o tatu e a trilha com sombras são
+Jaci em WebP). A Estrela com o filhote, a onça-preta, o gato, o cachorro, o tatu e a trilha com sombras são
 ilustrações em 944×672; a foto noturna e a foto tremida da fase 5 saem da ilustração da Estrela.
-As fotos da onça-pintada, da onça-preta, da capivara e do tamanduá ainda são pequenas (472×336):
+As fotos da onça-pintada, da capivara e do tamanduá ainda são pequenas (472×336):
 troque por versões maiores quando houver.
