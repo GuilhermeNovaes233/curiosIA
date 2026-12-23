@@ -28,12 +28,12 @@ export const COURSES: CatalogCourse[] = [
     id: forestGuardians.id,
     title: forestGuardians.title,
     summary:
-      'A trilha do parque abre amanhã e a onça Estrela anda por aí com o filhote. Seu filho ensina a Lume, uma IA, a achar as onças, confere os erros dela e decide onde fechar a trilha.',
+      'A robô Lume acabou de chegar à floresta e confunde tudo. Seu filho ensina essa IA a reconhecer a onça Estrela e o filhote Sombra, corrige os erros dela e dá a palavra final.',
     ageRange: forestGuardians.ageRange,
     color: 'green',
     cover: true,
     status: 'available',
-    skills: ['Como uma IA aprende', 'Conferir os erros da IA', 'Exemplos que faltam', 'Exemplos variados', 'Pessoas decidem'],
+    skills: ['Exemplos e rótulos', 'Fotos boas e variadas', 'Formato vale mais que cor', 'Cuidado com o fundo repetido', 'Saber dizer “não sei”', 'Pessoas revisam'],
     manifest: forestGuardians,
   },
   {
@@ -73,25 +73,29 @@ export function getCourse(id: string): CatalogCourse | undefined {
 
 /** What each discovery means, in the words shown to students. */
 export const DISCOVERIES: Record<string, { title: string; text: string }> = {
-  'learns-from-examples': {
-    title: 'A IA aprende com exemplos',
-    text: 'Ninguém escreveu regras para a Lume. Ela aprendeu com as fotos que você separou.',
+  'labels-teach': {
+    title: 'Exemplos e rótulos ensinam',
+    text: 'A Lume aprende com as fotos e com o nome que você dá a cada uma.',
   },
-  'ai-makes-mistakes': {
-    title: 'A IA erra, e alguém precisa conferir',
-    text: 'A Lume confundiu um gato com uma onça. Você conferiu e achou o erro.',
+  'mix-the-weather': {
+    title: 'Fotos boas e variadas',
+    text: 'Foto borrada atrapalha. Sol, sombra e garoa no mesmo álbum ajudam.',
   },
-  'missing-examples': {
-    title: 'Se falta exemplo, a IA não reconhece',
-    text: 'Todas as onças dos exemplos eram amarelas. Por isso a Lume não reconheceu o filhote de onça-preta.',
+  'shape-beats-color': {
+    title: 'Formato vale mais que cor',
+    text: 'Cor sozinha engana. Orelhas, focinho e rabo contam quem é.',
   },
-  'varied-examples': {
-    title: 'Bons exemplos são variados',
-    text: 'Com onças de várias cores e bichos parecidos que não são onça, a Lume aprendeu a diferença.',
+  'watch-the-background': {
+    title: 'Cuidado com o fundo repetido',
+    text: 'A Lume decorou o tronco. Lugares diferentes mostram o que importa.',
   },
-  'people-decide': {
-    title: 'A IA ajuda, as pessoas decidem',
-    text: 'A Lume olhou 10 mil fotos. Mas quem juntou as pistas e decidiu foi você.',
+  'saying-i-dont-know': {
+    title: 'Dizer “não sei” é inteligente',
+    text: 'Com pouca certeza, a Lume pede ajuda em vez de chutar.',
+  },
+  'people-review': {
+    title: 'Quem revisa é você',
+    text: 'A IA registra e sugere. Uma pessoa confere antes de fechar.',
   },
 };
 

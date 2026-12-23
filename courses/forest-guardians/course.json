@@ -1,14 +1,15 @@
 {
   "id": "forest-guardians",
-  "version": "2.1.2",
+  "version": "3.0.0",
   "title": "Guardiões da Floresta",
-  "ageRange": [8, 12],
+  "ageRange": [8, 10],
   "bncc": [],
   "lessons": [
-    { "id": "the-call", "title": "O chamado", "minutes": 15, "discoveries": ["learns-from-examples"] },
-    { "id": "first-search", "title": "A primeira busca", "minutes": 15, "discoveries": ["ai-makes-mistakes"] },
-    { "id": "black-jaguar", "title": "A onça-preta", "minutes": 20, "discoveries": ["missing-examples"] },
-    { "id": "teach-again", "title": "Ensinar de novo", "minutes": 20, "discoveries": ["varied-examples"] },
-    { "id": "the-decision", "title": "A decisão", "minutes": 20, "discoveries": ["people-decide"] }
+    { "id": "confused-armadillo", "title": "O Alerta do Tatu Confuso", "minutes": 5, "discoveries": ["labels-teach"] },
+    { "id": "misty-mystery", "title": "Mistério na Neblina", "minutes": 5, "discoveries": ["mix-the-weather"] },
+    { "id": "shadow-riddle", "title": "O Enigma das Sombras", "minutes": 5, "discoveries": ["shape-beats-color"] },
+    { "id": "ghost-log", "title": "A Pegadinha do Tronco Fantasma", "minutes": 5, "discoveries": ["watch-the-background"] },
+    { "id": "courage-button", "title": "O Botão de Coragem", "minutes": 5, "discoveries": ["saying-i-dont-know"] },
+    { "id": "clearing-reunion", "title": "O Reencontro na Clareira", "minutes": 5, "discoveries": ["people-review"] }
   ]
 }

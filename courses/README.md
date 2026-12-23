@@ -48,41 +48,51 @@ parte de fora: a página da missão (`/student/courses/[courseId]`), a barra ver
 bolinhas das fases e a tela de "Fase vencida!" com as descobertas. O pacote do curso cuida da fase
 em si e segue o mesmo padrão dos Guardiões da Floresta:
 
-1. **História de abertura (o "vídeo").** Três ou quatro falas curtas dos personagens, com legenda
-   grande, "Próximo", "Pular" e "Começar a fase". Sem áudio: tudo é lido na tela. Nada de texto
-   longo antes da atividade.
-2. **Painel da Lume à esquerda.** A Lume, a etiqueta "FASE N: título", as últimas falas (a Lume e o
-   personagem do curso) e o botão Dica.
-3. **Palco no centro.** Uma atividade por vez; o aluno aprende fazendo, errando e testando.
-4. **Barra de baixo.** O andamento numa frase e o botão principal sempre no mesmo canto. Ele não
-   some: fica apagado e diz o que falta.
-5. **Erro não pune.** A Lume confusa e borda laranja, nunca vermelho; a dica aparece depois de errar.
-6. **Descoberta é um cartão.** Quando o aluno descobre algo, um cartão pede "Guardar no caderno";
-   só depois de guardar a aula avisa o portal.
+1. **Abertura em uma ou duas cenas.** Um balão por vez, com até 20 palavras, e um botão que diz o
+   que vem depois. Sem vídeo e sem áudio: tudo é lido na tela.
+2. **Painel da Lume à esquerda.** A Lume com a expressão do momento, a etiqueta "Fase N: título", a
+   barra de Certeza e as últimas falas (a Lume e o personagem do curso).
+3. **Palco no centro.** Uma atividade por vez, inteira na tela; o aluno arrasta ou toca, testa e vê
+   o resultado na hora.
+4. **Barra de baixo.** O andamento numa frase e o botão principal sempre no mesmo canto.
+5. **Erro não pune.** Vira pista: a Lume fica confusa, a borda é laranja, nunca vermelha, e alguém
+   diz onde olhar.
+6. **A fase termina numa prova.** A Lume responde sobre uma foto que ela nunca viu, com o antes e o
+   depois lado a lado e o que o aluno ensinou. Ao sair dessa cena, a aula avisa a descoberta e a
+   conclusão ao portal.
 7. **Fora do portal** (link direto, para testes), o próprio curso mostra a barra com as fases, o
-   caderno, a tela inicial da missão e a tela de fase vencida. Dentro do portal, esconde a barra.
+   diário e a tela inicial da missão. Dentro do portal, esconde a barra.
 
 Visual: a camada de cursos do design system (`design-system/`, tokens `course-*`): verde-floresta,
-amarelo, creme e Nunito; botões de pelo menos 52 px com degrau embaixo; a Lume nas poses de
-`assets/lume-*.webp`.
+amarelo, creme e Nunito; botões de pelo menos 52 px com degrau embaixo; a Lume com o rosto
+desenhado no visor (`lumeBody` em `ui.js`), sem uma imagem por expressão.
 
 ## Guardiões da Floresta
 
-`forest-guardians/` é a primeira missão (8 a 12 anos, 5 fases, uns 90 minutos). A trilha do parque
-abre amanhã e a Jaci, guarda-parque, precisa saber por onde anda a onça Estrela com o filhote. As
-câmeras tiraram 10 mil fotos numa noite; o aluno ensina a Lume a achar as onças, confere os erros
-dela e, no fim, toma a decisão que ela não consegue tomar.
+`forest-guardians/` é a primeira missão (8 a 10 anos, 6 fases, uns 30 minutos). A onça Estrela e o
+filhote Sombra passeiam por trilhas diferentes quando chega uma névoa suave. O aluno é o Mestre-Guia
+e treina a Lume, uma robô recém-ligada, para reconhecer os dois, com a ajuda da Jaci, a guarda
+florestal. Nenhum animal corre perigo na história.
 
 | Fase | Atividade | Descoberta |
 |---|---|---|
-| `the-call` | O chamado: separa as fotos em "é onça" e "não é onça" | `learns-from-examples` |
-| `first-search` | A primeira busca: confere as respostas da Lume, que confunde um gato | `ai-makes-mistakes` |
-| `black-jaguar` | A onça-preta: acha o filhote com a lanterna e revê os exemplos da fase 1 | `missing-examples` |
-| `teach-again` | Ensinar de novo: marca os exageros da Lume, monta o álbum que ela estuda e testa até ela acertar tudo | `varied-examples` |
-| `the-decision` | A decisão: resolve três pistas (pegada, tamanho, câmera no mapa), vê a certeza da Lume subir, fecha o trecho certo e batiza o filhote | `people-decide` |
+| `confused-armadillo` | O Alerta do Tatu Confuso: monta o álbum da onça, corrige o rótulo do tatu e marca as pistas | `labels-teach` |
+| `misty-mystery` | Mistério na Neblina: separa fotos boas e borradas e mistura sol, sombra e garoa no treino | `mix-the-weather` |
+| `shadow-riddle` | O Enigma das Sombras: marca orelhas, focinho e rabo de um vulto e acha o contorno | `shape-beats-color` |
+| `ghost-log` | A Pegadinha do Tronco Fantasma: descobre o tronco repetido no álbum e troca as fotos | `watch-the-background` |
+| `courage-button` | O Botão de Coragem: ajusta o limite de confiança e manda as fotos difíceis para a Jaci | `saying-i-dont-know` |
+| `clearing-reunion` | O Reencontro na Clareira: aprova, corrige ou manda para revisão seis registros | `people-review` |
 
-Arquivos: `index.html`, `style.css`, `app.js` (sem build) e `assets/` (fotos das câmeras, a Lume e a
-Jaci em WebP). A Estrela com o filhote, a onça-preta, o gato, o cachorro, o tatu e a trilha com sombras são
-ilustrações em 944×672; a foto noturna e a foto tremida da fase 5 saem da ilustração da Estrela.
-As fotos da onça-pintada, da capivara e do tamanduá ainda são pequenas (472×336):
-troque por versões maiores quando houver.
+Arquivos (módulos ES, sem build):
+
+- `phases.js`: as fases, com as falas, as cenas, as atividades e a prova de cada uma.
+- `app.js`: a casca: telas, progresso, sementes, diário, crachá, arrastar e a conversa com o portal.
+- `ui.js`: as peças de desenho: a Lume, as fotos, as cenas, as lupas.
+- `brain.js`: os modelos pequenos que rodam no navegador. As respostas e as certezas da Lume depois
+  do treino saem deles; as dos erros combinados com a história são fixas.
+- `assets/`: personagens recortados (`jaguar*`, `cub*`, `jaci-*`, bichos) e lugares (`scene-*` para as
+  cenas, `bg-*` para as fotos). Cada foto do curso é montada em CSS: lugar, animal e tempo.
+- `course.json`: ao mudar `version`, mude também `VERSION` em `app.js`.
+
+Para revisar o curso com todas as fases abertas, fora do portal, ponha `data-review` no `<body>` do
+`index.html`.
