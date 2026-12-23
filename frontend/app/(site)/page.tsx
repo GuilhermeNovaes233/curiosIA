@@ -5,7 +5,7 @@ import { asset } from '@/lib/asset';
 import { COURSES } from '@/lib/catalog';
 
 const PILLARS = [
-  { icon: <IconBook />, tone: 'blue', title: 'Cursos', text: 'Aulas de 15 a 25 minutos em que a criança ensina uma IA e descobre como ela funciona.', link: 'Explorar cursos', href: '/courses' },
+  { icon: <IconBook />, tone: 'blue', title: 'Cursos', text: 'Fases curtas, de uns 5 minutos, em que a criança ensina uma IA e descobre como ela funciona.', link: 'Explorar cursos', href: '/courses' },
   { icon: <IconSchool />, tone: 'green', title: 'Escolas', text: 'Painel do professor, logins sem e-mail e roteiro de conversa para cada aula.', link: 'Conhecer o programa', href: '/schools' },
   { icon: <IconHome />, tone: 'pink', title: 'Famílias', text: 'Você cria a conta do seu filho e acompanha cada descoberta que ele faz.', link: 'Ver os planos', href: '/pricing' },
   { icon: <IconShield />, tone: 'orange', title: 'Segurança', text: 'Sem anúncios, sem chat com desconhecidos e dados guardados no Brasil.', link: 'Ler a política', href: '/privacy' },
@@ -191,14 +191,14 @@ export default function HomePage() {
           </div>
           <ul className="stats">
             <li>
-              <strong>15–25</strong>
-              <span>Minutos por aula</span>
+              <strong>~5</strong>
+              <span>Minutos por fase</span>
               <p>A criança mexe primeiro e a explicação vem como resposta à curiosidade.</p>
             </li>
             <li>
-              <strong>{course?.manifest?.lessons.length ?? 5}</strong>
-              <span>Aulas no primeiro curso</span>
-              <p>Cada aula termina numa descoberta guardada no caderno do aluno.</p>
+              <strong>{course?.manifest?.lessons.length ?? 6}</strong>
+              <span>Fases no primeiro curso</span>
+              <p>Cada fase termina numa descoberta guardada no caderno do aluno.</p>
             </li>
             <li>
               <strong>0</strong>
