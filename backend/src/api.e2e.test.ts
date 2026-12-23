@@ -271,10 +271,10 @@ describe('API', { skip }, () => {
     assert.equal(me.body.username, 'ana.lima');
 
     const post = (body: unknown) => call('ana', 'POST', '/student/progress', body);
-    const lesson = { courseId: 'forest-guardians', lessonId: 'the-call' };
-    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'learns-from-examples' })).status, 204);
-    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'learns-from-examples' })).status, 204, 'repeat is harmless');
-    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'ai-makes-mistakes' })).body.code, 'unknown-discovery');
+    const lesson = { courseId: 'forest-guardians', lessonId: 'confused-armadillo' };
+    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'labels-teach' })).status, 204);
+    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'labels-teach' })).status, 204, 'repeat is harmless');
+    assert.equal((await post({ type: 'discovery', ...lesson, discovery: 'mix-the-weather' })).body.code, 'unknown-discovery');
     assert.equal((await post({ type: 'completed', courseId: 'forest-guardians', lessonId: 'nope' })).body.code, 'unknown-lesson');
     assert.equal((await post({ type: 'hack', ...lesson })).status, 400);
     assert.equal((await post({ type: 'save', ...lesson, state: { step: 3 } })).status, 204);
@@ -283,8 +283,8 @@ describe('API', { skip }, () => {
 
     const after = await call('ana', 'GET', '/student/me');
     const progress = after.body.progress[0];
-    assert.deepEqual(progress.completedLessons, ['the-call']);
-    assert.deepEqual(progress.discoveries, ['learns-from-examples']);
+    assert.deepEqual(progress.completedLessons, ['confused-armadillo']);
+    assert.deepEqual(progress.discoveries, ['labels-teach']);
     assert.ok(progress.lastActivityAt);
   });
 
@@ -296,7 +296,7 @@ describe('API', { skip }, () => {
       ['ana.lima', 'ana.lima2', 'bruno.okada2'], // sorted by name: Ana Beatriz Lima, Ana Lima, Bruno Okada
     );
     const ana = classroom.body.students.find((s: { id: string }) => s.id === state.ana);
-    assert.deepEqual(ana.progress[0].completedLessons, ['the-call']);
+    assert.deepEqual(ana.progress[0].completedLessons, ['confused-armadillo']);
 
     const overview = await call('admin', 'GET', '/admin/overview');
     assert.deepEqual(overview.body, { schools: 1, classrooms: 1, students: 3, activeStudentsLast7Days: 1, lessonsCompletedLast7Days: 1 });
@@ -424,12 +424,12 @@ describe('API', { skip }, () => {
     await call('lia', 'POST', '/student/progress', {
       type: 'discovery',
       courseId: 'forest-guardians',
-      lessonId: 'first-search',
-      discovery: 'ai-makes-mistakes',
+      lessonId: 'misty-mystery',
+      discovery: 'mix-the-weather',
     });
     const child = await call('marina', 'GET', `/guardian/children/${state.lia}`);
     assert.equal(child.status, 200);
-    assert.deepEqual(child.body.progress[0].discoveries, ['ai-makes-mistakes']);
+    assert.deepEqual(child.body.progress[0].discoveries, ['mix-the-weather']);
 
     assert.equal((await call('marina', 'POST', `/guardian/children/${state.lia}/password`, { password: 'nova12345' })).status, 204);
     assert.equal(cognito.permanent['lia.souza'], 'nova12345');

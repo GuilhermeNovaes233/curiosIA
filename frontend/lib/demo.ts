@@ -35,8 +35,8 @@ export const DEMO_USERS: Record<Role, DemoUser> = {
 };
 
 const COURSE = 'forest-guardians';
-const LESSONS = ['the-call', 'first-search', 'black-jaguar', 'teach-again', 'the-decision'];
-const DISCOVERIES = [['learns-from-examples'], ['ai-makes-mistakes'], ['missing-examples'], ['varied-examples'], ['people-decide']];
+const LESSONS = ['confused-armadillo', 'misty-mystery', 'shadow-riddle', 'ghost-log', 'courage-button', 'clearing-reunion'];
+const DISCOVERIES = [['labels-teach'], ['mix-the-weather'], ['shape-beats-color'], ['watch-the-background'], ['saying-i-dont-know'], ['people-review']];
 
 function daysAgo(days: number) {
   return new Date(Date.now() - days * 86_400_000).toISOString();
@@ -72,7 +72,7 @@ function seed(): Store {
   const students = [
     student('s-1', 'Lia Souza', 'lia.souza', 2016, 'purple', progress(2, 1, true)),
     student('s-2', 'Theo Souza', 'theo.souza', 2018, 'orange', progress(1, 4)),
-    student('s-3', 'Ana Beatriz Lima', 'ana.lima', 2015, 'green', progress(5, 2)),
+    student('s-3', 'Ana Beatriz Lima', 'ana.lima', 2015, 'green', progress(6, 2)),
     student('s-4', 'Bruno Okada', 'bruno.okada', 2015, 'blue', progress(3, 0)),
     student('s-5', 'Clara Mendes', 'clara.mendes', 2015, 'pink', progress(3, 3)),
     student('s-6', 'Davi Ribeiro', 'davi.ribeiro', 2015, 'yellow', progress(1, 9)),

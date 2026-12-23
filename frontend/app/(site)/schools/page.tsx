@@ -74,7 +74,7 @@ export default function SchoolsPage() {
             <ul className="ticks">
               <li>Computadores, Chromebooks ou tablets com navegador atualizado.</li>
               <li>Internet no laboratório. Nada para instalar.</li>
-              <li>Uma aula por semana, de 15 a 25 minutos de atividade.</li>
+              <li>Uma ou duas aulas para o primeiro curso: são seis fases de uns 5 minutos.</li>
               <li>Dados dos alunos guardados no Brasil, seguindo a LGPD.</li>
             </ul>
           </div>

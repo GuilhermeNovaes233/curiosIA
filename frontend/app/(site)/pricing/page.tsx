@@ -52,7 +52,7 @@ export default function PricingPage() {
         <div className="faq">
           <details>
             <summary>A partir de que idade?</summary>
-            <p>Os cursos indicam a faixa etária. O primeiro, Ensine o robô, é para crianças de 8 a 12 anos.</p>
+            <p>Os cursos indicam a faixa etária. O primeiro, Guardiões da Floresta, é para crianças de 8 a 10 anos.</p>
           </details>
           <details>
             <summary>Meu filho precisa de e-mail ou celular?</summary>
