@@ -49,7 +49,8 @@ bolinhas das fases e a tela de "Fase vencida!" com as descobertas. O pacote do c
 em si e segue o mesmo padrão dos Guardiões da Floresta:
 
 1. **Abertura em uma ou duas cenas.** Um balão por vez, com até 20 palavras, e um botão que diz o
-   que vem depois. Sem vídeo e sem áudio: tudo é lido na tela.
+   que vem depois. A primeira fase pode começar com um vídeo curto, sempre com legenda e com o
+   botão de pular. Fora ele, não há áudio: tudo é lido na tela.
 2. **Painel da Lume à esquerda.** A Lume com a expressão do momento, a etiqueta "Fase N: título", a
    barra de Certeza e as últimas falas (a Lume e o personagem do curso).
 3. **Palco no centro.** Uma atividade por vez, inteira na tela; o aluno arrasta ou toca, testa e vê
@@ -92,6 +93,8 @@ Arquivos (módulos ES, sem build):
   do treino saem deles; as dos erros combinados com a história são fixas.
 - `assets/`: personagens recortados (`jaguar*`, `cub*`, `jaci-*`, bichos) e lugares (`scene-*` para as
   cenas, `bg-*` para as fotos). Cada foto do curso é montada em CSS: lugar, animal e tempo.
+- `video/`: a abertura da primeira fase, em que a Jaci se apresenta e apresenta a Lume (29 s, com a
+  legenda em `OPENING`, no `phases.js`). Se o arquivo não abrir, a fase segue sem ele.
 - `course.json`: ao mudar `version`, mude também `VERSION` em `app.js`.
 
 Para revisar o curso com todas as fases abertas, fora do portal, ponha `data-review` no `<body>` do

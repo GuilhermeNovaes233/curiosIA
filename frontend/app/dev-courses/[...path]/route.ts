@@ -18,6 +18,7 @@ const TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
 };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
