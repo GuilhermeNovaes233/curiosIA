@@ -12,6 +12,22 @@ const S = (who, text, button, place, cast, o = {}) => ({ who, text, button, plac
 const slots = (list, size, draw) => Array.from({ length: size }, (_, i) => (list[i] ? draw(list[i], i) : '<i class="slot"></i>')).join('');
 const test = (picture, text, right, i, fresh) => `<div class="test ${right ? 'right' : 'wrong'} ${fresh ? 'fresh' : ''}" style="--i:${i}">${picture}<span>${esc(text)}</span></div>`;
 
+/** The opening video: Jaci introduces herself and Lume. Each line of the caption with the second it starts. */
+const OPENING = {
+  film: 'opening', next: 'Continuar',
+  lines: [
+    [0, 'Assista com som ou leia a legenda aqui.'],
+    [4.1, 'Oi! Eu sou a Jaci, guarda florestal.'],
+    [7, 'Eu cuido desta mata e dos bichos que vivem aqui.'],
+    [10.05, 'É muita trilha para uma pessoa só!'],
+    [12.4, 'Por isso, hoje chega uma robô para ajudar nas tarefas.'],
+    [15.45, 'Esta é a Lume! Ela tem inteligência artificial:'],
+    [18.1, 'aprende com os exemplos que a gente mostra.'],
+    [22.25, 'Mas ela acabou de chegar e ainda confunde tudo.'],
+    [25.75, 'Você me ajuda a ensinar a Lume?'],
+  ],
+};
+
 export const DISCOVERIES = {
   'labels-teach': ['Exemplos e rótulos ensinam', 'A Lume aprende com as fotos e com o nome que você dá a cada uma.'],
   'mix-the-weather': ['Fotos boas e variadas', 'Foto borrada atrapalha. Sol, sombra e garoa no mesmo álbum ajudam.'],
@@ -441,6 +457,7 @@ export const LESSONS = [
       learned: 'Manchas em flor e orelhas redondas são de onça. Casca é de outro bicho.', you: '3 fotos, 1 rótulo corrigido e 2 pistas.',
     },
     steps: [
+      OPENING,
       S('jaci', 'Estrela e Sombra estão na trilha. Ajude a Lume a reconhecer os dois.', 'Começar', 'trail', [['jaci-point', 24, 86, -3], ['jaguar', 63, 46, 11], ['cub-sit', 87, 38, 4]], { face: 'point' }),
       S('lume', 'Oi! Tenho sensores ótimos, mas zero experiência. O que é uma onça?', 'Mostrar exemplos', 'lake', [['lume', 50, 74, 4, 'curiosa']], { mood: 'curiosa' }),
       fillAlbum, armadilloAlarm,

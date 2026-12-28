@@ -1,6 +1,7 @@
 /* Guardiões da Floresta: a CuriosIA mission in six phases.
  * The student is the Mestre-Guia who trains Lume, a robot, to recognize Estrela and her cub Sombra.
- * No video and no audio: balloons of up to 20 words, expressions on Lume's visor and a certainty bar.
+ * A short video with a caption opens the first phase; from there on there is no audio: balloons of up to 20 words,
+ * expressions on Lume's visor and a certainty bar.
  *
  * Talks to the portal through postMessage (LessonMessage / HostMessage in packages/contracts). Opened
  * directly, outside the portal, it keeps its own map, diary and progress in localStorage. */
@@ -8,7 +9,7 @@ import { LESSONS, DISCOVERIES, DIARY } from './phases.js';
 import { esc, faceOf, lumeBody, photo, plural, scene, skillIcon, skillName, skillRow } from './ui.js';
 
 const COURSE = 'forest-guardians';
-const VERSION = '3.0.0';
+const VERSION = '3.1.0';
 const STORE = 'curiosia-forest-guardians-3';
 const SEEDS_PER_PHASE = 3;
 const $ = (id) => document.getElementById(id);
@@ -76,6 +77,7 @@ function giveSeed(n) {
 $('phaseDots').onclick = (e) => { const b = e.target.closest('button[data-phase]'); if (b && !b.disabled) openPhase(+b.dataset.phase); };
 $('homeLink').onclick = (e) => { e.preventDefault(); showHome(); };
 $('diaryBtn').onclick = () => {
+  app.querySelector('video')?.pause();
   $('diaryPages').innerHTML = LESSONS.map((l, i) => (found.has(l.discovery)
     ? `<div class="page"><small>FASE ${i + 1}</small>${skillIcon(l.discovery)}<b>${esc(DISCOVERIES[l.discovery][0])}</b><span>${esc(DISCOVERIES[l.discovery][1])}</span>${proofs[l.id] ? `<dl><dt>Antes</dt><dd>${esc(l.proof.before)}</dd><dt>Agora</dt><dd>${esc(proofs[l.id])}</dd></dl>` : ''}</div>`
     : `<div class="page locked"><small>FASE ${i + 1}</small><b>Página em branco</b><span>Está na fase “${esc(l.title)}”.</span></div>`)).join('');
@@ -89,6 +91,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDiary
 
 /** Every screen replaces the last one, with its own handlers. */
 function show(name, html, onclick) {
+  app.querySelector('video')?.pause(); // out of the page it would go on talking
   screen = name;
   Object.assign(app, { onclick, oninput: null });
   app.innerHTML = html;
@@ -120,10 +123,55 @@ function openPhase(i) { current = i; notes = {}; openStep(0); }
 function openStep(i) {
   step = i;
   const s = steps()[i];
-  if (typeof s === 'function') openPart(s); else showScene(s);
+  if (typeof s === 'function') openPart(s); else if (s.film) showFilm(s); else showScene(s);
 }
 const pips = (done) => `<span class="pips" role="img" aria-label="Passo ${step + 1} de ${steps().length}">${steps().map((_, i) => `<i class="${i < step || (i === step && done) ? 'on' : i === step ? 'now' : ''}"></i>`).join('')}</span>`;
 const seedBox = () => `<span class="seeds inside"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seed"/></svg><b>${seeds.size}</b></span>`;
+
+/** A video that opens the phase. The caption is always on, and the student can skip it at any moment. */
+function showFilm(s) {
+  part = null;
+  const file = new URL(`./video/${s.film}`, import.meta.url).href;
+  show('film', `<section class="story film">
+    <div class="screen" style="--still:url('${file}.webp')"><div class="reel">
+      <video src="${file}.mp4" poster="${file}.webp" preload="metadata" playsinline></video>
+      <button type="button" class="reel-play" data-a="play"><i aria-hidden="true"></i></button>
+    </div></div>
+    <div class="say">
+      <img class="say-face" src="${faceOf('laugh')}" alt="">
+      <div class="say-copy"><span class="say-name">Jaci, guarda florestal</span><p class="say-line"></p></div>
+      <div class="say-side">${pips(false)}<div class="film-buttons"></div></div>
+    </div>
+    <span class="story-tag">Fase ${current + 1}: ${esc(LESSONS[current].title)}</span>
+  </section>`, (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'next') openStep(step + 1);
+    else if (a === 'play') { if (video.paused) video.play().catch(() => set(video.error ? 'broken' : 'wait')); else video.pause(); }
+  });
+  const video = app.querySelector('video'), root = app.querySelector('.film'), line = app.querySelector('.say-line'), cover = app.querySelector('.reel-play');
+  const NEXT = (sun, text) => `<button type="button" class="btn ${sun ? 'btn-sun btn-big' : 'btn-light'}" data-a="next">${text}</button>`;
+  const PLAY = (sun, text) => `<button type="button" class="btn ${sun ? 'btn-sun btn-big' : 'btn-light'}" data-a="play">${text}</button>`;
+  /** wait: not started. play, pause. end: watched. broken: the file did not open, and the phase goes on without it. */
+  const set = (mode) => {
+    if (!video.isConnected) return;
+    root.dataset.mode = mode;
+    cover.setAttribute('aria-label', mode === 'play' ? 'Pausar o vídeo' : mode === 'end' ? 'Ver de novo' : 'Assistir ao vídeo');
+    app.querySelector('.film-buttons').innerHTML = mode === 'play' ? NEXT(false, 'Pular vídeo')
+      : mode === 'end' ? NEXT(true, esc(s.next)) + PLAY(false, 'Ver de novo')
+        : mode === 'broken' ? NEXT(true, esc(s.next)) : PLAY(true, mode === 'pause' ? 'Continuar vídeo' : 'Assistir') + NEXT(false, 'Pular vídeo');
+    if (mode === 'wait') line.textContent = 'Tem novidade na floresta! Venha conhecer.';
+    if (mode === 'broken') line.textContent = 'O vídeo não abriu agora. Pode continuar!';
+  };
+  const caption = () => { const now = s.lines.filter(([at]) => at <= video.currentTime).pop()[1]; if (line.textContent !== now) line.textContent = now; };
+  video.onplay = () => { set('play'); caption(); };
+  video.onpause = () => { if (!video.ended && !video.error) set('pause'); };
+  video.onended = () => set('end');
+  video.onerror = () => set('broken');
+  video.ontimeupdate = () => { if (!video.paused || video.ended) caption(); };
+  set('wait');
+  // The browser only lets it play with sound after a touch: coming from "Começar" it starts on its own, in the portal it waits for "Assistir".
+  if (navigator.userActivation?.hasBeenActive && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+}
 
 /** The last scene has two moments: the student asks Lume about a photo she never saw, and she answers. */
 const ASK = 'Será que a Lume aprendeu? Teste com uma foto que ela nunca viu.';
