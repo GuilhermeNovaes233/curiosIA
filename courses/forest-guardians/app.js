@@ -9,7 +9,7 @@ import { LESSONS, DISCOVERIES, DIARY } from './phases.js';
 import { esc, faceOf, lumeBody, photo, plural, scene, skillIcon, skillName, skillRow } from './ui.js';
 
 const COURSE = 'forest-guardians';
-const VERSION = '3.1.1';
+const VERSION = '3.1.2';
 const STORE = 'curiosia-forest-guardians-3';
 const SEEDS_PER_PHASE = 3;
 const $ = (id) => document.getElementById(id);
