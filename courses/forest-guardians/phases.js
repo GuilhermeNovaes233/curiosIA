@@ -23,8 +23,8 @@ const OPENING = {
     [12.4, 'Por isso, hoje chega uma robô para ajudar nas tarefas.'],
     [15.45, 'Esta é a Lume! Ela tem inteligência artificial:'],
     [18.1, 'aprende com os exemplos que a gente mostra.'],
-    [21.8, 'Mas ela acabou de chegar e ainda confunde tudo.'],
-    [25.25, 'Você me ajuda a ensinar a Lume?'],
+    [22.25, 'Mas ela acabou de chegar e ainda confunde tudo.'],
+    [25.75, 'Você me ajuda a ensinar a Lume?'],
   ],
 };
 
